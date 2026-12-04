@@ -1,11 +1,24 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   PhoneCall, 
-  ArrowRight
+  Mail,
+  ArrowRight 
 } from 'lucide-react';
+import { COMPANY_INFO, isMobileWhatsAppEnvironment } from '../config/scenes';
+import { WhatsAppIcon, WhatsAppModal } from './WhatsAppSupport';
 
 export default function KontaktSection() {
+  const [isWaModalOpen, setIsWaModalOpen] = useState(false);
+
   const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=M%C3%BChlentannen+11-13,+49762+Lathen,+Germany";
+  const mapsEmbedUrl = "https://maps.google.com/maps?q=M%C3%BChlentannen+11-13,+49762+Lathen,+Deutschland&t=&z=15&ie=UTF8&iwloc=&output=embed";
+
+  const handleWhatsAppClick = (e) => {
+    if (!isMobileWhatsAppEnvironment()) {
+      e.preventDefault();
+      setIsWaModalOpen(true);
+    }
+  };
 
   return (
     <section 
@@ -18,7 +31,7 @@ export default function KontaktSection() {
             1. TOP ROW: DIRECT CONTACT CALL-TO-ACTION (LEFT) + TITLE & TEXT (RIGHT)
             ================================================================== */}
         <div className="kontakt-top-grid">
-          {/* Left Column: Call to Action Card with Direct Phone Number */}
+          {/* Left Column: Call to Action Card with Direct Phone, Email & WhatsApp */}
           <div className="kontakt-cta-panel">
             <div className="kontakt-cta-badge">
               <span className="kontakt-cta-badge-dot" aria-hidden="true" />
@@ -26,7 +39,9 @@ export default function KontaktSection() {
             </div>
 
             <h3 className="kontakt-cta-title">
-              Haben Sie etwas zu transportieren?
+              Sie planen einen Transport?
+              <br />
+              Sie planen eine Auslagerung?
             </h3>
 
             <div className="kontakt-cta-actions">
@@ -41,6 +56,43 @@ export default function KontaktSection() {
                 <div className="kontakt-cta-phone-text">
                   <span className="kontakt-cta-phone-label">Jetzt direkt anrufen</span>
                   <span className="kontakt-cta-phone-number">+49 (0) 5933 - 93900</span>
+                </div>
+                <div className="kontakt-cta-phone-arrow" aria-hidden="true">
+                  <ArrowRight size={18} strokeWidth={2.4} />
+                </div>
+              </a>
+
+              <a 
+                href={COMPANY_INFO.emailHref} 
+                className="kontakt-cta-phone-card btn-slide-left"
+                aria-label={`E-Mail schreiben an ${COMPANY_INFO.email}`}
+              >
+                <div className="kontakt-cta-phone-icon-circle" aria-hidden="true">
+                  <Mail size={21} strokeWidth={2.2} />
+                </div>
+                <div className="kontakt-cta-phone-text">
+                  <span className="kontakt-cta-phone-label">Jetzt direkt mailen</span>
+                  <span className="kontakt-cta-phone-number">{COMPANY_INFO.email}</span>
+                </div>
+                <div className="kontakt-cta-phone-arrow" aria-hidden="true">
+                  <ArrowRight size={18} strokeWidth={2.4} />
+                </div>
+              </a>
+
+              <a 
+                href={COMPANY_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleWhatsAppClick}
+                className="kontakt-cta-phone-card btn-slide-left"
+                aria-label={`Jetzt direkt per WhatsApp Kontakt aufnehmen: ${COMPANY_INFO.whatsappDisplay}`}
+              >
+                <div className="kontakt-cta-phone-icon-circle" aria-hidden="true">
+                  <WhatsAppIcon size={22} />
+                </div>
+                <div className="kontakt-cta-phone-text">
+                  <span className="kontakt-cta-phone-label">Jetzt direkt per WhatsApp Kontakt aufnehmen</span>
+                  <span className="kontakt-cta-phone-number">WhatsApp-Verlinkung ({COMPANY_INFO.whatsappDisplay})</span>
                 </div>
                 <div className="kontakt-cta-phone-arrow" aria-hidden="true">
                   <ArrowRight size={18} strokeWidth={2.4} />
@@ -63,7 +115,7 @@ export default function KontaktSection() {
             </h2>
 
             <p className="kontakt-intro-paragraph">
-              Wir finden gerne die passende Lösung für Sie.
+              Wir finden die passende Lösung für Sie.
             </p>
           </div>
         </div>
@@ -73,25 +125,31 @@ export default function KontaktSection() {
             ================================================================== */}
         <div className="kontakt-map-fullwidth-wrap" role="region" aria-label="Standortkarte Lathen">
           <div className="kontakt-map-card">
-            {/* Crisp, Wide Interactive Google Map Embed centered at Lathen */}
+            {/* Crisp, Wide Interactive Google Map Embed centered at Mühlentannen 11-13, Lathen */}
             <iframe 
               title="Standortkarte PIEPER Internationale Transporte Lathen"
-              src="https://maps.google.com/maps?q=52.8647,7.3185&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              src={mapsEmbedUrl}
               className="kontakt-map-iframe"
               loading="lazy"
               allowFullScreen=""
               referrerPolicy="no-referrer-when-downgrade"
             />
 
-            {/* Clean Location Info Card Overlay matching reference screenshot */}
+            {/* Clean Location Info Card Overlay */}
             <div className="kontakt-map-info-card">
               <div className="kontakt-map-info-dot-row">
                 <span className="kontakt-map-info-dot" aria-hidden="true" />
                 <span className="kontakt-map-info-title">PIEPER INTERNATIONALE TRANSPORTE</span>
               </div>
-              <p className="kontakt-map-info-address">
+              <a
+                href={COMPANY_INFO.mapsHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="kontakt-map-info-address-link"
+                aria-label="Standort auf Google Maps öffnen"
+              >
                 Mühlentannen 11–13, 49762 Lathen, Deutschland
-              </p>
+              </a>
               <a 
                 href={directionsUrl}
                 target="_blank"
@@ -106,6 +164,8 @@ export default function KontaktSection() {
           </div>
         </div>
       </div>
+
+      <WhatsAppModal isOpen={isWaModalOpen} onClose={() => setIsWaModalOpen(false)} />
     </section>
   );
 }

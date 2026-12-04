@@ -72,14 +72,12 @@ export default function VideoBackground({
 
     const currentTime = video.currentTime;
 
-    // Determine active scene based on cut timestamps (0-9.9s, 9.9-17.9s, 17.9-end)
+    // Determine active scene dynamically from SCENES timestamp ranges
     let currentSceneIdx = 0;
-    if (currentTime >= 17.9) {
-      currentSceneIdx = 2;
-    } else if (currentTime >= 9.9) {
-      currentSceneIdx = 1;
-    } else {
-      currentSceneIdx = 0;
+    for (let i = 0; i < SCENES.length; i += 1) {
+      if (currentTime >= SCENES[i].startTime) {
+        currentSceneIdx = i;
+      }
     }
 
     if (currentSceneIdx !== activeSceneIndexRef.current) {

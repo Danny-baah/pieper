@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   Truck, 
   Warehouse, 
   Wrench, 
-  Briefcase, 
   ArrowRight,
   CheckCircle2,
   Sprout,
@@ -15,6 +15,31 @@ import {
   Send
 } from 'lucide-react';
 
+// Custom person-with-headset icon for Verwaltung & Organisation
+function AdministrationHeadsetIcon({ size = 22, className = '' }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="9" r="3.8" />
+      <path d="M5.5 20.5a6.5 6.5 0 0 1 13 0" />
+      <path d="M7.2 9.2V8.5a4.8 4.8 0 0 1 9.6 0v.7" />
+      <rect x="6" y="8.2" width="1.8" height="3.2" rx="0.8" />
+      <rect x="16.2" y="8.2" width="1.8" height="3.2" rx="0.8" />
+      <path d="M17.2 11.4c0 1.4-1.2 2.2-3.2 2.3" />
+    </svg>
+  );
+}
+
 const BENEFITS = [
   'Teamgeist & faires Miteinander',
   'Sicherer Arbeitsplatz mit Perspektive',
@@ -22,77 +47,220 @@ const BENEFITS = [
   'Pünktliche & faire Vergütung'
 ];
 
+const INITIATIVE_MESSAGE = [
+  'Vielen Dank für Ihr Interesse an unserem Unternehmen.',
+  'Zurzeit sind leider keine Stellen zu besetzen.',
+  'Wir freuen uns trotzdem jederzeit über Initiativbewerbungen.'
+];
+
+const DRIVER_BILINGUAL_DATA = {
+  de: {
+    sections: [
+      {
+        heading: 'Deine Aufgaben:',
+        items: [
+          'termingerechte Auslieferung und Abholung von Waren',
+          'Sicherung der Ladung gemäß Vorschriften'
+        ]
+      },
+      {
+        heading: 'Dein Profil:',
+        items: [
+          'gültiger Führerschein Klasse CE',
+          'Fahrerkarte und gültiger 95er-Eintrag nach BKrFQG',
+          'Zuverlässigkeit, Pünktlichkeit und Verantwortungsbewusstsein',
+          'selbständige und sorgfältige Arbeitsweise'
+        ]
+      },
+      {
+        heading: 'Deine Benefits:',
+        items: [
+          'polnisch sprachiges Team',
+          'familiäres und freundliches Arbeitsklima',
+          'gute Verdienstmöglichkeiten und faire sowie pünktliche Bezahlung',
+          'Willkommens-Bonus',
+          'unbefristeter Arbeitsvertrag',
+          'modernster Fuhrpark mit gehobener Ausstattung',
+          'Anstellung in Vollzeit oder 3:1*-System',
+          'mehrtägige Einarbeitung durch erfahrene Kollegen',
+          'Arbeitskleidung',
+          'regelmäßige Fahrerschulungen gem. BKrFQG',
+          'Führerscheinverlängerung inkl. der ärztlichen Untersuchungen',
+          'Verlängerung der Fahrerkarte'
+        ]
+      }
+    ],
+    footnote: '* 3 Arbeitswochen, 1 Freiwoche'
+  },
+  pl: {
+    sections: [
+      {
+        heading: 'Twoje zadania:',
+        items: [
+          'Terminowa dostawa i odbiór towarów',
+          'Zabezpieczenie ładunku zgodnie z przepisami'
+        ]
+      },
+      {
+        heading: 'Twój profil:',
+        items: [
+          'Ważne prawo jazdy kategorii CE',
+          'Karta kierowcy oraz ważne uprawnienia 95 zgodnie z ustawą BKrFQG',
+          'Rzetelność, punktualność i poczucie odpowiedzialności',
+          'Samodzielność i staranność w pracy'
+        ]
+      },
+      {
+        heading: 'Twoje korzyści:',
+        items: [
+          'zespół mówiący po polsku',
+          'rodzinna i przyjazna atmosfera pracy',
+          'dobre możliwości zarobkowe oraz uczciwe i terminowe wynagrodzenie',
+          'premia powitalna',
+          'umowa o pracę na czas nieokreślony',
+          'najnowocześniejsza flota pojazdów z wysokiej klasy wyposażeniem',
+          'zatrudnienie w pełnym wymiarze godzin lub w systemie 3:1*',
+          'kilkudniowe wdrożenie przez doświadczonych współpracowników',
+          'odzież robocza',
+          'regularne szkolenia dla kierowców zgodnie z BKrFQG',
+          'przedłużenie prawa jazdy wraz z badaniami lekarskimi',
+          'przedłużenie ważności karty kierowcy'
+        ]
+      }
+    ],
+    footnote: '* 3 tygodnie pracy, 1 tydzień wolny'
+  }
+};
+
 const JOB_CATEGORIES = [
   {
     id: 'berufskraftfahrer',
     title: 'Berufskraftfahrer (m/w/d)',
     icon: Truck,
+    isBilingualListing: true,
   },
   {
     id: 'lager-logistik',
     title: 'Lager & Logistik (m/w/d)',
     icon: Warehouse,
+    isBilingualListing: false,
   },
   {
     id: 'technik-werkstatt',
     title: 'Technik & Werkstatt (m/w/d)',
     icon: Wrench,
+    isBilingualListing: false,
   },
   {
     id: 'verwaltung-organisation',
     title: 'Verwaltung & Organisation (m/w/d)',
-    icon: Briefcase,
+    icon: AdministrationHeadsetIcon,
+    isBilingualListing: false,
   }
 ];
 
 export default function KarriereSection() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
+  const [activeJobId, setActiveJobId] = useState(null);
+  const [applySubject, setApplySubject] = useState('Bewerbung bei Pieper Internationale Transporte');
   const [copied, setCopied] = useState(false);
+  const [seqHighlightIdx, setSeqHighlightIdx] = useState(null);
 
-  const email = 'info@pieper-spedition.com';
-  const subject = 'Bewerbung bei Pieper Internationale Transporte';
+  const cardRefs = useRef({});
+  const lastFocusedCardRef = useRef(null);
+  const jobModalCloseBtnRef = useRef(null);
+  const seqTimersRef = useRef([]);
+
+  const email = 'job@pieper-spedition.com';
   const body = 'Sehr geehrte Damen und Herren,\n\nhiermit bewerbe ich mich für eine Position bei PIEPER Internationale Transporte.\n\nMit freundlichen Grüßen,\n';
 
-  const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  const outlookUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=${email}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(applySubject)}&body=${encodeURIComponent(body)}`;
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(applySubject)}&body=${encodeURIComponent(body)}`;
+  const outlookUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=${email}&subject=${encodeURIComponent(applySubject)}&body=${encodeURIComponent(body)}`;
+
+  const activeJob = JOB_CATEGORIES.find((j) => j.id === activeJobId) || null;
+
+  const clearSequenceTimers = useCallback(() => {
+    seqTimersRef.current.forEach((t) => clearTimeout(t));
+    seqTimersRef.current = [];
+  }, []);
 
   useEffect(() => {
+    return () => clearSequenceTimers();
+  }, [clearSequenceTimers]);
+
+  // Sequential highlight animation across the 4 job cards
+  const triggerCardSequence = useCallback(() => {
+    clearSequenceTimers();
+    const stepMs = 420;
+    JOB_CATEGORIES.forEach((_, idx) => {
+      const t = setTimeout(() => {
+        setSeqHighlightIdx(idx);
+      }, idx * stepMs);
+      seqTimersRef.current.push(t);
+    });
+    const endTimer = setTimeout(() => {
+      setSeqHighlightIdx(null);
+    }, JOB_CATEGORIES.length * stepMs);
+    seqTimersRef.current.push(endTimer);
+  }, [clearSequenceTimers]);
+
+  const openJobModal = useCallback((id) => {
+    lastFocusedCardRef.current = cardRefs.current[id] || null;
+    setActiveJobId(id);
+  }, []);
+
+  const closeJobModal = useCallback(() => {
+    setActiveJobId(null);
+    if (lastFocusedCardRef.current) {
+      lastFocusedCardRef.current.focus();
+    }
+  }, []);
+
+  useEffect(() => {
+    const anyModalOpen = isEmailModalOpen || Boolean(activeJobId);
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isModalOpen) {
-        setIsModalOpen(false);
+      if (e.key === 'Escape') {
+        if (isEmailModalOpen) {
+          setIsEmailModalOpen(false);
+        } else if (activeJobId) {
+          closeJobModal();
+        }
       }
     };
-    if (isModalOpen) {
+
+    if (anyModalOpen) {
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
+      if (activeJobId && !isEmailModalOpen) {
+        setTimeout(() => {
+          if (jobModalCloseBtnRef.current) {
+            jobModalCloseBtnRef.current.focus();
+          }
+        }, 50);
+      }
     } else {
       document.body.style.overflow = '';
     }
+
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isModalOpen]);
+  }, [isEmailModalOpen, activeJobId, closeJobModal]);
 
-  const scrollToJobs = (e) => {
+  const handleApplyClick = (customSubject) => (e) => {
     e.preventDefault();
-    const target = document.getElementById('stellenangebote');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleApplyClick = (e) => {
-    e.preventDefault();
-    // Attempt standard mailto protocol
+    const nextSubject = customSubject || 'Bewerbung bei Pieper Internationale Transporte';
+    setApplySubject(nextSubject);
+    const nextMailto = `mailto:${email}?subject=${encodeURIComponent(nextSubject)}&body=${encodeURIComponent(body)}`;
     try {
-      window.location.href = mailtoUrl;
+      window.location.href = nextMailto;
     } catch {
-      // Fallback
+      // Fallback to email launcher modal
     }
-    // Also open modal so webmail/Gmail users or users without desktop mail client can immediately compose
-    setIsModalOpen(true);
+    setActiveJobId(null);
+    setIsEmailModalOpen(true);
   };
 
   const handleCopyEmail = () => {
@@ -126,14 +294,15 @@ export default function KarriereSection() {
             <h2 id="karriere-main-heading" className="karriere-heading">
               <span className="karriere-heading-dark">Gemeinsam</span>
               <br />
-              <span className="karriere-heading-dark">mehr </span>
+              <span className="karriere-heading-dark">etwas </span>
               <span className="karriere-heading-lime">bewegen.</span>
             </h2>
 
-            {/* Supporting Copy - concise */}
+            {/* Supporting Copy */}
             <p className="karriere-intro-paragraph">
-              Werde Teil unseres Teams. Bei PIEPER erwarten dich sichere Perspektiven, 
-              ein moderner Fuhrpark und ein verlässliches Miteinander.
+              Werde Teil unseres Teams. Bei Pieper Internationale Transporte erwarten 
+              dich sichere Perspektiven, ein moderner Fuhrpark und ein verlässliches 
+              Miteinander.
             </p>
 
             {/* Compact Key Benefits */}
@@ -146,16 +315,17 @@ export default function KarriereSection() {
               ))}
             </div>
 
-            {/* Primary CTA Button */}
+            {/* Primary CTA Button triggers sequential card highlight */}
             <div className="karriere-cta-wrapper">
-              <a 
-                href="#stellenangebote" 
-                onClick={scrollToJobs}
+              <button
+                type="button"
+                onClick={triggerCardSequence}
                 className="karriere-primary-cta btn-slide-left"
+                aria-label="Offene Stellen nacheinander hervorheben"
               >
                 <span>Offene Stellen entdecken</span>
                 <ArrowRight size={17} strokeWidth={2.2} className="karriere-cta-arrow" aria-hidden="true" />
-              </a>
+              </button>
             </div>
           </div>
 
@@ -164,8 +334,8 @@ export default function KarriereSection() {
             <div className="karriere-image-frame">
               <span className="ki-badge">KI-generiert</span>
               <img 
-                src="./images/karriere_hero_simple.jpg" 
-                alt="Vertrauensvoller Händedruck in der Logistik – Partnerschaft und Karriere bei Pieper"
+                src="./images/karriere_hero_dock.jpg" 
+                alt="Pieper Teammitglieder in Warnjacken beim Händedruck vor zwei weißen Iveco S-Way Kofferaufliegern an den Rampentoren"
                 className="karriere-hero-photo"
                 loading="lazy"
                 width="1280"
@@ -177,7 +347,7 @@ export default function KarriereSection() {
         </div>
 
         {/* ==================================================================
-            2. OFFENE STELLEN (CLEAN 4-CARD OVERVIEW)
+            2. OFFENE STELLEN (CLEAN 4-CARD OVERVIEW OPENING JOB MODALS)
             ================================================================== */}
         <div id="stellenangebote" className="karriere-jobs-wrapper">
           <div className="karriere-jobs-header">
@@ -191,16 +361,26 @@ export default function KarriereSection() {
           </div>
 
           <div className="karriere-jobs-grid" role="list" aria-label="Offene Stellen">
-            {JOB_CATEGORIES.map((job) => {
+            {JOB_CATEGORIES.map((job, idx) => {
               const IconComponent = job.icon;
+              const isSeqHighlighted = seqHighlightIdx === idx;
 
               return (
-                <a
+                <div
                   key={job.id}
-                  href="#kontakt"
-                  className="karriere-job-card"
-                  role="listitem"
-                  aria-label={`${job.title} - Jetzt bewerben`}
+                  ref={(el) => { cardRefs.current[job.id] = el; }}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => openJobModal(job.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openJobModal(job.id);
+                    }
+                  }}
+                  className={`karriere-job-card ${isSeqHighlighted ? 'is-seq-highlighted' : ''}`}
+                  aria-haspopup="dialog"
+                  aria-label={`${job.title} Details anzeigen`}
                 >
                   <div className="karriere-card-content">
                     <div className="karriere-card-top-row">
@@ -214,7 +394,7 @@ export default function KarriereSection() {
 
                     <h4 className="karriere-card-title">{job.title}</h4>
                   </div>
-                </a>
+                </div>
               );
             })}
           </div>
@@ -239,7 +419,7 @@ export default function KarriereSection() {
           <div className="karriere-sustainability-right">
             <button 
               type="button"
-              onClick={handleApplyClick}
+              onClick={handleApplyClick('Bewerbung bei Pieper Internationale Transporte')}
               className="karriere-outline-cta btn-slide-right"
               aria-label="Jetzt per E-Mail bewerben"
             >
@@ -250,11 +430,117 @@ export default function KarriereSection() {
         </div>
       </div>
 
+      {/* ==================================================================
+          JOB DETAIL MODAL DIALOG (PORTALED TO BODY)
+          ================================================================== */}
+      {activeJob && typeof document !== 'undefined' && createPortal(
+        <div
+          className="karriere-detail-backdrop"
+          onClick={closeJobModal}
+          role="presentation"
+        >
+          <div
+            className={`karriere-detail-dialog ${activeJob.isBilingualListing ? 'is-wide' : ''}`}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="karriere-job-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Clean dark header with Pieper logo + job category icon (no photos) */}
+            <div className="karriere-detail-banner">
+              <div className="karriere-detail-banner-gradient" aria-hidden="true" />
+
+              <div className="karriere-detail-badge" aria-hidden="true">
+                <activeJob.icon size={24} strokeWidth={2} className="karriere-detail-badge-icon" />
+              </div>
+
+              <img
+                src="./images/pieper_logo_white.png"
+                alt="Pieper Internationale Transporte"
+                className="karriere-detail-logo"
+              />
+
+              <button
+                ref={jobModalCloseBtnRef}
+                type="button"
+                onClick={closeJobModal}
+                className="karriere-detail-close-btn"
+                aria-label="Modal schließen"
+              >
+                <X size={20} strokeWidth={2} aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="karriere-detail-body">
+              <div className="karriere-detail-header-meta">
+                <span className="karriere-detail-category">KARRIERE</span>
+                <h3 id="karriere-job-modal-title" className="karriere-detail-title">
+                  {activeJob.title}
+                </h3>
+                <div className="karriere-detail-lime-bar" aria-hidden="true" />
+              </div>
+
+              {activeJob.isBilingualListing ? (
+                <div className="karriere-bilingual-grid">
+                  {['de', 'pl'].map((langKey) => {
+                    const langBlock = DRIVER_BILINGUAL_DATA[langKey];
+                    return (
+                      <div key={langKey} className="karriere-bilingual-col" lang={langKey}>
+                        {langBlock.sections.map((sec) => (
+                          <div key={sec.heading} className="karriere-bilingual-block">
+                            <h4 className="karriere-bilingual-heading">{sec.heading}</h4>
+                            <ul className="karriere-bilingual-list">
+                              {sec.items.map((item) => (
+                                <li key={item}>{item}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                        <p className="karriere-bilingual-footnote">{langBlock.footnote}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="karriere-initiative-box">
+                  {INITIATIVE_MESSAGE.map((line) => (
+                    <p key={line} className="karriere-initiative-line">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              )}
+
+              {/* Modal Actions */}
+              <div className="karriere-detail-actions">
+                <a
+                  href={`mailto:${email}?subject=${encodeURIComponent(`Bewerbung: ${activeJob.title}`)}`}
+                  onClick={handleApplyClick(`Bewerbung: ${activeJob.title}`)}
+                  className="karriere-detail-apply-cta"
+                >
+                  <Mail size={16} aria-hidden="true" />
+                  <span>Jetzt bewerben</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={closeJobModal}
+                  className="karriere-detail-dismiss-btn"
+                >
+                  Schließen
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+
       {/* Direct Application & Email Options Modal */}
-      {isModalOpen && (
+      {isEmailModalOpen && (
         <div 
           className="karriere-modal-overlay" 
-          onClick={() => setIsModalOpen(false)}
+          onClick={() => setIsEmailModalOpen(false)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="karriere-modal-title"
@@ -278,7 +564,7 @@ export default function KarriereSection() {
               </div>
               <button 
                 type="button" 
-                onClick={() => setIsModalOpen(false)}
+                onClick={() => setIsEmailModalOpen(false)}
                 className="karriere-modal-close"
                 aria-label="Modal schließen"
               >
@@ -372,7 +658,7 @@ export default function KarriereSection() {
             <div className="karriere-modal-footer">
               <a 
                 href="#kontakt" 
-                onClick={() => setIsModalOpen(false)}
+                onClick={() => setIsEmailModalOpen(false)}
                 className="karriere-modal-alt-link"
               >
                 Oder direkt unser Kontaktformular nutzen →

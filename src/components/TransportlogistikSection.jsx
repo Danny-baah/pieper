@@ -4,11 +4,36 @@ import {
   ArrowRight, 
   Truck, 
   Boxes, 
-  Settings, 
   X, 
   CheckCircle2, 
   PhoneCall 
 } from 'lucide-react';
+
+function SonderloesungenChecklistIcon({ size = 32, className = '' }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="5" y="3" width="14" height="19" rx="2" />
+      <path d="M9 3.5h6v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2z" />
+      <path d="M8.5 10l1.2 1.2 2-2.2" />
+      <line x1="13.5" y1="10.2" x2="16.5" y2="10.2" />
+      <path d="M8.5 14l1.2 1.2 2-2.2" />
+      <line x1="13.5" y1="14.2" x2="16.5" y2="14.2" />
+      <path d="M8.5 18l1.2 1.2 2-2.2" />
+      <line x1="13.5" y1="18.2" x2="16.5" y2="18.2" />
+    </svg>
+  );
+}
 
 const BRAND_VALUES = [
   'DEUTSCHLAND',
@@ -21,7 +46,6 @@ const BRAND_VALUES = [
 const SERVICE_ITEMS = [
   {
     id: 'teil-komplett',
-    number: '01',
     title: 'Teil- und Komplettladungen',
     subtitle: 'LTL & FTL Transportlogistik',
     description: 'Flexible Transportlösungen für Teil- und Komplettladungen. Wir unterstützen Sie bei der zuverlässigen Planung und Durchführung Ihrer Transporte, abgestimmt auf Ihre Sendungsgröße und logistischen Anforderungen.',
@@ -30,13 +54,10 @@ const SERVICE_ITEMS = [
       'Direkttransporte ohne unnötige Umschlagsprozesse',
       'Planungssicherheit mit moderner Disposition'
     ],
-    image: './images/card_clean_teil_komplett.jpg',
-    imageAlt: 'Pieper LKW auf der Autobahn für Teil- und Komplettladungen',
     icon: Truck,
   },
   {
     id: 'sammelgut',
-    number: '02',
     title: 'Sammelgut',
     subtitle: 'Wirtschaftliche Stückgutlogistik',
     description: 'Effiziente Sammelgutlösungen für kleinere Sendungen. Durch die Bündelung geeigneter Transporte ermöglichen wir eine wirtschaftliche und zuverlässige Abwicklung Ihrer Warenbewegungen.',
@@ -45,13 +66,10 @@ const SERVICE_ITEMS = [
       'Feste Fahrpläne und verlässliche Regellaufzeiten',
       'Sorgfältiges Warenhandling im Umschlag'
     ],
-    image: './images/card_clean_sammelgut.jpg',
-    imageAlt: 'Modernes Hochregallager und Sammelgutlogistik',
     icon: Boxes,
   },
   {
     id: 'sonderloesungen',
-    number: '03',
     title: 'Sonderlösungen',
     subtitle: 'Maßgeschneiderte Spezialtransporte',
     description: 'Nicht jede Transportaufgabe ist gleich. Wir entwickeln individuelle Transportlösungen, die auf besondere Anforderungen, spezielle Abläufe und Ihre logistischen Herausforderungen abgestimmt sind.',
@@ -60,9 +78,7 @@ const SERVICE_ITEMS = [
       'Passgenaue Fahrzeug- und Laderaumlösungen',
       'Persönlicher Ansprechpartner für Ihr Vorhaben'
     ],
-    image: './images/card_clean_sonderloesungen.jpg',
-    imageAlt: 'Pieper Spezialfahrzeug im Transportnetzwerk',
-    icon: Settings,
+    icon: SonderloesungenChecklistIcon,
   }
 ];
 
@@ -125,11 +141,6 @@ export default function TransportlogistikSection() {
           1. UPPER SECTION: ASYMMETRIC SPLIT COMPOSITION (IVORY + ANGLED TRUCK)
           ==================================================================== */}
       <div className="v2-hero-split-stage">
-        {/* Subtle Watermark '01' behind left content */}
-        <div className="v2-hero-watermark" aria-hidden="true">
-          <span>01</span>
-        </div>
-
         <div className="v2-hero-container">
           {/* Left Column: Intro Copy, CTA & Brand Values */}
           <div className="v2-hero-content-col">
@@ -141,10 +152,10 @@ export default function TransportlogistikSection() {
 
             {/* Main Heading */}
             <h2 id="transport-v2-heading" className="v2-heading">
-              <span className="v2-heading-dark">Transport,</span>
+              <span className="v2-heading-dark">Transportlösungen,</span>
               <br />
-              <span className="v2-heading-dark">der </span>
-              <span className="v2-heading-lime">weiterdenkt.</span>
+              <span className="v2-heading-dark">die </span>
+              <span className="v2-heading-lime">überzeugen.</span>
             </h2>
 
             {/* Supporting Copy */}
@@ -159,9 +170,9 @@ export default function TransportlogistikSection() {
               <a 
                 href="#transport-cards" 
                 className="v2-cta-button btn-slide-left"
-                aria-label="Zu unseren Leistungen scrollen"
+                aria-label="Zu unseren Serviceleistungen scrollen"
               >
-                <span>Unsere Leistungen</span>
+                <span>Unsere Serviceleistungen</span>
                 <ArrowRight size={16} strokeWidth={2.4} className="v2-btn-arrow" aria-hidden="true" />
               </a>
 
@@ -182,10 +193,9 @@ export default function TransportlogistikSection() {
           {/* Right Column: Prominent Angled Truck Photograph */}
           <div className="v2-hero-image-col">
             <div className="v2-truck-frame">
-              <span className="ki-badge">KI-generiert</span>
               <img 
-                src="./images/truck_highway_main.jpg" 
-                alt="Pieper IVECO S-WAY LKW im Straßentransport auf der Autobahn"
+                src="./images/pieper_lkw_autobahnabfahrt.png" 
+                alt="Pieper Kofferauflieger LKW auf der Autobahnabfahrt"
                 className="v2-truck-photo"
                 width="1440"
                 height="800"
@@ -193,9 +203,6 @@ export default function TransportlogistikSection() {
               />
               <div className="v2-truck-lighting-overlay" aria-hidden="true" />
             </div>
-
-            {/* Editorial Angled Accent Blade on far right edge matching reference */}
-            <div className="v2-far-right-blade" aria-hidden="true" />
           </div>
         </div>
       </div>
@@ -225,28 +232,8 @@ export default function TransportlogistikSection() {
                   aria-haspopup="dialog"
                   aria-label={`${service.title} Details anzeigen`}
                 >
-                  {/* Card Background Photograph */}
-                  <div className="v2-card-bg-box">
-                    <img 
-                      src={service.image} 
-                      alt=""
-                      className="v2-card-bg-img"
-                      loading="lazy"
-                      width="600"
-                      height="380"
-                      aria-hidden="true"
-                    />
-                    <div className="v2-card-dark-gradient" aria-hidden="true" />
-                  </div>
-
-                  {/* Top-Left AI Badge */}
-                  <span className="ki-badge">KI-generiert</span>
-
-                  {/* Top-Right Number Indicator (01 —, 02 —, 03 —) */}
-                  <div className="v2-card-index-indicator" aria-hidden="true">
-                    <span>{service.number}</span>
-                    <span className="v2-card-dash">—</span>
-                  </div>
+                  {/* Solid Dark Background Layer (matching Lagerlogistik boxes, no photos or numbering) */}
+                  <div className="v2-card-dark-gradient" aria-hidden="true" />
 
                   {/* Card Interactive Content Area */}
                   <div className="v2-card-foreground">
@@ -294,20 +281,21 @@ export default function TransportlogistikSection() {
             aria-describedby="modal-service-desc"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Hero Banner */}
+            {/* Modal Hero Banner (Logo + Service Icon, no photos) */}
             <div className="v2-modal-banner">
-              <span className="ki-badge">KI-generiert</span>
-              <img 
-                src={activeService.image} 
-                alt={activeService.imageAlt}
-                className="v2-modal-banner-img"
-              />
               <div className="v2-modal-banner-gradient" aria-hidden="true" />
-              
+
               {/* Service Icon Badge */}
               <div className="v2-modal-badge" aria-hidden="true">
                 <activeService.icon size={26} strokeWidth={2} className="v2-modal-badge-icon" />
               </div>
+
+              {/* Clean Pieper Logo in Header */}
+              <img
+                src="./images/pieper_logo_white.png"
+                alt="Pieper Internationale Transporte"
+                className="v2-modal-logo"
+              />
 
               {/* Close Button */}
               <button 
@@ -353,7 +341,19 @@ export default function TransportlogistikSection() {
               <div className="v2-modal-actions">
                 <a 
                   href="#kontakt" 
-                  onClick={closeModal}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.body.style.overflow = '';
+                    setActiveModalId(null);
+                    requestAnimationFrame(() => {
+                      const target = document.getElementById('kontakt');
+                      if (target) {
+                        const fixedHeight = window.innerWidth <= 768 ? 68 : 76;
+                        const top = target.getBoundingClientRect().top + window.scrollY - fixedHeight;
+                        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                      }
+                    });
+                  }}
                   className="v2-modal-contact-cta btn-slide-left"
                 >
                   <PhoneCall size={16} aria-hidden="true" />

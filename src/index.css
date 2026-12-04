@@ -76,7 +76,7 @@ body {
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 /* Custom Selection */
@@ -197,12 +197,13 @@ button {
   animation: btnSlideRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Section scroll-margin for smooth navigation */
+/* Section scroll-margin for smooth navigation below fixed navbar */
+.pieper-about-section,
 .pieper-v2-transport-section,
 .pieper-lager-section,
 .pieper-karriere-section,
 .pieper-kontakt-section {
-  scroll-margin-top: 30px;
+  scroll-margin-top: 76px;
 }
 
 /* Accessibility: Reduced motion preferences */

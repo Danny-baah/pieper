@@ -94,17 +94,19 @@
 
 .kontakt-cta-actions {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.9rem;
 }
 
-/* Phone CTA Card / Button */
+/* Contact Action Card / Button */
 .kontakt-cta-phone-card {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1.15rem;
-  padding: 0.95rem 1.65rem;
+  width: 100%;
+  padding: 0.95rem 1.45rem;
   background: rgba(255, 255, 255, 0.06);
   border: 1.5px solid rgba(189, 248, 6, 0.45);
   border-radius: 12px;
@@ -145,6 +147,8 @@
 .kontakt-cta-phone-text {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
 }
 
 .kontakt-cta-phone-label {
@@ -162,9 +166,10 @@
 
 .kontakt-cta-phone-number {
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.45vw, 1.35rem);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
   font-weight: 800;
-  letter-spacing: 0.25px;
+  letter-spacing: 0.2px;
+  word-break: break-word;
 }
 
 .kontakt-cta-phone-arrow {
@@ -314,13 +319,21 @@
   text-transform: uppercase;
 }
 
-.kontakt-map-info-address {
+.kontakt-map-info-address-link {
+  display: block;
   font-family: var(--font-display);
   font-size: 0.9375rem;
   font-weight: 700;
   color: #1a1a1a;
   margin: 0 0 0.85rem 0;
   line-height: 1.35;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.kontakt-map-info-address-link:hover {
+  color: var(--color-transport-teal, #035A52);
+  text-decoration: underline;
 }
 
 .kontakt-map-info-route-btn {
@@ -394,7 +407,7 @@
     padding: 0.85rem 1rem;
   }
 
-  .kontakt-map-info-address {
+  .kontakt-map-info-address-link {
     font-size: 0.84375rem;
     margin-bottom: 0.65rem;
   }

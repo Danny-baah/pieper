@@ -270,7 +270,8 @@
 }
 
 .karriere-job-card:hover,
-.karriere-job-card:focus-visible {
+.karriere-job-card:focus-visible,
+.karriere-job-card.is-seq-highlighted {
   transform: translateY(-4px);
   box-shadow: 0 16px 36px rgba(6, 27, 24, 0.22);
   border-color: rgba(189, 248, 6, 0.45);
@@ -305,7 +306,8 @@
 }
 
 .karriere-job-card:hover .karriere-card-icon,
-.karriere-job-card:focus-visible .karriere-card-icon {
+.karriere-job-card:focus-visible .karriere-card-icon,
+.karriere-job-card.is-seq-highlighted .karriere-card-icon {
   transform: scale(1.08);
 }
 
@@ -328,7 +330,8 @@
 }
 
 .karriere-job-card:hover .karriere-card-arrow-wrap,
-.karriere-job-card:focus-visible .karriere-card-arrow-wrap {
+.karriere-job-card:focus-visible .karriere-card-arrow-wrap,
+.karriere-job-card.is-seq-highlighted .karriere-card-arrow-wrap {
   background-color: var(--color-signature-lime);
   border-color: var(--color-signature-lime);
   color: #061B18;
@@ -336,7 +339,8 @@
 }
 
 .karriere-job-card:hover .karriere-card-arrow,
-.karriere-job-card:focus-visible .karriere-card-arrow {
+.karriere-job-card:focus-visible .karriere-card-arrow,
+.karriere-job-card.is-seq-highlighted .karriere-card-arrow {
   color: #061B18;
 }
 
@@ -701,6 +705,253 @@
 }
 
 /* --------------------------------------------------------------------------
+   JOB DETAIL MODAL DIALOG (MATCHING TRANSPORT & LAGER MODALS)
+   -------------------------------------------------------------------------- */
+.karriere-detail-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(6, 27, 24, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: karriereModalFadeIn 220ms ease forwards;
+}
+
+.karriere-detail-dialog {
+  position: relative;
+  z-index: 100000;
+  width: 100%;
+  max-width: 620px;
+  max-height: min(90vh, 840px);
+  overflow-y: auto;
+  background-color: #ffffff;
+  color: var(--color-deep-forest);
+  border-radius: 12px;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(252, 250, 238, 0.25);
+  animation: karriereCardScaleUp 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.karriere-detail-dialog.is-wide {
+  max-width: 820px;
+}
+
+.karriere-detail-banner {
+  position: relative;
+  width: 100%;
+  height: 132px;
+  overflow: hidden;
+  background-color: #061B18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(189, 248, 6, 0.18);
+}
+
+.karriere-detail-banner-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(3, 90, 82, 0.35) 0%, rgba(6, 27, 24, 0.96) 72%);
+  pointer-events: none;
+}
+
+.karriere-detail-logo {
+  position: relative;
+  z-index: 2;
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.karriere-detail-badge {
+  position: absolute;
+  bottom: 1.15rem;
+  left: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  background: rgba(6, 27, 24, 0.9);
+  border: 2px solid var(--color-signature-lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-signature-lime);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  z-index: 3;
+}
+
+.karriere-detail-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(6, 27, 24, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  z-index: 4;
+}
+
+.karriere-detail-close-btn:hover {
+  background: var(--color-signature-lime);
+  color: #061B18;
+  border-color: var(--color-signature-lime);
+  transform: rotate(90deg);
+}
+
+.karriere-detail-body {
+  padding: 1.75rem 2.25rem 2rem;
+}
+
+.karriere-detail-header-meta {
+  margin-bottom: 1.35rem;
+}
+
+.karriere-detail-category {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #7bb500;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.karriere-detail-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #061B18;
+  line-height: 1.2;
+  margin: 0 0 0.75rem 0;
+}
+
+.karriere-detail-lime-bar {
+  width: 40px;
+  height: 3px;
+  background-color: var(--color-signature-lime);
+  border-radius: 9999px;
+}
+
+.karriere-bilingual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.karriere-bilingual-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.karriere-bilingual-heading {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #061B18;
+  margin: 0 0 0.45rem 0;
+}
+
+.karriere-bilingual-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.48;
+  color: rgba(6, 27, 24, 0.84);
+}
+
+.karriere-bilingual-footnote {
+  font-family: var(--font-body);
+  font-size: 0.78125rem;
+  color: rgba(6, 27, 24, 0.65);
+  margin: 0.25rem 0 0 0;
+}
+
+.karriere-initiative-box {
+  padding: 1.35rem 1.5rem;
+  background: rgba(6, 27, 24, 0.035);
+  border-radius: 8px;
+  border-left: 3px solid var(--color-signature-lime);
+  margin-bottom: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.karriere-initiative-line {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(6, 27, 24, 0.85);
+  margin: 0;
+}
+
+.karriere-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.karriere-detail-apply-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.75rem;
+  background-color: #061B18;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(6, 27, 24, 0.2);
+  transition: all var(--transition-fast);
+}
+
+.karriere-detail-apply-cta:hover {
+  background-color: var(--color-transport-teal);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.karriere-detail-dismiss-btn {
+  padding: 0.9rem 1.5rem;
+  background: transparent;
+  border: 1px solid rgba(6, 27, 24, 0.2);
+  color: var(--color-deep-forest);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.karriere-detail-dismiss-btn:hover {
+  background: rgba(6, 27, 24, 0.06);
+}
+
+/* --------------------------------------------------------------------------
    4. RESPONSIVE BREAKPOINTS
    -------------------------------------------------------------------------- */
 @media (max-width: 1180px) {
@@ -743,6 +994,39 @@
 
   .karriere-outline-cta {
     width: 100%;
+    justify-content: center;
+  }
+
+  .karriere-detail-banner {
+    height: 112px;
+  }
+
+  .karriere-detail-logo {
+    height: 30px;
+  }
+
+  .karriere-detail-badge {
+    left: 1.25rem;
+    bottom: 1rem;
+    width: 42px;
+    height: 42px;
+  }
+
+  .karriere-detail-body {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .karriere-bilingual-grid {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+
+  .karriere-detail-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .karriere-detail-apply-cta {
     justify-content: center;
   }
 }

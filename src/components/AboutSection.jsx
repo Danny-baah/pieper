@@ -3,10 +3,9 @@ import {
   ShieldCheck, 
   Users, 
   TrendingUp, 
-  ArrowRight, 
-  Truck, 
-  Warehouse 
+  ArrowRight
 } from 'lucide-react';
+import { TranscargoTruckIcon, TranscargoWarehouseIcon } from './TranscargoIcons';
 
 export default function AboutSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -29,6 +28,16 @@ export default function AboutSection() {
 
     return () => observer.disconnect();
   }, []);
+
+  const handleScrollToServices = (e) => {
+    const target = document.getElementById('services');
+    if (target) {
+      e.preventDefault();
+      const fixedHeight = window.innerWidth <= 768 ? 68 : 76;
+      const top = target.getBoundingClientRect().top + window.scrollY - fixedHeight;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  };
 
   return (
     <section 
@@ -58,18 +67,19 @@ export default function AboutSection() {
 
           {/* Main Heading */}
           <h2 id="about-heading" className="about-heading">
-            <span className="heading-line-dark">Starke Logistik.</span>
+            <span className="heading-line-dark">Seit 1978.</span>
             <br />
-            <span className="heading-line-dark">Zuverlässige </span>
-            <span className="heading-highlight-lime">Wege.</span>
+            <span className="heading-line-dark">Ihr Partner in </span>
+            <span className="heading-highlight-lime">der Logistik.</span>
           </h2>
 
           {/* Supporting Paragraph */}
           <p className="about-paragraph">
             PIEPER Internationale Transporte steht für zuverlässige Transport- und 
-            Lagerlogistik in Deutschland und Europa. Mit modernen Fahrzeugen, erfahrenen 
-            Mitarbeitern und einem klaren Anspruch an Qualität sorgen wir dafür, dass 
-            Ihre Waren sicher, pünktlich und effizient ihr Ziel erreichen.
+            Lagerlogistik in Deutschland und Europa. Mit einem modernen Fuhrpark, flexiblen 
+            Lagerlösungen und einem erfahrenen Team bieten wir maßgeschneiderte 
+            Logistiklösungen aus einer Hand. Dabei bilden höchste Ansprüche an Qualität, 
+            Zuverlässigkeit und Effizienz die Grundlage unseres täglichen Handelns.
           </p>
 
           {/* Trust & Value Points */}
@@ -108,8 +118,13 @@ export default function AboutSection() {
 
           {/* CTA Button */}
           <div className="about-cta-wrapper">
-            <a href="#services" className="about-cta-button btn-slide-left" aria-label="Mehr über uns erfahren">
-              <span>Mehr über uns</span>
+            <a
+              href="#services"
+              onClick={handleScrollToServices}
+              className="about-cta-button btn-slide-left"
+              aria-label="Mehr über unsere Leistungen erfahren"
+            >
+              <span>Mehr über unsere Leistungen</span>
               <ArrowRight className="about-btn-arrow" size={16} aria-hidden="true" />
             </a>
           </div>
@@ -131,12 +146,11 @@ export default function AboutSection() {
               />
             </div>
 
-            {/* Image 2: Modern Warehouse Logistics Center */}
+            {/* Image 2: Linde E20 Forklift in Warehouse */}
             <div className="about-image-card about-card-warehouse">
-              <span className="ki-badge">KI-generiert</span>
               <img 
-                src="./images/warehouse_interior.jpg" 
-                alt="Modernes Pieper Logistikzentrum und Hochregallager"
+                src="./images/linde_e20_lager.png" 
+                alt="Linde E20 Gabelstapler mit Pieper-Logo im modernen Lagerhaus"
                 className="about-card-img about-warehouse-img"
                 loading="lazy"
                 width="1020"
@@ -156,26 +170,26 @@ export default function AboutSection() {
         <div className="stats-watermark-text" aria-hidden="true">PIEPER</div>
 
         <div className="stats-band-container">
-          {/* Card 1: Transport */}
+          {/* Card 1: Transportlösungen */}
           <div className="stat-block">
             <div className="stat-icon-wrapper">
-              <Truck className="stat-icon" size={36} strokeWidth={1.8} aria-hidden="true" />
+              <TranscargoTruckIcon className="stat-icon" size={54} />
             </div>
             <div className="stat-text-wrapper">
-              <span className="stat-highlight-title">Zuverlässige Transporte</span>
+              <span className="stat-highlight-title">Transportlösungen</span>
               <span className="stat-subtitle">Termintreue &amp; Präzision auf jeder Route</span>
             </div>
           </div>
 
           <div className="stat-divider" aria-hidden="true" />
 
-          {/* Card 2: Lagerlogistik */}
+          {/* Card 2: Lagerlösungen */}
           <div className="stat-block">
             <div className="stat-icon-wrapper">
-              <Warehouse className="stat-icon" size={36} strokeWidth={1.8} aria-hidden="true" />
+              <TranscargoWarehouseIcon className="stat-icon" size={54} />
             </div>
             <div className="stat-text-wrapper">
-              <span className="stat-highlight-title">Effiziente Lagerlogistik</span>
+              <span className="stat-highlight-title">Lagerlösungen</span>
               <span className="stat-subtitle">Moderne Lager- &amp; Umschlaglogistik</span>
             </div>
           </div>

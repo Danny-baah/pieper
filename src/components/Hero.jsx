@@ -6,6 +6,7 @@ import VideoBackground from './VideoBackground';
 import TypewriterHeadline from './TypewriterHeadline';
 import ServiceSelectors from './ServiceSelectors';
 import ProgressIndicator from './ProgressIndicator';
+import ServiceBridge from './ServiceBridge';
 
 export default function Hero() {
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
@@ -56,10 +57,13 @@ export default function Hero() {
         <div className="hero-story-column">
           <TypewriterHeadline scene={activeScene} />
 
-          {/* Contact Action CTA */}
-          <ServiceSelectors />
+          {/* Contact Action CTA & Transparent Transcargo Service Icons */}
+          <ServiceSelectors
+            activeServiceCategory={activeScene.serviceCategory}
+            onSelectService={handleSelectService}
+          />
 
-          {/* Progress Indicator (01 / 03 and 3 slim horizontal segments) */}
+          {/* Progress Indicator (slim horizontal segments without numbering) */}
           <ProgressIndicator
             activeSceneIndex={activeSceneIndex}
             progress={videoProgress}
@@ -67,6 +71,9 @@ export default function Hero() {
           />
         </div>
       </div>
+
+      {/* Bottom Service Bridge ("Fußleiste") immediately visible on start page */}
+      <ServiceBridge activeServiceCategory={activeScene.serviceCategory} />
     </section>
   );
 }

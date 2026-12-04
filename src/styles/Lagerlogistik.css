@@ -80,7 +80,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 48% center;
+  object-position: center 55%;
   display: block;
   transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -146,7 +146,7 @@
 /* Main Heading */
 .lager-heading {
   font-family: var(--font-display);
-  font-size: clamp(2.65rem, 4.8vw, 4.35rem);
+  font-size: clamp(2.15rem, 3.55vw, 3.4rem);
   font-weight: 800;
   line-height: 1.06;
   letter-spacing: -0.025em;
@@ -279,16 +279,17 @@
 }
 
 /* Angled edges for Card 1 and Card 4 for editorial symmetry */
-.lager-card-produktionsentsorgung {
+.lager-card-warehouse-service {
   clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
 }
 
-.lager-card-displaybau {
+.lager-card-kommissionierung-versand {
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
 }
 
 .lager-service-card:hover,
-.lager-service-card:focus-visible {
+.lager-service-card:focus-visible,
+.lager-service-card.is-seq-highlighted {
   transform: translateY(-6px);
   box-shadow: 0 26px 55px rgba(6, 27, 24, 0.24);
   border-color: rgba(189, 248, 6, 0.45);
@@ -302,7 +303,8 @@
   transition: opacity 300ms ease;
 }
 
-.lager-service-card:hover .lager-card-dark-gradient {
+.lager-service-card:hover .lager-card-dark-gradient,
+.lager-service-card.is-seq-highlighted .lager-card-dark-gradient {
   opacity: 0.92;
 }
 
@@ -355,14 +357,15 @@
 }
 
 .lager-service-card:hover .lager-card-icon,
-.lager-service-card:focus-visible .lager-card-icon {
+.lager-service-card:focus-visible .lager-card-icon,
+.lager-service-card.is-seq-highlighted .lager-card-icon {
   transform: scale(1.08);
 }
 
 /* Card Title (Name Only) */
 .lager-card-title {
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 1.25vw, 1.28rem);
+  font-size: clamp(0.95rem, 1.08vw, 1.15rem);
   font-weight: 800;
   color: #ffffff;
   line-height: 1.2;
@@ -381,7 +384,8 @@
 }
 
 .lager-service-card:hover .lager-card-accent-line,
-.lager-service-card:focus-visible .lager-card-accent-line {
+.lager-service-card:focus-visible .lager-card-accent-line,
+.lager-service-card.is-seq-highlighted .lager-card-accent-line {
   width: 44px;
 }
 
@@ -410,7 +414,8 @@
 }
 
 .lager-service-card:hover .lager-card-circle-btn,
-.lager-service-card:focus-visible .lager-card-circle-btn {
+.lager-service-card:focus-visible .lager-card-circle-btn,
+.lager-service-card.is-seq-highlighted .lager-card-circle-btn {
   background-color: var(--color-signature-lime);
   border-color: var(--color-signature-lime);
   color: #061B18;
@@ -453,23 +458,29 @@
 .lager-modal-banner {
   position: relative;
   width: 100%;
-  height: 220px;
+  height: 132px;
   overflow: hidden;
   background-color: #061B18;
-}
-
-.lager-modal-banner-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(189, 248, 6, 0.18);
 }
 
 .lager-modal-banner-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(6, 27, 24, 0.2) 0%, rgba(6, 27, 24, 0.75) 100%);
+  background: radial-gradient(circle at 20% 50%, rgba(3, 90, 82, 0.35) 0%, rgba(6, 27, 24, 0.96) 72%);
+  pointer-events: none;
+}
+
+.lager-modal-logo {
+  position: relative;
+  z-index: 2;
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.92;
   pointer-events: none;
 }
 
@@ -682,8 +693,8 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .lager-card-produktionsentsorgung,
-  .lager-card-displaybau {
+  .lager-card-warehouse-service,
+  .lager-card-kommissionierung-versand {
     clip-path: none;
   }
 
@@ -751,6 +762,21 @@
 
   .lager-service-card {
     height: 155px;
+  }
+
+  .lager-modal-banner {
+    height: 112px;
+  }
+
+  .lager-modal-logo {
+    height: 30px;
+  }
+
+  .lager-modal-badge {
+    left: 1.25rem;
+    bottom: 1rem;
+    width: 42px;
+    height: 42px;
   }
 
   .lager-modal-body {

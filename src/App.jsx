@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import Hero from './components/Hero';
-import ServiceBridge from './components/ServiceBridge';
 import AboutSection from './components/AboutSection';
 import TransportlogistikSection from './components/TransportlogistikSection';
 import LagerlogistikSection from './components/LagerlogistikSection';
@@ -89,7 +88,6 @@ function App() {
         Footer (Facility sunset banner, contact columns, Europe route map, feature badges, legal bar)
       */}
       <Hero />
-      <ServiceBridge />
       <AboutSection />
       <TransportlogistikSection />
       <LagerlogistikSection />

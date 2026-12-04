@@ -10,11 +10,11 @@
   width: 100%;
   height: 100vh;
   height: 100svh;
-  min-height: 640px;
+  min-height: 680px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow: hidden;
+  overflow-x: clip;
   background-color: var(--color-deep-forest);
   color: var(--color-warm-ivory);
 }
@@ -57,34 +57,35 @@
    -------------------------------------------------------------------------- */
 .hero-header-wrapper {
   position: relative;
-  z-index: 20;
+  z-index: 900;
   width: 100%;
 }
 
 .contact-bar {
   width: 100%;
-  height: 38px;
+  min-height: 38px;
   background-color: #061B18;
   font-size: 0.8125rem;
   letter-spacing: 0.25px;
   color: rgba(252, 250, 238, 0.9);
+  border-bottom: 1px solid rgba(252, 250, 238, 0.08);
 }
 
 .contact-bar-container {
   max-width: 1440px;
-  height: 100%;
+  min-height: 38px;
   margin: 0 auto;
-  padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+  padding: 0.35rem clamp(1.25rem, 4vw, 3.5rem);
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
 }
 
-.contact-bar-left,
-.contact-bar-right {
+.contact-bar-left {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.4rem 1rem;
 }
 
 .contact-item {
@@ -111,16 +112,66 @@
   color: var(--color-signature-lime);
 }
 
+.contact-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.16rem 0.6rem;
+  border-radius: 9999px;
+  background: rgba(189, 248, 6, 0.12);
+  border: 1px solid rgba(189, 248, 6, 0.35);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.78rem;
+  transition: all var(--transition-fast);
+}
+
+.contact-whatsapp-btn:hover {
+  background: var(--color-signature-lime);
+  border-color: var(--color-signature-lime);
+  color: var(--color-deep-forest);
+}
+
+.contact-whatsapp-btn:hover .whatsapp-icon {
+  color: var(--color-deep-forest);
+}
+
 /* --------------------------------------------------------------------------
-   4. NAVIGATION BAR (TRANSPARENT, CENTERED NAV ITEMS, NO BACKGROUND)
+   4. NAVIGATION BAR (FIXED ON SCROLL, TRANSPARENT AT TOP)
    -------------------------------------------------------------------------- */
-.navbar {
+.navbar-slot {
   width: 100%;
-  height: 82px;
-  background: transparent; /* No background per user request */
-  border: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  height: 92px;
+}
+
+.navbar {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: height 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.navbar.navbar-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  z-index: 950;
+  border-bottom: 1px solid rgba(252, 250, 238, 0.12);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.38);
+}
+
+.navbar.navbar-fixed::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 27, 24, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: -1;
 }
 
 .navbar-container {
@@ -133,7 +184,7 @@
   justify-content: space-between;
 }
 
-/* Brand Logo - Left (Clean on background, no box) */
+/* Brand Logo - Left (Clean on background, no box, enlarged per client feedback) */
 .navbar-brand {
   display: flex;
   align-items: center;
@@ -142,11 +193,15 @@
 }
 
 .brand-logo-img {
-  height: 48px;
+  height: 62px;
   width: auto;
   object-fit: contain;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
-  transition: transform var(--transition-fast);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
+  transition: transform var(--transition-fast), height 220ms ease;
+}
+
+.navbar.navbar-fixed .brand-logo-img {
+  height: 52px;
 }
 
 .brand-logo-img:hover {
@@ -157,23 +212,25 @@
 .navbar-links-right {
   display: flex;
   align-items: center;
-  gap: 2.75rem;
+  gap: 2.35rem;
 }
 
 .nav-link {
   position: relative;
   font-family: var(--font-body);
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  color: #ffffff; /* Clean white nav items */
+  color: #ffffff;
   padding: 0.35rem 0.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   transition: color var(--transition-fast);
+  white-space: nowrap;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.is-open {
   color: var(--color-signature-lime);
 }
 
@@ -185,6 +242,97 @@
   background-color: var(--color-signature-lime);
   border-radius: 9999px;
   box-shadow: 0 0 8px rgba(189, 248, 6, 0.5);
+}
+
+/* Dropdown Menu for "Leistungen" */
+.nav-dropdown-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-dropdown-trigger {
+  cursor: pointer;
+}
+
+.nav-dropdown-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-dropdown-chevron {
+  transition: transform 200ms ease;
+}
+
+.nav-dropdown-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 230px;
+  padding: 0.45rem;
+  background: rgba(6, 27, 24, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(252, 250, 238, 0.14);
+  border-radius: 10px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  z-index: 980;
+  animation: navDropdownFadeIn 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes navDropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.nav-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 7px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(252, 250, 238, 0.92);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.nav-dropdown-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(252, 250, 238, 0.35);
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nav-dropdown-item:hover,
+.nav-dropdown-item.active {
+  background: rgba(189, 248, 6, 0.12);
+  color: var(--color-signature-lime);
+}
+
+.nav-dropdown-item:hover .nav-dropdown-dot,
+.nav-dropdown-item.active .nav-dropdown-dot {
+  background: var(--color-signature-lime);
+  box-shadow: 0 0 8px rgba(189, 248, 6, 0.6);
 }
 
 /* Mobile Toggle Button */
@@ -208,7 +356,7 @@
   height: 100svh;
   background: var(--color-deep-forest);
   border-left: 1px solid rgba(252, 250, 238, 0.12);
-  z-index: 100;
+  z-index: 1050;
   transition: right 350ms cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
 }
@@ -256,6 +404,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  width: 100%;
   font-size: 1.125rem;
   font-weight: 600;
   padding: 0.85rem 1rem;
@@ -267,6 +416,40 @@
 
 .mobile-nav-link:hover,
 .mobile-nav-link.active {
+  background: var(--color-lime-15);
+  color: var(--color-signature-lime);
+}
+
+.mobile-dropdown-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mobile-sublinks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid rgba(189, 248, 6, 0.3);
+  margin-left: 0.5rem;
+}
+
+.mobile-subnav-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.65rem 0.9rem;
+  border-radius: 7px;
+  background: rgba(252, 250, 238, 0.04);
+  color: rgba(252, 250, 238, 0.88);
+  transition: all var(--transition-fast);
+}
+
+.mobile-subnav-link:hover,
+.mobile-subnav-link.active {
   background: var(--color-lime-15);
   color: var(--color-signature-lime);
 }
@@ -311,7 +494,7 @@
   inset: 0;
   background: rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(4px);
-  z-index: 99;
+  z-index: 1040;
 }
 
 /* --------------------------------------------------------------------------
@@ -326,11 +509,11 @@
   max-width: 1440px;
   width: 100%;
   margin: 0 auto;
-  padding: clamp(3.25rem, 6vh, 5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(1.5rem, 3.5vh, 2.5rem);
+  padding: clamp(1rem, 2.5vh, 2.25rem) clamp(1.25rem, 4vw, 3.5rem) clamp(1rem, 2.5vh, 1.75rem);
 }
 
 .hero-story-column {
-  max-width: 680px;
+  max-width: 780px;
   display: flex;
   flex-direction: column;
 }
@@ -357,24 +540,24 @@
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #ffffff;
-  margin-top: 1rem;
-  margin-bottom: 0.85rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.65rem;
   opacity: 0.95;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
 /* Main Heading: 2 Lines */
 .hero-heading-wrapper {
-  min-height: clamp(5.5rem, 11vw, 9.5rem);
+  min-height: clamp(4.5rem, 9vw, 8rem);
   display: flex;
   align-items: center;
 }
 
 .hero-heading {
   font-family: var(--font-display);
-  font-size: clamp(2.85rem, 5.8vw, 5.25rem);
+  font-size: clamp(2.15rem, 4.1vw, 3.85rem);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.06;
   letter-spacing: -0.025em;
   color: #ffffff;
   margin: 0;
@@ -457,12 +640,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-top: 2rem;
+  margin-top: clamp(1.15rem, 2.4vh, 1.75rem);
 }
 
 /* Contact CTA Button on its own row before service icons */
 .hero-contact-row {
-  margin-bottom: 1.6rem;
+  margin-bottom: clamp(1rem, 2vh, 1.45rem);
 }
 
 .hero-contact-action-btn {
@@ -500,30 +683,27 @@
 
 .reference-service-selectors {
   display: flex;
-  align-items: center;
-  gap: 2.75rem;
+  align-items: flex-end;
+  gap: 2.5rem;
 }
 
 .reference-service-btn {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0;
+  gap: 0.4rem;
+  padding: 0.25rem 0.4rem;
   background: transparent;
   border: none;
   cursor: pointer;
-  color: rgba(255, 255, 255, 0.65);
-  transition: color var(--transition-fast);
+  color: rgba(255, 255, 255, 0.85);
+  transition: color var(--transition-fast), transform var(--transition-fast);
   opacity: 1 !important;
   visibility: visible !important;
 }
 
 .reference-service-btn:hover {
-  color: #ffffff;
-}
-
-.reference-service-btn.active {
-  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .reference-icon-container {
@@ -536,46 +716,44 @@
 }
 
 .reference-icon {
-  color: rgba(255, 255, 255, 0.65);
-  transition: color var(--transition-fast), transform var(--transition-fast);
+  color: rgba(255, 255, 255, 0.55);
+  transition: color var(--transition-fast), filter var(--transition-fast), transform var(--transition-fast);
   opacity: 1 !important;
   visibility: visible !important;
 }
 
+.reference-service-btn:hover .reference-icon {
+  color: rgba(255, 255, 255, 0.9);
+}
+
 .reference-service-btn.active .reference-icon {
   color: var(--color-signature-lime);
-  filter: drop-shadow(0 0 10px rgba(189, 248, 6, 0.4));
-}
-
-.reference-service-btn:hover .reference-icon {
-  color: var(--color-signature-lime);
-}
-
-.service-active-underline {
-  width: 100%;
-  height: 2.5px;
-  background-color: var(--color-signature-lime);
-  border-radius: 9999px;
-  margin-top: 3px;
-  box-shadow: 0 0 8px rgba(189, 248, 6, 0.5);
+  filter: drop-shadow(0 0 12px rgba(189, 248, 6, 0.55));
 }
 
 .reference-service-label {
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.2px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.25px;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  transition: color var(--transition-fast), text-shadow var(--transition-fast);
+}
+
+.reference-service-btn.active .reference-service-label {
+  color: var(--color-signature-lime);
+  text-shadow: 0 0 14px rgba(189, 248, 6, 0.45), 0 2px 8px rgba(0, 0, 0, 0.55);
 }
 
 /* --------------------------------------------------------------------------
-   7. PROGRESS INDICATOR ROW (01 / 03 & 3 SLIM SEGMENTS)
+   7. PROGRESS INDICATOR ROW (SLIM SEGMENTS WITHOUT NUMBERING)
    -------------------------------------------------------------------------- */
 .reference-progress-row {
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  margin-top: 2.5rem;
+  margin-top: clamp(1.15rem, 2.2vh, 1.75rem);
 }
 
 .reference-scene-counter {
@@ -642,57 +820,55 @@
    8. RESPONSIVE BREAKPOINTS
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
-  .navbar-links-center {
-    gap: 1.75rem;
-  }
-  .navbar-right-placeholder {
-    display: none;
+  .navbar-links-right {
+    gap: 1.5rem;
   }
 }
 
 @media (max-width: 768px) {
   .contact-bar {
     height: auto;
-    padding: 0.5rem 0;
+    padding: 0.45rem 0;
   }
 
   .contact-bar-container {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
+    justify-content: flex-start;
     padding: 0 1rem;
   }
 
-  .contact-bar-left,
-  .contact-bar-right {
+  .contact-bar-left {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 0;
+    justify-content: flex-start;
+    gap: 0.35rem 0.75rem;
   }
 
-  /* On mobile: leave only phone number and email one on top of the other */
+  /* On mobile: keep phone, WhatsApp, and email cleanly left-aligned */
   .address-item,
   .contact-divider {
     display: none !important;
   }
 
-  .contact-bar-right {
-    display: flex !important;
-  }
-
   .phone-item,
+  .whatsapp-item,
   .email-item {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    font-size: 0.8125rem;
+    gap: 0.4rem;
+    font-size: 0.8rem;
   }
 
   .contact-link {
     font-weight: 600;
     letter-spacing: 0.2px;
+  }
+  .navbar-slot,
+  .navbar {
+    height: 76px;
+  }
+  .navbar.navbar-fixed {
+    height: 68px;
   }
   .navbar-links-right {
     display: none;
@@ -701,7 +877,14 @@
     display: flex;
   }
   .brand-logo-img {
-    height: 38px;
+    height: 46px;
+  }
+  .navbar.navbar-fixed .brand-logo-img {
+    height: 42px;
+  }
+  .pieper-hero-section {
+    height: auto;
+    min-height: 100svh;
   }
   .hero-reference-body {
     align-items: flex-start;
@@ -713,10 +896,10 @@
     margin-bottom: 0.5rem;
   }
   .hero-heading {
-    font-size: 2.35rem;
+    font-size: clamp(1.75rem, 7.2vw, 2.25rem);
   }
   .hero-heading-wrapper {
-    min-height: 4.85rem;
+    min-height: 4.5rem;
   }
   .hero-supporting-text {
     font-size: 0.95rem;

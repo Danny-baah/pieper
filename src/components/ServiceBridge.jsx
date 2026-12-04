@@ -1,19 +1,25 @@
 import React from 'react';
-import { Truck, Warehouse, ArrowDown } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
+import { TranscargoTruckIcon, TranscargoWarehouseIcon } from './TranscargoIcons';
 import '../styles/ServiceBridge.css';
 
-export default function ServiceBridge() {
+export default function ServiceBridge({ activeServiceCategory }) {
   const scrollToService = (targetId) => (e) => {
     e.preventDefault();
     const target = document.getElementById(targetId);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+      const fixedHeight = window.innerWidth <= 768 ? 68 : 76;
+      const top = target.getBoundingClientRect().top + window.scrollY - fixedHeight;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
   };
 
+  const isTransportActive = activeServiceCategory === 'Transportlogistik';
+  const isLagerActive = activeServiceCategory === 'Lagerlogistik';
+
   return (
-    <section 
-      className="pieper-service-bridge-section" 
+    <section
+      className="pieper-service-bridge-section"
       aria-label="Schnellzugriff auf Leistungsbereiche"
     >
       <div className="service-bridge-container">
@@ -26,11 +32,11 @@ export default function ServiceBridge() {
         <a
           href="#services"
           onClick={scrollToService('services')}
-          className="service-bridge-item btn-slide-left"
+          className={`service-bridge-item ${isTransportActive ? 'is-sequence-active' : ''}`}
           aria-label="Zu Transportlogistik scrollen"
         >
           <div className="service-bridge-icon-wrap" aria-hidden="true">
-            <Truck size={36} strokeWidth={2} className="service-bridge-icon" />
+            <TranscargoTruckIcon size={50} className="service-bridge-icon" />
           </div>
           <span className="service-bridge-title">Transportlogistik</span>
           <div className="service-bridge-arrow-wrap" aria-hidden="true">
@@ -45,11 +51,11 @@ export default function ServiceBridge() {
         <a
           href="#lagerlogistik"
           onClick={scrollToService('lagerlogistik')}
-          className="service-bridge-item btn-slide-right"
+          className={`service-bridge-item ${isLagerActive ? 'is-sequence-active' : ''}`}
           aria-label="Zu Lagerlogistik scrollen"
         >
           <div className="service-bridge-icon-wrap" aria-hidden="true">
-            <Warehouse size={36} strokeWidth={2} className="service-bridge-icon" />
+            <TranscargoWarehouseIcon size={50} className="service-bridge-icon" />
           </div>
           <span className="service-bridge-title">Lagerlogistik</span>
           <div className="service-bridge-arrow-wrap" aria-hidden="true">

@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { 
-  Recycle, 
   Warehouse, 
   Package, 
   ArrowRight, 
@@ -10,90 +9,117 @@ import {
   PhoneCall 
 } from 'lucide-react';
 
-// Custom SVG Icon matching the retail display shelving stand in the reference
-function DisplayStandIcon({ size = 28, className = "" }) {
+// Custom SVG Icon: Truck driving toward a factory (Produktionsversorgung)
+function ProductionSupplyIcon({ size = 32, className = '' }) {
   return (
-    <svg 
-      width={size} 
-      height={size} 
-      viewBox="0 0 24 24" 
-      fill="none" 
-      stroke="currentColor" 
-      strokeWidth="1.8" 
-      strokeLinecap="round" 
-      strokeLinejoin="round" 
+    <svg
+      width={Math.round((size * 38) / 28)}
+      height={size}
+      viewBox="0 0 38 28"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      <rect x="4" y="2" width="16" height="5" rx="1" />
-      <rect x="4" y="9" width="16" height="5" rx="1" />
-      <rect x="4" y="16" width="16" height="5" rx="1" />
-      <path d="M7 4h10M7 11h10M7 18h10" />
-      <path d="M6 21v2M18 21v2" />
+      {/* Truck on left driving right toward factory */}
+      <rect x="1.5" y="13.5" width="9.5" height="6.5" rx="0.8" />
+      <path d="M11 15.5h3.2l1.8 2.2v2.3H11v-4.5z" />
+      <circle cx="4.5" cy="21.5" r="1.5" />
+      <circle cx="8.5" cy="21.5" r="1.5" />
+      <circle cx="13.5" cy="21.5" r="1.5" />
+
+      {/* Factory on right */}
+      <path d="M19 22V12l4.5 2.6V12l4.5 2.6V12l4.5 2.6V22H19z" />
+      <path d="M32.5 14.6V4.5h3V22h-3" />
+      <rect x="21" y="17.2" width="2.2" height="2.2" />
+      <rect x="24.8" y="17.2" width="2.2" height="2.2" />
+      <rect x="28.6" y="17.2" width="2.2" height="2.2" />
+    </svg>
+  );
+}
+
+// Custom SVG Icon: Truck driving away from a factory (Produktionsentsorgung)
+function ProductionDisposalIcon({ size = 32, className = '' }) {
+  return (
+    <svg
+      width={Math.round((size * 38) / 28)}
+      height={size}
+      viewBox="0 0 38 28"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Factory on left */}
+      <path d="M2.5 22V4.5h3v10.1L10 12v2.6L14.5 12v2.6L19 12v10H2.5z" />
+      <rect x="6.5" y="17.2" width="2.2" height="2.2" />
+      <rect x="10.3" y="17.2" width="2.2" height="2.2" />
+      <rect x="14.1" y="17.2" width="2.2" height="2.2" />
+
+      {/* Truck on right driving right away from factory */}
+      <rect x="21.5" y="13.5" width="9.5" height="6.5" rx="0.8" />
+      <path d="M31 15.5h3.2l1.8 2.2v2.3H31v-4.5z" />
+      <circle cx="24.5" cy="21.5" r="1.5" />
+      <circle cx="28.5" cy="21.5" r="1.5" />
+      <circle cx="33.5" cy="21.5" r="1.5" />
     </svg>
   );
 }
 
 const LAGER_SERVICES = [
   {
-    id: 'produktionsentsorgung',
-    number: '01',
-    title: 'Produktionsentsorgung',
-    subtitle: 'Materialfluss & Entsorgungslogistik',
-    description: 'Eine reibungslose Produktionsumgebung braucht durchdachte Entsorgungsprozesse. Wir unterstützen die strukturierte Abführung von Produktionsresten und Materialien, damit betriebliche Abläufe effizient organisiert bleiben.',
-    features: [
-      'Strukturierte Abführung direkt an Fertigungslinien',
-      'Bereitstellung passender Sammel- und Behältersysteme',
-      'Effiziente Taktung zur Vermeidung von Produktionsstillständen'
-    ],
-    image: './images/lager_card1_clean.jpg',
-    imageAlt: 'Industrielle Produktionsentsorgung und Materialbehälter',
-    icon: Recycle,
-  },
-  {
     id: 'warehouse-service',
-    number: '02',
     title: 'Lagerservice',
     subtitle: 'Lagerhaltung & Bestandsorganisation',
     description: 'Zuverlässige Lagerprozesse bilden die Grundlage einer funktionierenden Lieferkette. Unser Lagerservice unterstützt die strukturierte Lagerung und Organisation Ihrer Waren sowie effiziente Abläufe innerhalb der Logistik.',
     features: [
-      'Moderne Hochregallager und flexible Blocklagerflächen',
+      'Moderne Lagerstrukturen und flexible Blocklagerflächen',
       'Transparente Bestandsführung und sichere Lagerung',
       'Höchste Sorgfalt bei Einlagerung und Auslagerung'
     ],
-    image: './images/lager_card2_clean.jpg',
-    imageAlt: 'Hochregallager und strukturierte Palettenlagerung',
     icon: Warehouse,
   },
   {
-    id: 'kommissionierung-versand',
-    number: '03',
-    title: 'Kommissionierung & Versand',
-    subtitle: 'Kommissionierung & Verpackung',
-    description: 'Von der Zusammenstellung der Waren bis zur Versandvorbereitung kommt es auf präzise Abläufe an. Wir unterstützen organisierte Kommissionierungs- und Versandprozesse für einen zuverlässigen Warenfluss.',
+    id: 'produktionsversorgung',
+    title: 'Produktionsversorgung',
+    subtitle: 'Zuführung & Just-in-Time-Logistik',
+    description: 'Eine reibungslose Produktion braucht durchdachte Versorgungsprozesse. Wir unterstützen die strukturierte Zuführung Ihrer Rohstoffe und Materialien, damit betriebliche Abläufe effizient und unterbrechungsfrei bleiben.',
     features: [
-      'Präzise Zusammenstellung nach Ihren Auftragsdaten',
-      'Fachgerechte Verpackung, Kennzeichnung und Versandbereitstellung',
-      'Optimierte Durchlaufzeiten für termingerechten Warenausgang'
+      'Strukturierte Zuführung direkt an Ihren Produktionsstandort.',
+      'Effiziente Taktung zur Vermeidung von Produktionsstillständen durch Materialengpässe',
+      'Bedarfsgerechte Bereitstellung durch auftragsbezogene Sequenzierung und Just-in-time-Anlieferung am Produktionsstandort'
     ],
-    image: './images/lager_card3_clean.jpg',
-    imageAlt: 'Organisierte Kommissionierung und Fördertechnik',
-    icon: Package,
+    icon: ProductionSupplyIcon,
   },
   {
-    id: 'displaybau',
-    number: '04',
-    title: 'Displaybau',
-    subtitle: 'Konfektionierung & POS-Präsentation',
-    description: 'Für wirkungsvolle Produktpräsentationen kommt es auf eine sorgfältige Umsetzung an. Unser Displaybau unterstützt die Zusammenstellung und Vorbereitung von Displays nach den jeweiligen Anforderungen Ihres Projekts.',
+    id: 'produktionsentsorgung',
+    title: 'Produktionsentsorgung',
+    subtitle: 'Abführung & Entsorgungslogistik',
+    description: 'Eine reibungslose Produktion braucht durchdachte Entsorgungsprozesse. Wir unterstützen die strukturierte Abführung Ihrer Erzeugnisse, damit betriebliche Abläufe effizient und unterbrechungsfrei bleiben.',
     features: [
-      'Fachgerechter Aufbau und Bestückung von Verkaufsdisplays',
-      'Sichere Verpackung und Transportsicherung für den Handel',
-      'Termintreue Koordination bis zum Point of Sale'
+      'Strukturierte Abführung direkt an Ihrem Produktionsstandort zur Vermeidung von Lagerengpässen',
+      'Effiziente Taktung durch flexible Bereitstellung von Laderaum zur Verhinderung von Produktionsstillständen',
+      'Lagerung mit auftragsbezogener Kommissionierung und Auslieferung an den Endkunden'
     ],
-    image: './images/lager_card4_clean.jpg',
-    imageAlt: 'Displaybau und POS-Warenpräsentation auf Paletten',
-    icon: DisplayStandIcon,
+    icon: ProductionDisposalIcon,
+  },
+  {
+    id: 'kommissionierung-versand',
+    title: 'Kommissionierung & Versand',
+    subtitle: 'Kommissionierung & Verpackung',
+    description: 'Von der Zusammenstellung der Waren bis zur Versandvorbereitung kommt es auf präzise Abläufe an. Wir führen die Kommissionierung und Versandvorbereitung so aus, dass jede Lieferung pünktlich und sicher auf den Weg gebracht wird.',
+    features: [
+      'Präzise Zusammenstellung nach Ihren Auftragsdaten.',
+      'Moderne Lagerorganisation durch digitale Prozesse wie Pick-by-Scan',
+      'Fachgerechte Verpackung, Palettierung und Etikettierung (Value Added Services)'
+    ],
+    icon: Package,
   }
 ];
 
@@ -106,11 +132,38 @@ const BRAND_VALUES = [
 
 export default function LagerlogistikSection() {
   const [activeModalId, setActiveModalId] = useState(null);
+  const [seqHighlightIdx, setSeqHighlightIdx] = useState(null);
   const cardRefs = useRef({});
   const lastFocusedCardRef = useRef(null);
   const modalCloseBtnRef = useRef(null);
+  const seqTimersRef = useRef([]);
 
   const activeService = LAGER_SERVICES.find((s) => s.id === activeModalId) || null;
+
+  const clearSequenceTimers = useCallback(() => {
+    seqTimersRef.current.forEach((t) => clearTimeout(t));
+    seqTimersRef.current = [];
+  }, []);
+
+  useEffect(() => {
+    return () => clearSequenceTimers();
+  }, [clearSequenceTimers]);
+
+  // Trigger sequential hover-style highlight across the 4 service cards
+  const triggerCardSequence = useCallback(() => {
+    clearSequenceTimers();
+    const stepMs = 420;
+    LAGER_SERVICES.forEach((_, idx) => {
+      const t = setTimeout(() => {
+        setSeqHighlightIdx(idx);
+      }, idx * stepMs);
+      seqTimersRef.current.push(t);
+    });
+    const endTimer = setTimeout(() => {
+      setSeqHighlightIdx(null);
+    }, LAGER_SERVICES.length * stepMs);
+    seqTimersRef.current.push(endTimer);
+  }, [clearSequenceTimers]);
 
   const openModal = useCallback((id) => {
     lastFocusedCardRef.current = cardRefs.current[id] || null;
@@ -163,19 +216,13 @@ export default function LagerlogistikSection() {
           1. UPPER SECTION: ASYMMETRIC SPLIT COMPOSITION (IMAGE ON LEFT, CONTENT ON RIGHT)
           ==================================================================== */}
       <div className="lager-hero-split-stage">
-        {/* Subtle Watermark '02' behind right content */}
-        <div className="lager-hero-watermark" aria-hidden="true">
-          <span>02</span>
-        </div>
-
         <div className="lager-hero-container">
           {/* Left Column: Prominent Angled Warehouse Photograph (Opposite of Transport) */}
           <div className="lager-hero-image-col">
             <div className="lager-image-frame">
-              <span className="ki-badge lager-hero-ki-badge">KI-generiert</span>
               <img 
-                src="./images/lager_warehouse_forklift.jpg" 
-                alt="Gabelstapler bei der Palettenlogistik im Hochregallager"
+                src="./images/linde_e20_lagerhaus.png" 
+                alt="Linde E20 Elektrostapler mit Pieper-Logo im modernen Lagerhaus"
                 className="lager-forklift-photo"
                 width="1440"
                 height="800"
@@ -183,9 +230,6 @@ export default function LagerlogistikSection() {
               />
               <div className="lager-lighting-overlay" aria-hidden="true" />
             </div>
-
-            {/* Editorial Angled Accent Blade on far-left edge */}
-            <div className="lager-far-left-blade" aria-hidden="true" />
           </div>
 
           {/* Right Column: Intro Copy, CTA & Brand Values */}
@@ -201,27 +245,28 @@ export default function LagerlogistikSection() {
               <span className="lager-heading-dark">Lagerlösungen,</span>
               <br />
               <span className="lager-heading-dark">die </span>
-              <span className="lager-heading-lime">weiterdenken.</span>
+              <span className="lager-heading-lime">Flexibilität bieten.</span>
             </h2>
 
             {/* Supporting Copy */}
             <p className="lager-supporting-text">
-              Von der Produktionsentsorgung bis zum Versand: Wir unterstützen 
+              Von der Produktionsversorgung bis zum Versand: Wir unterstützen 
               effiziente Warenflüsse mit durchdachten Lagerprozessen und 
               zuverlässiger Umsetzung.
             </p>
 
             {/* Bottom Row: CTA Button + Divider + Brand Values List */}
             <div className="lager-action-brand-row">
-              {/* CTA Button */}
-              <a 
-                href="#lager-cards" 
+              {/* CTA Button triggers sequential highlight across the 4 cards */}
+              <button
+                type="button"
+                onClick={triggerCardSequence}
                 className="lager-cta-button btn-slide-left"
-                aria-label="Zu unseren Lagerleistungen scrollen"
+                aria-label="Unsere Serviceleistungen nacheinander hervorheben"
               >
-                <span>Unsere Leistungen</span>
+                <span>Unsere Serviceleistungen</span>
                 <ArrowRight size={16} strokeWidth={2.4} className="lager-btn-arrow" aria-hidden="true" />
-              </a>
+              </button>
 
               {/* Vertical low-contrast divider */}
               <div className="lager-brand-divider" aria-hidden="true" />
@@ -245,13 +290,14 @@ export default function LagerlogistikSection() {
       <div id="lager-cards" className="lager-cards-section-wrapper">
         <div className="lager-cards-container">
           <div className="lager-cards-grid" role="list" aria-label="Lagerlogistik Dienstleistungen">
-            {LAGER_SERVICES.map((service) => {
+            {LAGER_SERVICES.map((service, idx) => {
               const IconComp = service.icon;
+              const isSeqHighlighted = seqHighlightIdx === idx;
               return (
                 <div
                   key={service.id}
                   ref={(el) => { cardRefs.current[service.id] = el; }}
-                  className={`lager-service-card lager-card-${service.id}`}
+                  className={`lager-service-card lager-card-${service.id} ${isSeqHighlighted ? 'is-seq-highlighted' : ''}`}
                   role="button"
                   tabIndex={0}
                   onClick={() => openModal(service.id)}
@@ -264,14 +310,8 @@ export default function LagerlogistikSection() {
                   aria-haspopup="dialog"
                   aria-label={`${service.title} Details anzeigen`}
                 >
-                  {/* Subtle dark gradient overlay - NO background image as requested */}
+                  {/* Subtle dark gradient overlay - NO background image & NO numbering */}
                   <div className="lager-card-dark-gradient" aria-hidden="true" />
-
-                  {/* Top-Right Number Indicator (01 —, 02 —, 03 —, 04 —) */}
-                  <div className="lager-card-index-indicator" aria-hidden="true">
-                    <span>{service.number}</span>
-                    <span className="lager-card-dash">—</span>
-                  </div>
 
                   {/* Card Interactive Content Area */}
                   <div className="lager-card-foreground">
@@ -319,14 +359,8 @@ export default function LagerlogistikSection() {
             aria-describedby="lager-modal-desc"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header Banner */}
+            {/* Modal Header Banner (Clean dark header with Pieper logo + service icon, no photos) */}
             <div className="lager-modal-banner">
-              <span className="ki-badge">KI-generiert</span>
-              <img 
-                src={activeService.image} 
-                alt={activeService.imageAlt}
-                className="lager-modal-banner-img"
-              />
               <div className="lager-modal-banner-gradient" aria-hidden="true" />
 
               {/* Service Icon Badge */}
@@ -334,11 +368,18 @@ export default function LagerlogistikSection() {
                 <activeService.icon size={26} strokeWidth={2} className="lager-modal-badge-icon" />
               </div>
 
+              {/* Clean Pieper Logo in Header */}
+              <img
+                src="./images/pieper_logo_white.png"
+                alt="Pieper Internationale Transporte"
+                className="lager-modal-logo"
+              />
+
               {/* Close Button */}
               <button 
                 ref={modalCloseBtnRef}
                 type="button" 
-                onClick={closeModal}
+                onClick={closeModal} 
                 className="lager-modal-close-btn btn-slide-right"
                 aria-label="Modal schließen"
               >
@@ -363,7 +404,7 @@ export default function LagerlogistikSection() {
 
               {/* Key Features Checklist */}
               <div className="lager-modal-features">
-                <h4 className="lager-modal-features-heading">Vorteile und Leistungsmerkmale</h4>
+                <h4 className="lager-modal-features-heading">Ihre Vorteile im Überblick</h4>
                 <ul className="lager-features-list">
                   {activeService.features.map((feat) => (
                     <li key={feat} className="lager-feature-item">
@@ -378,7 +419,19 @@ export default function LagerlogistikSection() {
               <div className="lager-modal-actions">
                 <a 
                   href="#kontakt" 
-                  onClick={closeModal}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.body.style.overflow = '';
+                    setActiveModalId(null);
+                    requestAnimationFrame(() => {
+                      const target = document.getElementById('kontakt');
+                      if (target) {
+                        const fixedHeight = window.innerWidth <= 768 ? 68 : 76;
+                        const top = target.getBoundingClientRect().top + window.scrollY - fixedHeight;
+                        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                      }
+                    });
+                  }}
                   className="lager-modal-contact-cta btn-slide-left"
                 >
                   <PhoneCall size={16} aria-hidden="true" />
