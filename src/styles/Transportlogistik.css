@@ -43,7 +43,7 @@
   margin: 0 auto;
   padding: clamp(3.5rem, 5vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(7.5rem, 9.5vw, 10rem);
   display: grid;
-  grid-template-columns: 1.05fr 1.15fr;
+  grid-template-columns: 1.04fr 1.06fr;
   gap: clamp(2.5rem, 4.5vw, 5rem);
   align-items: center;
 }
@@ -175,26 +175,27 @@
   line-height: 1.25;
 }
 
-/* Right Column: Prominent Angled Truck Photograph */
+/* Right Column: Full-width & full-height 4:3 truck photograph (1152x864) */
 .v2-hero-image-col {
   position: relative;
   width: 100%;
-  height: 440px;
+  aspect-ratio: 1152 / 864;
+  height: auto;
 }
 
 .v2-truck-frame {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 20px 45px rgba(6, 27, 24, 0.14);
-  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0% 100%);
   background-color: #061B18;
+  border: 1px solid rgba(6, 27, 24, 0.08);
 }
 
 .v2-truck-frame .ki-badge {
-  left: calc(14% + 14px);
+  left: 14px;
   top: 10px;
 }
 
@@ -202,7 +203,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: center center;
   display: block;
   transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -677,21 +678,13 @@
 @media (max-width: 1180px) {
   .v2-hero-container {
     grid-template-columns: 1fr;
-    gap: 3rem;
-    padding-bottom: 7.5rem;
+    gap: 2.75rem;
+    padding-bottom: 5.5rem;
   }
 
   .v2-hero-image-col {
-    height: 380px;
-  }
-
-  .v2-truck-frame {
-    clip-path: none;
-  }
-
-  .v2-truck-frame .ki-badge {
-    left: 10px;
-    top: 10px;
+    max-width: 640px;
+    margin: 0 auto;
   }
 
   .v2-far-right-blade {
@@ -699,7 +692,7 @@
   }
 
   .v2-cards-section-wrapper {
-    margin-top: -60px;
+    margin-top: -35px;
   }
 
   .v2-cards-grid {
@@ -714,15 +707,16 @@
 
 @media (max-width: 768px) {
   .v2-hero-container {
-    padding: 3.5rem 1.25rem 6.5rem;
-  }
-
-  .v2-heading {
-    font-size: 2.25rem;
+    padding: 3.5rem 1.25rem 2.25rem;
+    gap: 2rem;
   }
 
   .v2-hero-image-col {
-    height: 280px;
+    max-width: 100%;
+  }
+
+  .v2-heading {
+    font-size: clamp(1.9rem, 7vw, 2.25rem);
   }
 
   .v2-action-brand-row {
@@ -735,23 +729,31 @@
     display: none;
   }
 
+  .v2-brand-values-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.15rem;
+  }
+
   .v2-cta-button {
     width: 100%;
     justify-content: center;
+    white-space: normal;
+    text-align: center;
   }
 
   .v2-cards-section-wrapper {
-    margin-top: -45px;
+    margin-top: 0;
     padding: 0 1.25rem 3.5rem;
   }
 
   .v2-cards-grid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   .v2-service-card {
-    height: 165px;
+    height: 155px;
   }
 
   .v2-modal-banner {

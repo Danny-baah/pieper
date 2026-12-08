@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { SCENES } from '../config/scenes';
 
 export default function VideoBackground({
@@ -9,6 +9,19 @@ export default function VideoBackground({
   onManualSwitchHandled,
 }) {
   const videoRefs = useRef([]);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 768px)').matches : false
+  );
+
+  // Switch cleanly between desktop (16:9) and mobile (9:16) hero videos
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mediaQuery = window.matchMedia('(max-width: 768px)');
+    const handleChange = (event) => setIsMobile(event.matches);
+
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
 
   // Handle manual scene jump from progress segments
   useEffect(() => {
@@ -62,7 +75,7 @@ export default function VideoBackground({
     return () => {
       resetTimers.forEach((t) => clearTimeout(t));
     };
-  }, [activeSceneIndex]);
+  }, [activeSceneIndex, isMobile]);
 
   const handleTimeUpdate = (idx) => (e) => {
     if (idx !== activeSceneIndex) return;
@@ -80,23 +93,38 @@ export default function VideoBackground({
     onSceneChange(nextIndex);
   };
 
+  const handleCanPlay = (idx) => (e) => {
+    if (idx !== activeSceneIndex) return;
+    const video = e.currentTarget;
+    if (video.paused) {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  };
+
   return (
     <div className="hero-video-container" aria-hidden="true">
       {SCENES.map((scene, idx) => {
         const isActive = idx === activeSceneIndex;
+        const src = isMobile && scene.mobileVideoSrc ? scene.mobileVideoSrc : scene.videoSrc;
+        const objectPosition = isMobile
+          ? scene.mobileObjectPosition || 'center center'
+          : scene.objectPosition || 'center center';
+
         return (
           <video
             key={scene.id}
             ref={(el) => {
               videoRefs.current[idx] = el;
             }}
-            src={scene.videoSrc}
+            src={src}
             className={`hero-video-continuous ${isActive ? 'is-active' : ''}`}
-            style={{ objectPosition: scene.objectPosition || 'center center' }}
+            style={{ objectPosition }}
             muted
             playsInline
             autoPlay={idx === 0}
             preload="auto"
+            onCanPlay={handleCanPlay(idx)}
             onTimeUpdate={handleTimeUpdate(idx)}
             onEnded={handleEnded(idx)}
           />

@@ -1,18 +1,20 @@
 /**
  * Pieper Internationale Transporte - Central Scene Configuration
- * Four individual hero video sequences (seq1.mp4 – seq4.mp4):
- *   Scene 0: Transportlogistik (Kofferauflieger sunny highway)
+ * Four individual hero video sequences with dedicated desktop (16:9) & mobile (9:16) clips:
+ *   Scene 0: Transportlogistik (Kofferauflieger sunset highway)
  *   Scene 1: Lagerlogistik (Linde E20 straight warehouse aisle)
  *   Scene 2: Transportlogistik (Kofferauflieger Autobahn without Iveco branding)
- *   Scene 3: Lagerlogistik (Linde E20 expansive warehouse)
+ *   Scene 3: Lagerlogistik (Linde E20 expansive warehouse with driver)
  */
 
 export const SCENES = [
   {
     id: 'transport-a',
     index: 0,
-    videoSrc: './videos/seq1.mp4',
-    objectPosition: '70% center',
+    videoSrc: './videos/seq1_updated.mp4',
+    mobileVideoSrc: './videos/seq1_mobile.mp4',
+    objectPosition: 'center center',
+    mobileObjectPosition: 'center center',
     serviceCategory: 'Transportlogistik',
     overline: 'PIEPER INTERNATIONALE TRANSPORTE',
     headlinePrefix: 'Transportlogistik,',
@@ -24,7 +26,9 @@ export const SCENES = [
     id: 'warehouse-a',
     index: 1,
     videoSrc: './videos/seq2.mp4',
+    mobileVideoSrc: './videos/seq2_mobile.mp4',
     objectPosition: 'center center',
+    mobileObjectPosition: 'center center',
     serviceCategory: 'Lagerlogistik',
     overline: 'PIEPER INTERNATIONALE TRANSPORTE',
     headlinePrefix: 'Lagerlogistik,',
@@ -35,8 +39,10 @@ export const SCENES = [
   {
     id: 'transport-b',
     index: 2,
-    videoSrc: './videos/seq3.mp4',
-    objectPosition: '72% center',
+    videoSrc: './videos/seq3_updated.mp4',
+    mobileVideoSrc: './videos/seq3_mobile.mp4',
+    objectPosition: 'center center',
+    mobileObjectPosition: 'center center',
     serviceCategory: 'Transportlogistik',
     overline: 'PIEPER INTERNATIONALE TRANSPORTE',
     headlinePrefix: 'Transportlogistik,',
@@ -47,8 +53,10 @@ export const SCENES = [
   {
     id: 'warehouse-b',
     index: 3,
-    videoSrc: './videos/seq4.mp4',
+    videoSrc: './videos/seq4_updated.mp4',
+    mobileVideoSrc: './videos/seq4_mobile.mp4',
     objectPosition: 'center center',
+    mobileObjectPosition: 'center center',
     serviceCategory: 'Lagerlogistik',
     overline: 'PIEPER INTERNATIONALE TRANSPORTE',
     headlinePrefix: 'Lagerlogistik,',

@@ -39,8 +39,8 @@ export default function Footer() {
             alt="Gabelstapler mit Pieper Logo und Palette"
             className="footer-facility-sunset-photo"
             loading="lazy"
-            width="1350"
-            height="540"
+            width="1306"
+            height="531"
           />
           <div className="footer-facility-gradient-overlay" />
         </div>

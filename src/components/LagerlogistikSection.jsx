@@ -224,8 +224,8 @@ export default function LagerlogistikSection() {
                 src="./images/linde_e20_lagerhaus.png" 
                 alt="Linde E20 Elektrostapler mit Pieper-Logo im modernen Lagerhaus"
                 className="lager-forklift-photo"
-                width="1440"
-                height="800"
+                width="1447"
+                height="1087"
                 loading="lazy"
               />
               <div className="lager-lighting-overlay" aria-hidden="true" />

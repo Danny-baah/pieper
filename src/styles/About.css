@@ -41,8 +41,8 @@
   margin: 0 auto;
   padding: clamp(4.5rem, 7vw, 7rem) clamp(1.25rem, 4vw, 3.5rem);
   display: grid;
-  grid-template-columns: 1.02fr 1.18fr;
-  gap: clamp(2.5rem, 5vw, 5rem);
+  grid-template-columns: 1.08fr 0.96fr;
+  gap: clamp(2.5rem, 4.5vw, 4.5rem);
   align-items: center;
 }
 
@@ -217,14 +217,16 @@
   box-shadow: 0 20px 42px rgba(6, 27, 24, 0.16);
 }
 
-/* Truck Card: Framed so the complete IVECO vehicle + trailer are cleanly visible */
+/* Truck Card: Natural panoramic ratio (2043x591) so full width & height remain uncropped */
 .about-card-truck {
-  height: clamp(230px, 22vw, 270px);
+  aspect-ratio: 2043 / 591;
+  height: auto;
 }
 
-/* Warehouse Card: Showcases the high-bay racking and operations */
+/* Warehouse Card: Full natural 4:3 (1448x1086) height so forklift mast & forks are never truncated */
 .about-card-warehouse {
-  height: clamp(210px, 20vw, 250px);
+  aspect-ratio: 1448 / 1086;
+  height: auto;
 }
 
 .about-card-img {
@@ -236,7 +238,7 @@
 }
 
 .about-truck-img {
-  object-position: 62% center;
+  object-position: center center;
 }
 
 .about-warehouse-img {
@@ -430,16 +432,13 @@
 @media (max-width: 1180px) {
   .about-main-container {
     grid-template-columns: 1fr;
-    gap: 3.5rem;
+    gap: 3rem;
     padding: 4rem clamp(1.25rem, 4vw, 2.5rem);
   }
 
-  .about-card-truck {
-    height: clamp(240px, 32vw, 300px);
-  }
-
-  .about-card-warehouse {
-    height: clamp(220px, 30vw, 280px);
+  .about-showcase-stack {
+    max-width: 680px;
+    margin: 0 auto;
   }
 
   .stats-band-container {
@@ -463,7 +462,7 @@
   }
 
   .about-heading {
-    font-size: 2.15rem;
+    font-size: clamp(1.9rem, 7vw, 2.25rem);
   }
 
   .about-paragraph {
@@ -473,7 +472,7 @@
 
   .about-value-points {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1.25rem;
     margin-bottom: 2.25rem;
   }
 
@@ -484,18 +483,13 @@
   .about-cta-button {
     width: 100%;
     justify-content: center;
+    white-space: normal;
+    text-align: center;
   }
 
   .about-showcase-stack {
     gap: 1rem;
-  }
-
-  .about-card-truck {
-    height: clamp(190px, 48vw, 230px);
-  }
-
-  .about-card-warehouse {
-    height: clamp(180px, 44vw, 220px);
+    max-width: 100%;
   }
 
   .about-stats-band {
