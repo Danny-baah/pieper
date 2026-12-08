@@ -1,24 +1,18 @@
 /**
  * Pieper Internationale Transporte - Central Scene Configuration
- * Using unified continuous video stream (IMG_3138.MOV desktop, IMG_3139.MOV mobile)
- * Timestamps:
- *   Scene 0: 0.0s - 10.0s (Transportlogistik)
- *   Scene 1: 10.0s - 20.0s (Lagerlogistik)
- *   Scene 2: 20.0s - 27.9s (Transportlogistik)
+ * Four individual hero video sequences (seq1.mp4 – seq4.mp4):
+ *   Scene 0: Transportlogistik (Kofferauflieger sunny highway)
+ *   Scene 1: Lagerlogistik (Linde E20 straight warehouse aisle)
+ *   Scene 2: Transportlogistik (Kofferauflieger Autobahn without Iveco branding)
+ *   Scene 3: Lagerlogistik (Linde E20 expansive warehouse)
  */
-
-export const COMBINED_VIDEOS = {
-  desktop: './videos/IMG_3144.MOV',
-  mobile: './videos/IMG_3145.MOV',
-  duration: 25.83,
-};
 
 export const SCENES = [
   {
     id: 'transport-a',
     index: 0,
-    startTime: 0.0,
-    endTime: 9.9,
+    videoSrc: './videos/seq1.mp4',
+    objectPosition: '70% center',
     serviceCategory: 'Transportlogistik',
     overline: 'PIEPER INTERNATIONALE TRANSPORTE',
     headlinePrefix: 'Transportlogistik,',
@@ -27,10 +21,10 @@ export const SCENES = [
     supportingText: 'Zuverlässige Transporte.\nPräzise geplant. Sicher ans Ziel.',
   },
   {
-    id: 'warehouse',
+    id: 'warehouse-a',
     index: 1,
-    startTime: 9.9,
-    endTime: 17.9,
+    videoSrc: './videos/seq2.mp4',
+    objectPosition: 'center center',
     serviceCategory: 'Lagerlogistik',
     overline: 'PIEPER INTERNATIONALE TRANSPORTE',
     headlinePrefix: 'Lagerlogistik,',
@@ -41,14 +35,26 @@ export const SCENES = [
   {
     id: 'transport-b',
     index: 2,
-    startTime: 17.9,
-    endTime: 25.83,
+    videoSrc: './videos/seq3.mp4',
+    objectPosition: '72% center',
     serviceCategory: 'Transportlogistik',
     overline: 'PIEPER INTERNATIONALE TRANSPORTE',
     headlinePrefix: 'Transportlogistik,',
     headlineSecondLinePrefix: 'auf die ',
     highlightWord: 'Verlass ist.',
     supportingText: 'Vom Start bis ans Ziel.\nIhr Partner für zuverlässige Transporte.',
+  },
+  {
+    id: 'warehouse-b',
+    index: 3,
+    videoSrc: './videos/seq4.mp4',
+    objectPosition: 'center center',
+    serviceCategory: 'Lagerlogistik',
+    overline: 'PIEPER INTERNATIONALE TRANSPORTE',
+    headlinePrefix: 'Lagerlogistik,',
+    headlineSecondLinePrefix: 'die ',
+    highlightWord: 'Platz für Wachstum schafft.',
+    supportingText: 'Vom Wareneingang bis zur pünktlichen Auslieferung.\nIhr Partner für eine perfekt organisierte Zukunft.',
   },
 ];
 

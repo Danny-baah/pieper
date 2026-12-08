@@ -1,5 +1,5 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { COMBINED_VIDEOS, SCENES } from '../config/scenes';
+import React, { useRef, useEffect } from 'react';
+import { SCENES } from '../config/scenes';
 
 export default function VideoBackground({
   activeSceneIndex,
@@ -8,105 +8,100 @@ export default function VideoBackground({
   manualTargetIndex,
   onManualSwitchHandled,
 }) {
-  const [isMobile, setIsMobile] = useState(() => 
-    typeof window !== 'undefined' ? window.matchMedia('(max-width: 768px)').matches : false
-  );
+  const videoRefs = useRef([]);
 
-  const videoRef = useRef(null);
-  const activeSceneIndexRef = useRef(activeSceneIndex);
-
-  useEffect(() => {
-    activeSceneIndexRef.current = activeSceneIndex;
-  }, [activeSceneIndex]);
-
-  // Track viewport mobile/desktop
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(max-width: 768px)');
-    const handleMediaChange = (e) => setIsMobile(e.matches);
-
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener('change', handleMediaChange);
-    } else {
-      mediaQuery.addListener(handleMediaChange);
-    }
-
-    return () => {
-      if (mediaQuery.removeEventListener) {
-        mediaQuery.removeEventListener('change', handleMediaChange);
-      } else {
-        mediaQuery.removeListener(handleMediaChange);
-      }
-    };
-  }, []);
-
-  const videoSrc = isMobile ? COMBINED_VIDEOS.mobile : COMBINED_VIDEOS.desktop;
-
-  // Initial playback
-  useEffect(() => {
-    const video = videoRef.current;
-    if (video) {
-      video.muted = true;
-      video.play().catch((err) => {
-        console.warn('Autoplay prevented:', err);
-      });
-    }
-  }, [videoSrc]);
-
-  // Handle manual scene jump from service selector or progress bar
+  // Handle manual scene jump from progress segments
   useEffect(() => {
     if (manualTargetIndex !== null && manualTargetIndex !== undefined) {
-      const video = videoRef.current;
-      if (video) {
-        const targetScene = SCENES[manualTargetIndex] || SCENES[0];
-        video.currentTime = targetScene.startTime;
-        onSceneChange(manualTargetIndex);
+      const clampedIndex = Math.max(0, Math.min(manualTargetIndex, SCENES.length - 1));
+      const targetVideo = videoRefs.current[clampedIndex];
+      if (targetVideo) {
+        try {
+          targetVideo.currentTime = 0;
+        } catch {
+          // Video metadata not yet loaded
+        }
+        targetVideo.play().catch(() => {});
       }
+      onSceneChange(clampedIndex);
+      onProgressUpdate(0);
       onManualSwitchHandled();
     }
-  }, [manualTargetIndex, onSceneChange, onManualSwitchHandled]);
+  }, [manualTargetIndex, onSceneChange, onProgressUpdate, onManualSwitchHandled]);
 
-  // Timeupdate handler: detect scene changes & drive real progress
-  const handleTimeUpdate = () => {
-    const video = videoRef.current;
-    if (!video) return;
+  // Synchronize playback across the 4 preloaded video clips
+  useEffect(() => {
+    const resetTimers = [];
 
-    const currentTime = video.currentTime;
+    videoRefs.current.forEach((video, idx) => {
+      if (!video) return;
 
-    // Determine active scene dynamically from SCENES timestamp ranges
-    let currentSceneIdx = 0;
-    for (let i = 0; i < SCENES.length; i += 1) {
-      if (currentTime >= SCENES[i].startTime) {
-        currentSceneIdx = i;
+      if (idx === activeSceneIndex) {
+        video.muted = true;
+        try {
+          video.currentTime = 0;
+        } catch {
+          // Video metadata not yet loaded
+        }
+        video.play().catch((err) => {
+          console.warn('Autoplay prevented:', err);
+        });
+      } else {
+        const timer = setTimeout(() => {
+          video.pause();
+          try {
+            video.currentTime = 0;
+          } catch {
+            // Video metadata not yet loaded
+          }
+        }, 280);
+        resetTimers.push(timer);
       }
-    }
+    });
 
-    if (currentSceneIdx !== activeSceneIndexRef.current) {
-      onSceneChange(currentSceneIdx);
-    }
+    return () => {
+      resetTimers.forEach((t) => clearTimeout(t));
+    };
+  }, [activeSceneIndex]);
 
-    // Calculate progress within current scene (0.0 to 1.0)
-    const currentScene = SCENES[currentSceneIdx];
-    const sceneDuration = currentScene.endTime - currentScene.startTime;
-    const sceneElapsed = Math.max(0, currentTime - currentScene.startTime);
-    const progress = Math.min(Math.max(sceneElapsed / sceneDuration, 0), 1);
+  const handleTimeUpdate = (idx) => (e) => {
+    if (idx !== activeSceneIndex) return;
+    const video = e.currentTarget;
+    if (!video || !video.duration) return;
 
+    const progress = Math.min(Math.max(video.currentTime / video.duration, 0), 1);
     onProgressUpdate(progress);
+  };
+
+  const handleEnded = (idx) => () => {
+    if (idx !== activeSceneIndex) return;
+    const nextIndex = (activeSceneIndex + 1) % SCENES.length;
+    onProgressUpdate(0);
+    onSceneChange(nextIndex);
   };
 
   return (
     <div className="hero-video-container" aria-hidden="true">
-      {/* Single Unified Continuous Background Video */}
-      <video
-        ref={videoRef}
-        src={videoSrc}
-        className="hero-video-continuous"
-        muted
-        playsInline
-        autoPlay
-        loop
-        preload="auto"
-        onTimeUpdate={handleTimeUpdate}
-      />
+      {SCENES.map((scene, idx) => {
+        const isActive = idx === activeSceneIndex;
+        return (
+          <video
+            key={scene.id}
+            ref={(el) => {
+              videoRefs.current[idx] = el;
+            }}
+            src={scene.videoSrc}
+            className={`hero-video-continuous ${isActive ? 'is-active' : ''}`}
+            style={{ objectPosition: scene.objectPosition || 'center center' }}
+            muted
+            playsInline
+            autoPlay={idx === 0}
+            preload="auto"
+            onTimeUpdate={handleTimeUpdate(idx)}
+            onEnded={handleEnded(idx)}
+          />
+        );
+      })}
 
       {/* Cinematic Overlays matching the reference image */}
       <div className="hero-reference-gradient" />

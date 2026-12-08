@@ -23,10 +23,6 @@ export default function Hero() {
     setVideoProgress(prog);
   }, []);
 
-  const handleSelectService = useCallback((targetIndex) => {
-    setManualTargetIndex(targetIndex);
-  }, []);
-
   const handleSelectScene = useCallback((targetIndex) => {
     setManualTargetIndex(targetIndex);
   }, []);
@@ -57,11 +53,8 @@ export default function Hero() {
         <div className="hero-story-column">
           <TypewriterHeadline scene={activeScene} />
 
-          {/* Contact Action CTA & Transparent Transcargo Service Icons */}
-          <ServiceSelectors
-            activeServiceCategory={activeScene.serviceCategory}
-            onSelectService={handleSelectService}
-          />
+          {/* Contact Action CTA */}
+          <ServiceSelectors />
 
           {/* Progress Indicator (slim horizontal segments without numbering) */}
           <ProgressIndicator

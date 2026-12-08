@@ -163,6 +163,7 @@ export default function KarriereSection() {
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   const [activeJobId, setActiveJobId] = useState(null);
   const [applySubject, setApplySubject] = useState('Bewerbung bei Pieper Internationale Transporte');
+  const [applyRole, setApplyRole] = useState('');
   const [copied, setCopied] = useState(false);
   const [seqHighlightIdx, setSeqHighlightIdx] = useState(null);
 
@@ -172,7 +173,8 @@ export default function KarriereSection() {
   const seqTimersRef = useRef([]);
 
   const email = 'job@pieper-spedition.com';
-  const body = 'Sehr geehrte Damen und Herren,\n\nhiermit bewerbe ich mich für eine Position bei PIEPER Internationale Transporte.\n\nMit freundlichen Grüßen,\n';
+  const roleText = applyRole ? `als ${applyRole}` : 'für eine Position';
+  const body = `Sehr geehrte Damen und Herren,\n\nanbei sende ich Ihnen meinen Lebenslauf sowie mein Bewerbungsschreiben für meine Bewerbung ${roleText} bei PIEPER Internationale Transporte.\n\nMit freundlichen Grüßen\n`;
 
   const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(applySubject)}&body=${encodeURIComponent(body)}`;
   const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(applySubject)}&body=${encodeURIComponent(body)}`;
@@ -249,16 +251,11 @@ export default function KarriereSection() {
     };
   }, [isEmailModalOpen, activeJobId, closeJobModal]);
 
-  const handleApplyClick = (customSubject) => (e) => {
+  const handleApplyClick = (customSubject, roleTitle = '') => (e) => {
     e.preventDefault();
     const nextSubject = customSubject || 'Bewerbung bei Pieper Internationale Transporte';
     setApplySubject(nextSubject);
-    const nextMailto = `mailto:${email}?subject=${encodeURIComponent(nextSubject)}&body=${encodeURIComponent(body)}`;
-    try {
-      window.location.href = nextMailto;
-    } catch {
-      // Fallback to email launcher modal
-    }
+    setApplyRole(roleTitle);
     setActiveJobId(null);
     setIsEmailModalOpen(true);
   };
@@ -516,7 +513,7 @@ export default function KarriereSection() {
               <div className="karriere-detail-actions">
                 <a
                   href={`mailto:${email}?subject=${encodeURIComponent(`Bewerbung: ${activeJob.title}`)}`}
-                  onClick={handleApplyClick(`Bewerbung: ${activeJob.title}`)}
+                  onClick={handleApplyClick(`Bewerbung: ${activeJob.title}`, activeJob.title)}
                   className="karriere-detail-apply-cta"
                 >
                   <Mail size={16} aria-hidden="true" />
@@ -536,8 +533,8 @@ export default function KarriereSection() {
         document.body
       )}
 
-      {/* Direct Application & Email Options Modal */}
-      {isEmailModalOpen && (
+      {/* Direct Application & Email Options Modal (portaled above fixed navbar) */}
+      {isEmailModalOpen && typeof document !== 'undefined' && createPortal(
         <div 
           className="karriere-modal-overlay" 
           onClick={() => setIsEmailModalOpen(false)}
@@ -577,7 +574,7 @@ export default function KarriereSection() {
               {/* Option 1: Standard Mail Client */}
               <a 
                 href={mailtoUrl}
-                className="karriere-modal-opt-btn primary-mail-btn"
+                className="karriere-modal-opt-btn"
               >
                 <div className="karriere-opt-left">
                   <div className="karriere-opt-icon-circle">
@@ -661,11 +658,12 @@ export default function KarriereSection() {
                 onClick={() => setIsEmailModalOpen(false)}
                 className="karriere-modal-alt-link"
               >
-                Oder direkt unser Kontaktformular nutzen →
+                Oder direkt zum Kontaktbereich wechseln →
               </a>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

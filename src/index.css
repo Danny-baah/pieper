@@ -8,16 +8,16 @@
   --color-warm-ivory-alt: #F4EFE6;
   --color-deep-forest: #061B18;
   --color-transport-teal: #035A52;
-  --color-signature-lime: #BDF806;
+  --color-signature-lime: #91D54C;
   --color-soft-citron: #D8E267;
 
   /* Translucent Surface Variants */
   --color-deep-forest-90: rgba(6, 27, 24, 0.92);
   --color-deep-forest-70: rgba(6, 27, 24, 0.72);
   --color-deep-forest-40: rgba(6, 27, 24, 0.40);
-  --color-lime-glow: rgba(189, 248, 6, 0.35);
-  --color-lime-15: rgba(189, 248, 6, 0.15);
-  --color-lime-08: rgba(189, 248, 6, 0.08);
+  --color-lime-glow: rgba(145, 213, 76, 0.35);
+  --color-lime-15: rgba(145, 213, 76, 0.15);
+  --color-lime-08: rgba(145, 213, 76, 0.08);
   --color-ivory-80: rgba(252, 250, 238, 0.85);
   --color-ivory-60: rgba(252, 250, 238, 0.65);
   --color-ivory-30: rgba(252, 250, 238, 0.30);
@@ -36,7 +36,7 @@
   --glass-border: 1px solid rgba(252, 250, 238, 0.12);
   --glass-blur: blur(14px);
   --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --shadow-lime: 0 0 25px rgba(189, 248, 6, 0.25);
+  --shadow-lime: 0 0 25px rgba(145, 213, 76, 0.25);
 
   /* Transitions */
   --transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -113,10 +113,10 @@ button {
 
 @keyframes pulseGlow {
   0%, 100% {
-    box-shadow: 0 0 15px rgba(189, 248, 6, 0.2);
+    box-shadow: 0 0 15px rgba(145, 213, 76, 0.2);
   }
   50% {
-    box-shadow: 0 0 25px rgba(189, 248, 6, 0.45);
+    box-shadow: 0 0 25px rgba(145, 213, 76, 0.45);
   }
 }
 

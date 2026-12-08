@@ -70,7 +70,7 @@
 }
 
 .service-bridge-item:focus-visible {
-  outline: 2px solid var(--color-signature-lime, #BDF806);
+  outline: 2px solid var(--color-signature-lime, #91D54C);
   outline-offset: 4px;
 }
 
@@ -89,9 +89,9 @@
 
 .service-bridge-item:hover .service-bridge-icon,
 .service-bridge-item.is-sequence-active .service-bridge-icon {
-  color: var(--color-signature-lime, #BDF806);
+  color: var(--color-signature-lime, #91D54C);
   transform: scale(1.06);
-  filter: drop-shadow(0 0 12px rgba(189, 248, 6, 0.55));
+  filter: drop-shadow(0 0 12px rgba(145, 213, 76, 0.55));
 }
 
 .service-bridge-title {
@@ -107,8 +107,8 @@
 
 .service-bridge-item:hover .service-bridge-title,
 .service-bridge-item.is-sequence-active .service-bridge-title {
-  color: var(--color-signature-lime, #BDF806);
-  text-shadow: 0 0 14px rgba(189, 248, 6, 0.35);
+  color: var(--color-signature-lime, #91D54C);
+  text-shadow: 0 0 14px rgba(145, 213, 76, 0.35);
 }
 
 .service-bridge-arrow-wrap {
@@ -118,21 +118,21 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgba(189, 248, 6, 0.12);
-  border: 1px solid rgba(189, 248, 6, 0.28);
+  background: rgba(145, 213, 76, 0.12);
+  border: 1px solid rgba(145, 213, 76, 0.28);
   flex-shrink: 0;
   transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .service-bridge-arrow {
-  color: var(--color-signature-lime, #BDF806);
+  color: var(--color-signature-lime, #91D54C);
   transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .service-bridge-item:hover .service-bridge-arrow-wrap {
-  background: var(--color-signature-lime, #BDF806);
-  border-color: var(--color-signature-lime, #BDF806);
-  box-shadow: 0 0 10px rgba(189, 248, 6, 0.45);
+  background: var(--color-signature-lime, #91D54C);
+  border-color: var(--color-signature-lime, #91D54C);
+  box-shadow: 0 0 10px rgba(145, 213, 76, 0.45);
 }
 
 .service-bridge-item:hover .service-bridge-arrow {

@@ -93,7 +93,7 @@
 }
 
 .heading-highlight-lime {
-  color: #7bb500; /* High-contrast editorial lime tailored for warm ivory */
+  color: #91D54C; /* High-contrast editorial lime tailored for warm ivory */
   text-shadow: 0 0 1px rgba(0, 0, 0, 0.05);
 }
 
@@ -123,7 +123,7 @@
 
 .value-icon-box {
   margin-bottom: 0.75rem;
-  color: #7bb500;
+  color: #91D54C;
 }
 
 .value-title {
@@ -313,7 +313,7 @@
   justify-content: center;
   color: var(--color-signature-lime);
   flex-shrink: 0;
-  filter: drop-shadow(0 0 10px rgba(189, 248, 6, 0.25));
+  filter: drop-shadow(0 0 10px rgba(145, 213, 76, 0.25));
 }
 
 .stat-text-wrapper {

@@ -48,7 +48,7 @@
 }
 
 .kontakt-cta-panel:hover {
-  border-color: rgba(189, 248, 6, 0.3);
+  border-color: rgba(145, 213, 76, 0.3);
   box-shadow: 0 20px 48px rgba(6, 27, 24, 0.22);
 }
 
@@ -108,7 +108,7 @@
   width: 100%;
   padding: 0.95rem 1.45rem;
   background: rgba(255, 255, 255, 0.06);
-  border: 1.5px solid rgba(189, 248, 6, 0.45);
+  border: 1.5px solid rgba(145, 213, 76, 0.45);
   border-radius: 12px;
   color: #ffffff;
   text-decoration: none;
@@ -121,7 +121,7 @@
   color: var(--color-deep-forest);
   border-color: var(--color-signature-lime);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(189, 248, 6, 0.35);
+  box-shadow: 0 12px 28px rgba(145, 213, 76, 0.35);
 }
 
 .kontakt-cta-phone-icon-circle {
@@ -134,7 +134,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 0 12px rgba(189, 248, 6, 0.4);
+  box-shadow: 0 0 12px rgba(145, 213, 76, 0.4);
   transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
 }
 
@@ -201,7 +201,7 @@
   height: 3px;
   background-color: var(--color-signature-lime);
   border-radius: 9999px;
-  box-shadow: 0 0 10px rgba(189, 248, 6, 0.45);
+  box-shadow: 0 0 10px rgba(145, 213, 76, 0.45);
 }
 
 .kontakt-eyebrow-text {
@@ -227,7 +227,7 @@
 }
 
 .kontakt-heading-lime {
-  color: #7bb500;
+  color: #91D54C;
   text-shadow: 0 0 1px rgba(0, 0, 0, 0.05);
 }
 
@@ -305,8 +305,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #8da429;
-  box-shadow: 0 0 6px rgba(141, 164, 41, 0.6);
+  background-color: #91D54C;
+  box-shadow: 0 0 6px rgba(145, 213, 76, 0.6);
   flex-shrink: 0;
 }
 
@@ -315,7 +315,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.8px;
-  color: #708620;
+  color: #91D54C;
   text-transform: uppercase;
 }
 
@@ -348,7 +348,7 @@
   padding: 0.5rem 1rem;
   border-radius: 6px;
   text-decoration: none;
-  box-shadow: 0 2px 8px rgba(189, 248, 6, 0.35);
+  box-shadow: 0 2px 8px rgba(145, 213, 76, 0.35);
   transition: all var(--transition-fast);
 }
 

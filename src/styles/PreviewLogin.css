@@ -256,14 +256,14 @@
 
 .preview-relock-banner:hover {
   background: #061B18;
-  border-color: #BDF806;
-  color: #BDF806;
+  border-color: #91D54C;
+  color: #91D54C;
   transform: translateY(-2px);
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
 }
 
 .preview-relock-banner:focus-visible {
-  outline: 2px solid #BDF806;
+  outline: 2px solid #91D54C;
   outline-offset: 2px;
 }
 

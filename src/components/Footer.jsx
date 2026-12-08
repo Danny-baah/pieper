@@ -148,7 +148,7 @@ export default function Footer() {
       <div className="footer-bottom-bar">
         <div className="footer-bottom-container">
           <p className="footer-copyright-text">
-            &copy; 2025 PIEPER Internationale Transporte GmbH &amp; Co. KG. Alle Rechte vorbehalten.
+            &copy; 2026 PIEPER Internationale Transporte GmbH &amp; Co. KG. Alle Rechte vorbehalten.
           </p>
 
           <span className="footer-bottom-divider" aria-hidden="true" />
