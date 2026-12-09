@@ -193,8 +193,8 @@ export default function TransportlogistikSection() {
           {/* Right Column: Full-Width & Full-Height 4:3 Truck Photograph */}
           <div className="v2-hero-image-col">
             <div className="v2-truck-frame">
-              <img 
-                src="./images/pieper_lkw_autobahnabfahrt_full.jpg" 
+              <img loading="lazy" decoding="async" 
+                src="./images/pieper_lkw_autobahnabfahrt_full.webp" 
                 alt="Pieper Kofferauflieger LKW auf der Autobahnabfahrt"
                 className="v2-truck-photo"
                 width="1152"
@@ -291,7 +291,7 @@ export default function TransportlogistikSection() {
               </div>
 
               {/* Clean Pieper Logo in Header */}
-              <img
+              <img loading="lazy" decoding="async"
                 src="./images/pieper_logo_white.png"
                 alt="Pieper Internationale Transporte"
                 className="v2-modal-logo"

@@ -220,8 +220,8 @@ export default function LagerlogistikSection() {
           {/* Left Column: Prominent Angled Warehouse Photograph (Opposite of Transport) */}
           <div className="lager-hero-image-col">
             <div className="lager-image-frame">
-              <img 
-                src="./images/linde_e20_lagerhaus.png" 
+              <img loading="lazy" decoding="async" 
+                src="./images/linde_e20_lagerhaus.webp" 
                 alt="Linde E20 Elektrostapler mit Pieper-Logo im modernen Lagerhaus"
                 className="lager-forklift-photo"
                 width="1447"
@@ -369,7 +369,7 @@ export default function LagerlogistikSection() {
               </div>
 
               {/* Clean Pieper Logo in Header */}
-              <img
+              <img loading="lazy" decoding="async"
                 src="./images/pieper_logo_white.png"
                 alt="Pieper Internationale Transporte"
                 className="lager-modal-logo"

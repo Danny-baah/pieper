@@ -51,6 +51,8 @@ export default function VideoBackground({
 
       if (idx === activeSceneIndex) {
         video.muted = true;
+        // Wenn video noch preload="none" hatte, jetzt auf auto setzen (löst Loading aus)
+        if (video.preload !== 'auto') video.preload = 'auto';
         try {
           video.currentTime = 0;
         } catch {
@@ -59,6 +61,11 @@ export default function VideoBackground({
         video.play().catch((err) => {
           console.warn('Autoplay prevented:', err);
         });
+        // Nächstes Video im Voraus vorbereiten (metadata)
+        const nextVideo = videoRefs.current[(idx + 1) % SCENES.length];
+        if (nextVideo && nextVideo.preload === 'none') {
+          nextVideo.preload = 'metadata';
+        }
       } else {
         const timer = setTimeout(() => {
           video.pause();
@@ -123,7 +130,7 @@ export default function VideoBackground({
             muted
             playsInline
             autoPlay={idx === 0}
-            preload="auto"
+            preload={idx === 0 ? 'auto' : idx === 1 ? 'metadata' : 'none'}
             onCanPlay={handleCanPlay(idx)}
             onTimeUpdate={handleTimeUpdate(idx)}
             onEnded={handleEnded(idx)}
