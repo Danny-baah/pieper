@@ -80,25 +80,27 @@ export default function LegalPages() {
 // Bekannte Daten
 const KNOWN = {
   firmaKurz: 'Pieper Internationale Transporte',
+  firmaVoll: 'Pieper Internationale Transporte GmbH & Co. KG',
   strasse: 'Mühlentannen 11-13',
   plzOrt: '49762 Lathen',
+  telefon: '0 59 33 / 93 90 0',
+  fax: '0 59 33 / 93 90 40',
   mail: 'info@pieper-spedition.com',
+  geschaeftsfuehrer: 'Michael Fiegert',
+  // Verantwortlich nach § 18 MStV = Geschäftsführer unter Firmenanschrift
+  verantwortlichMStV: 'Michael Fiegert, Mühlentannen 11-13, 49762 Lathen',
 };
 
 // Platzhalter — sichtbar im Dokument, müssen vor Launch mit echten Daten befüllt werden
 const PLACEHOLDER = {
-  firmaVoll: '[Pieper Internationale Transporte GmbH & Co. KG – Rechtsform prüfen]',
-  telefon: '[+49 (0) xxxx xxxxxx]',
-  fax: '[Fax-Nummer, falls vorhanden – sonst bitte diesen Block löschen]',
-  geschaeftsfuehrer: '[Vor- und Nachname Geschäftsführer/in]',
-  verantwortlichMStV: '[Name, Anschrift der Verantwortlichen nach § 18 Abs. 2 MStV]',
-  amtsgericht: '[zuständiges Amtsgericht]',
-  handelsregister: '[HRA-/HRB-Nummer, z. B. HRA 12345]',
+  amtsgericht: '[zuständiges Amtsgericht, z. B. Osnabrück]',
+  handelsregister: '[HRA-Nummer der KG, z. B. HRA 12345]',
+  komplementaerGmbH: '[Vollständige Angaben zur Komplementär-GmbH inkl. HRB-Nummer]',
   ustid: '[DE123456789]',
   steuerNr: '[Steuer-Nr., z. B. 61/123/45678]',
   berufshaftpflichtVersicherer: '[Name der Versicherung]',
   berufshaftpflichtSitz: '[Anschrift der Versicherung]',
-  berufshaftpflichtGeltung: '[Geltungsraum, i. d. R. Deutschland/EU]',
+  berufshaftpflichtGeltung: 'Deutschland / EU',
 };
 
 // ---------- Impressum ----------
@@ -110,19 +112,22 @@ function ImpressumContent() {
 
       <h2>Angaben gemäß § 5 DDG</h2>
       <p>
-        <strong>{PLACEHOLDER.firmaVoll}</strong><br />
+        <strong>{KNOWN.firmaVoll}</strong><br />
         {KNOWN.strasse}<br />
         {KNOWN.plzOrt}<br />
         Deutschland
       </p>
 
       <h2>Vertreten durch</h2>
-      <p>Geschäftsführung: {PLACEHOLDER.geschaeftsfuehrer}</p>
+      <p>Geschäftsführer: {KNOWN.geschaeftsfuehrer}</p>
+      <p>
+        Komplementärin: {PLACEHOLDER.komplementaerGmbH}
+      </p>
 
       <h2>Kontakt</h2>
       <p>
-        Telefon: {PLACEHOLDER.telefon}<br />
-        Telefax: {PLACEHOLDER.fax}<br />
+        Telefon: {KNOWN.telefon}<br />
+        Telefax: {KNOWN.fax}<br />
         E-Mail: <a href={`mailto:${KNOWN.mail}`}>{KNOWN.mail}</a>
       </p>
 
@@ -151,7 +156,7 @@ function ImpressumContent() {
       </p>
 
       <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-      <p>{PLACEHOLDER.verantwortlichMStV}</p>
+      <p>{KNOWN.verantwortlichMStV}</p>
 
       <h2>Disclaimer</h2>
       <p>
@@ -324,12 +329,13 @@ function DatenschutzContent() {
         Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:
       </p>
       <p>
-        {PLACEHOLDER.firmaVoll}<br />
+        {KNOWN.firmaVoll}<br />
         {KNOWN.strasse}<br />
         {KNOWN.plzOrt}
       </p>
       <p>
-        Telefon: {PLACEHOLDER.telefon}<br />
+        Vertreten durch den Geschäftsführer {KNOWN.geschaeftsfuehrer}<br />
+        Telefon: {KNOWN.telefon}<br />
         E-Mail: <a href={`mailto:${KNOWN.mail}`}>{KNOWN.mail}</a>
       </p>
       <p>
