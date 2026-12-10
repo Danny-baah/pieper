@@ -10,6 +10,7 @@ import {
   WhatsAppQrCode,
   WhatsAppModal,
 } from './WhatsAppSupport';
+import AIBadge from './AIBadge';
 
 export default function Footer() {
   const [isWaModalOpen, setIsWaModalOpen] = useState(false);
@@ -34,8 +35,9 @@ export default function Footer() {
       <div className="footer-top-container">
         {/* Top-Right Stapler mit Logo Banner with Dark Angle Overlay */}
         <div className="footer-facility-banner-wrap">
-          <img loading="lazy" decoding="async" 
-            src="./images/stapler_mit_logo.webp" 
+          <AIBadge />
+          <img loading="lazy" decoding="async"
+            src="./images/stapler_mit_logo.webp"
             alt="Gabelstapler mit Pieper Logo und Palette"
             className="footer-facility-sunset-photo"
             loading="lazy"

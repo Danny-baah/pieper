@@ -6,6 +6,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { TranscargoTruckIcon, TranscargoWarehouseIcon } from './TranscargoIcons';
+import AIBadge from './AIBadge';
 
 export default function AboutSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -135,8 +136,9 @@ export default function AboutSection() {
           <div className="about-showcase-stack">
             {/* Image 1: Main Highway Transport Truck */}
             <div className="about-image-card about-card-truck">
-              <img loading="lazy" decoding="async" 
-                src="./images/truck_highway_main.webp" 
+              <AIBadge />
+              <img loading="lazy" decoding="async"
+                src="./images/truck_highway_main.webp"
                 alt="Pieper IVECO S-WAY LKW im Straßentransport auf der Autobahn"
                 className="about-card-img about-truck-img"
                 loading="lazy"
@@ -147,8 +149,9 @@ export default function AboutSection() {
 
             {/* Image 2: Linde E20 Forklift in Warehouse */}
             <div className="about-image-card about-card-warehouse">
-              <img loading="lazy" decoding="async" 
-                src="./images/linde_e20_lager.webp" 
+              <AIBadge />
+              <img loading="lazy" decoding="async"
+                src="./images/linde_e20_lager.webp"
                 alt="Linde E20 Gabelstapler mit Pieper-Logo im modernen Lagerhaus"
                 className="about-card-img about-warehouse-img"
                 loading="lazy"

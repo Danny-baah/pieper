@@ -8,6 +8,7 @@ import {
   CheckCircle2, 
   PhoneCall 
 } from 'lucide-react';
+import AIBadge from './AIBadge';
 
 function SonderloesungenChecklistIcon({ size = 32, className = '' }) {
   return (
@@ -193,8 +194,9 @@ export default function TransportlogistikSection() {
           {/* Right Column: Full-Width & Full-Height 4:3 Truck Photograph */}
           <div className="v2-hero-image-col">
             <div className="v2-truck-frame">
-              <img loading="lazy" decoding="async" 
-                src="./images/pieper_lkw_autobahnabfahrt_full.webp" 
+              <AIBadge />
+              <img loading="lazy" decoding="async"
+                src="./images/pieper_lkw_autobahnabfahrt_full.webp"
                 alt="Pieper Kofferauflieger LKW auf der Autobahnabfahrt"
                 className="v2-truck-photo"
                 width="1152"

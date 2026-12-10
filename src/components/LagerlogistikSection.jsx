@@ -6,8 +6,9 @@ import {
   ArrowRight, 
   X, 
   CheckCircle2, 
-  PhoneCall 
+  PhoneCall
 } from 'lucide-react';
+import AIBadge from './AIBadge';
 
 // Custom SVG Icon: Truck driving toward a factory (Produktionsversorgung)
 function ProductionSupplyIcon({ size = 32, className = '' }) {
@@ -220,8 +221,9 @@ export default function LagerlogistikSection() {
           {/* Left Column: Prominent Angled Warehouse Photograph (Opposite of Transport) */}
           <div className="lager-hero-image-col">
             <div className="lager-image-frame">
-              <img loading="lazy" decoding="async" 
-                src="./images/linde_e20_lagerhaus.webp" 
+              <AIBadge />
+              <img loading="lazy" decoding="async"
+                src="./images/linde_e20_lagerhaus.webp"
                 alt="Linde E20 Elektrostapler mit Pieper-Logo im modernen Lagerhaus"
                 className="lager-forklift-photo"
                 width="1447"
