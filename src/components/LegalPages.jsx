@@ -96,8 +96,8 @@ const KNOWN = {
 
 // Platzhalter — sichtbar im Dokument, müssen vor Launch mit echten Daten befüllt werden
 const PLACEHOLDER = {
-  amtsgericht: '[zuständiges Amtsgericht, z. B. Osnabrück]',
-  handelsregister: '[HRA-Nummer der KG, z. B. HRA 12345]',
+  amtsgericht: 'Osnabrück',
+  handelsregister: 'HRA 120995',
   komplementaerGmbH: '[Vollständige Angaben zur Komplementär-GmbH inkl. HRB-Nummer]',
   berufshaftpflichtVersicherer: '[Name der Versicherung]',
   berufshaftpflichtSitz: '[Anschrift der Versicherung]',
