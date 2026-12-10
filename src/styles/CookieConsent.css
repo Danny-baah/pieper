@@ -1,0 +1,168 @@
+.pieper-cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10500;
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--color-deep-forest, #061B18);
+  color: var(--color-warm-ivory, #FCFAEE);
+  border: 1px solid rgba(252, 250, 238, 0.12);
+  border-radius: 14px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.45),
+    0 4px 14px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.pieper-cookie-banner.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pieper-cookie-banner__inner {
+  padding: 22px 26px 20px;
+}
+
+.pieper-cookie-banner__title {
+  margin: 0 0 6px;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.pieper-cookie-banner__text {
+  margin: 0 0 16px;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(252, 250, 238, 0.82);
+}
+
+.pieper-cookie-banner__text a {
+  color: var(--color-signature-lime, #85C441);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pieper-cookie-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pieper-cookie-banner__btn {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.pieper-cookie-banner__btn--primary {
+  background: var(--color-signature-lime, #85C441);
+  color: var(--color-deep-forest, #061B18);
+}
+
+.pieper-cookie-banner__btn--primary:hover {
+  background: #96d152;
+  transform: translateY(-1px);
+}
+
+.pieper-cookie-banner__btn--ghost {
+  background: transparent;
+  color: var(--color-warm-ivory, #FCFAEE);
+  border-color: rgba(252, 250, 238, 0.32);
+}
+
+.pieper-cookie-banner__btn--ghost:hover {
+  background: rgba(252, 250, 238, 0.08);
+  border-color: rgba(252, 250, 238, 0.5);
+}
+
+.pieper-cookie-banner__btn:focus-visible {
+  outline: 2px solid var(--color-signature-lime, #85C441);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .pieper-cookie-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    border-radius: 12px;
+  }
+  .pieper-cookie-banner__inner {
+    padding: 18px 20px 16px;
+  }
+  .pieper-cookie-banner__actions {
+    flex-direction: column;
+  }
+  .pieper-cookie-banner__btn {
+    width: 100%;
+  }
+}
+
+.kontakt-map-consent-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(135deg, rgba(6, 27, 24, 0.86) 0%, rgba(6, 27, 24, 0.72) 100%),
+    url('./images/pieper_lkw_autobahnabfahrt.webp') center/cover no-repeat;
+  color: var(--color-warm-ivory, #FCFAEE);
+  padding: 32px;
+  text-align: center;
+}
+
+.kontakt-map-consent-placeholder__box {
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.kontakt-map-consent-placeholder__title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.kontakt-map-consent-placeholder__text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(252, 250, 238, 0.82);
+  margin: 0;
+}
+
+.kontakt-map-consent-placeholder__btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font: inherit;
+  font-weight: 600;
+  background: var(--color-signature-lime, #85C441);
+  color: var(--color-deep-forest, #061B18);
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.kontakt-map-consent-placeholder__btn:hover {
+  background: #96d152;
+  transform: translateY(-1px);
+}

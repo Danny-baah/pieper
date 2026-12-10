@@ -7,6 +7,7 @@ import KarriereSection from './components/KarriereSection';
 import KontaktSection from './components/KontaktSection';
 import Footer from './components/Footer';
 import LegalPages from './components/LegalPages';
+import CookieConsentModal from './components/CookieConsentModal';
 import PreviewLogin from './components/PreviewLogin';
 import { isPreviewAuthenticated, setPreviewAuthenticated } from './config/previewAuth';
 import { Lock } from 'lucide-react';
@@ -19,6 +20,7 @@ import './styles/Karriere.css';
 import './styles/Kontakt.css';
 import './styles/Footer.css';
 import './styles/LegalPages.css';
+import './styles/CookieConsent.css';
 import './styles/PreviewLogin.css';
 
 function App() {
@@ -99,6 +101,9 @@ function App() {
 
       {/* Impressum + Datenschutz als Overlay, ausgelöst durch Hash-Links im Footer */}
       <LegalPages />
+
+      {/* Cookie-Consent-Banner (zeigt sich beim ersten Besuch, re-triggerbar via [data-open-cookie-banner]) */}
+      <CookieConsentModal />
 
       {/* Discreet floating lock pill allowing client to return to login screen at any time */}
       <button

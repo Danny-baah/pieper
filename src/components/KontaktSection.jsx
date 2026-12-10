@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
-import { 
-  PhoneCall, 
+import {
+  PhoneCall,
   Mail,
-  ArrowRight 
+  ArrowRight
 } from 'lucide-react';
 import { COMPANY_INFO, isMobileWhatsAppEnvironment } from '../config/scenes';
 import { WhatsAppIcon, WhatsAppModal } from './WhatsAppSupport';
+import { useCookieConsent } from './CookieConsentModal';
 
 export default function KontaktSection() {
   const [isWaModalOpen, setIsWaModalOpen] = useState(false);
+  const [mapsLoadedByClick, setMapsLoadedByClick] = useState(false);
+  const consent = useCookieConsent();
+  const mapsAllowed = consent === 'all' || mapsLoadedByClick;
 
   const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=M%C3%BChlentannen+11-13,+49762+Lathen,+Germany";
   const mapsEmbedUrl = "https://maps.google.com/maps?q=M%C3%BChlentannen+11-13,+49762+Lathen,+Deutschland&t=&z=15&ie=UTF8&iwloc=&output=embed";
@@ -125,15 +129,33 @@ export default function KontaktSection() {
             ================================================================== */}
         <div className="kontakt-map-fullwidth-wrap" role="region" aria-label="Standortkarte Lathen">
           <div className="kontakt-map-card">
-            {/* Crisp, Wide Interactive Google Map Embed centered at Mühlentannen 11-13, Lathen */}
-            <iframe 
-              title="Standortkarte PIEPER Internationale Transporte Lathen"
-              src={mapsEmbedUrl}
-              className="kontakt-map-iframe"
-              loading="lazy"
-              allowFullScreen=""
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            {mapsAllowed ? (
+              <iframe
+                title="Standortkarte PIEPER Internationale Transporte Lathen"
+                src={mapsEmbedUrl}
+                className="kontakt-map-iframe"
+                loading="lazy"
+                allowFullScreen=""
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            ) : (
+              <div className="kontakt-map-consent-placeholder" role="group" aria-label="Google-Maps-Karte laden">
+                <div className="kontakt-map-consent-placeholder__box">
+                  <h3 className="kontakt-map-consent-placeholder__title">Google-Maps-Karte laden</h3>
+                  <p className="kontakt-map-consent-placeholder__text">
+                    Zum Anzeigen der Karte werden Daten an Google übertragen.
+                    Mehr Infos in unserer <a href="#datenschutz" style={{color: 'inherit', textDecoration: 'underline'}}>Datenschutzerklärung</a>.
+                  </p>
+                  <button
+                    type="button"
+                    className="kontakt-map-consent-placeholder__btn"
+                    onClick={() => setMapsLoadedByClick(true)}
+                  >
+                    Karte anzeigen
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Clean Location Info Card Overlay */}
             <div className="kontakt-map-info-card">
