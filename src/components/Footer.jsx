@@ -171,8 +171,6 @@ export default function Footer() {
             <a href="#impressum" className="footer-legal-link">Impressum</a>
             <span className="footer-legal-separator" aria-hidden="true">|</span>
             <a href="#datenschutz" className="footer-legal-link">Datenschutz</a>
-            <span className="footer-legal-separator" aria-hidden="true">|</span>
-            <a href="#" data-open-cookie-banner className="footer-legal-link">Cookie-Einstellungen</a>
           </div>
         </div>
       </div>

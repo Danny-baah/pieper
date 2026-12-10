@@ -12,7 +12,7 @@ export default function KontaktSection() {
   const [isWaModalOpen, setIsWaModalOpen] = useState(false);
   const [mapsLoadedByClick, setMapsLoadedByClick] = useState(false);
   const consent = useCookieConsent();
-  const mapsAllowed = consent === 'all' || mapsLoadedByClick;
+  const mapsAllowed = consent?.maps === true || mapsLoadedByClick;
 
   const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=M%C3%BChlentannen+11-13,+49762+Lathen,+Germany";
   const mapsEmbedUrl = "https://maps.google.com/maps?q=M%C3%BChlentannen+11-13,+49762+Lathen,+Deutschland&t=&z=15&ie=UTF8&iwloc=&output=embed";

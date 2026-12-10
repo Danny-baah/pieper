@@ -1,66 +1,153 @@
-.pieper-cookie-banner {
+/* =============================================================
+   Cookie-Consent Modal (centered overlay, scroll-locked)
+   ============================================================= */
+.pieper-cookie-overlay {
   position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
+  inset: 0;
   z-index: 10500;
-  max-width: 760px;
-  margin: 0 auto;
+  background: rgba(6, 27, 24, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 32px);
+  opacity: 0;
+  transition: opacity 0.26s ease;
+}
+
+.pieper-cookie-overlay.is-visible {
+  opacity: 1;
+}
+
+.pieper-cookie-modal {
+  width: min(520px, 100%);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
   background: var(--color-deep-forest, #061B18);
   color: var(--color-warm-ivory, #FCFAEE);
   border: 1px solid rgba(252, 250, 238, 0.12);
-  border-radius: 14px;
+  border-radius: 16px;
   box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.45),
-    0 4px 14px rgba(0, 0, 0, 0.25);
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.28s ease, transform 0.28s ease;
+    0 30px 80px rgba(0, 0, 0, 0.5),
+    0 6px 20px rgba(0, 0, 0, 0.3);
+  padding: 28px 28px 24px;
+  transform: translateY(8px) scale(0.985);
+  transition: transform 0.26s ease;
 }
 
-.pieper-cookie-banner.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.pieper-cookie-overlay.is-visible .pieper-cookie-modal {
+  transform: translateY(0) scale(1);
 }
 
-.pieper-cookie-banner__inner {
-  padding: 22px 26px 20px;
-}
-
-.pieper-cookie-banner__title {
-  margin: 0 0 6px;
+.pieper-cookie-modal__title {
+  margin: 0 0 8px;
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 500;
   letter-spacing: 0.01em;
 }
 
-.pieper-cookie-banner__text {
-  margin: 0 0 16px;
+.pieper-cookie-modal__text {
+  margin: 0 0 20px;
   font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.6;
   color: rgba(252, 250, 238, 0.82);
 }
 
-.pieper-cookie-banner__text a {
+.pieper-cookie-modal__text a {
   color: var(--color-signature-lime, #85C441);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.pieper-cookie-banner__actions {
+/* Settings options */
+.pieper-cookie-modal__option {
+  padding: 14px 0;
+  border-top: 1px solid rgba(252, 250, 238, 0.1);
+}
+
+.pieper-cookie-modal__option:last-of-type {
+  border-bottom: 1px solid rgba(252, 250, 238, 0.1);
+  margin-bottom: 20px;
+}
+
+.pieper-cookie-modal__option-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pieper-cookie-modal__option-title {
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+.pieper-cookie-modal__option-desc {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(252, 250, 238, 0.68);
+}
+
+/* Toggle */
+.pieper-cookie-modal__toggle {
+  flex-shrink: 0;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(252, 250, 238, 0.18);
+  border: 0;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.18s ease;
+  padding: 0;
+}
+
+.pieper-cookie-modal__toggle-dot {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.18s ease;
+}
+
+.pieper-cookie-modal__toggle.is-on {
+  background: var(--color-signature-lime, #85C441);
+}
+
+.pieper-cookie-modal__toggle.is-on .pieper-cookie-modal__toggle-dot {
+  transform: translateX(20px);
+}
+
+.pieper-cookie-modal__toggle--locked {
+  background: rgba(252, 250, 238, 0.25);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pieper-cookie-modal__toggle--locked .pieper-cookie-modal__toggle-dot {
+  transform: translateX(20px);
+  background: rgba(252, 250, 238, 0.5);
+}
+
+/* Actions */
+.pieper-cookie-modal__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.pieper-cookie-banner__btn {
+.pieper-cookie-modal__btn {
   border: 1px solid transparent;
   border-radius: 999px;
-  padding: 11px 22px;
+  padding: 12px 22px;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.01em;
   cursor: pointer;
@@ -71,50 +158,97 @@
     transform 0.18s ease;
 }
 
-.pieper-cookie-banner__btn--primary {
+.pieper-cookie-modal__btn--primary {
   background: var(--color-signature-lime, #85C441);
   color: var(--color-deep-forest, #061B18);
 }
 
-.pieper-cookie-banner__btn--primary:hover {
+.pieper-cookie-modal__btn--primary:hover {
   background: #96d152;
   transform: translateY(-1px);
 }
 
-.pieper-cookie-banner__btn--ghost {
+.pieper-cookie-modal__btn--ghost {
   background: transparent;
   color: var(--color-warm-ivory, #FCFAEE);
   border-color: rgba(252, 250, 238, 0.32);
 }
 
-.pieper-cookie-banner__btn--ghost:hover {
+.pieper-cookie-modal__btn--ghost:hover {
   background: rgba(252, 250, 238, 0.08);
   border-color: rgba(252, 250, 238, 0.5);
 }
 
-.pieper-cookie-banner__btn:focus-visible {
+.pieper-cookie-modal__btn--link {
+  background: transparent;
+  color: rgba(252, 250, 238, 0.78);
+  padding: 12px 14px;
+}
+
+.pieper-cookie-modal__btn--link:hover {
+  color: var(--color-signature-lime, #85C441);
+}
+
+.pieper-cookie-modal__btn:focus-visible {
   outline: 2px solid var(--color-signature-lime, #85C441);
   outline-offset: 3px;
 }
 
 @media (max-width: 640px) {
-  .pieper-cookie-banner {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    border-radius: 12px;
+  .pieper-cookie-modal {
+    padding: 22px 20px 20px;
+    border-radius: 14px;
   }
-  .pieper-cookie-banner__inner {
-    padding: 18px 20px 16px;
+  .pieper-cookie-modal__actions {
+    flex-direction: column-reverse;
   }
-  .pieper-cookie-banner__actions {
-    flex-direction: column;
-  }
-  .pieper-cookie-banner__btn {
+  .pieper-cookie-modal__btn {
     width: 100%;
   }
 }
 
+/* =============================================================
+   Cookie-Einstellungen sticky Pill (bottom-right, permanent)
+   ============================================================= */
+.cookie-settings-pill {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(6, 27, 24, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(252, 250, 238, 0.16);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: #FCFAEE;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.cookie-settings-pill:hover {
+  background: #061B18;
+  border-color: var(--color-signature-lime, #85C441);
+  color: var(--color-signature-lime, #85C441);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+}
+
+.cookie-settings-pill:focus-visible {
+  outline: 2px solid var(--color-signature-lime, #85C441);
+  outline-offset: 2px;
+}
+
+/* =============================================================
+   Google-Maps Click-to-Load Placeholder (inside KontaktSection)
+   ============================================================= */
 .kontakt-map-consent-placeholder {
   position: absolute;
   inset: 0;

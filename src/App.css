@@ -891,10 +891,15 @@
     height: 42px;
   }
   .pieper-hero-section {
-    height: auto;
-    min-height: 100svh;
+    /* Fixed-height viewport (lock ServiceBridge to a stable bottom position
+       so the band does not shift when headlines swap length between scenes) */
+    height: 100svh;
+    min-height: 0;
   }
   .hero-reference-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
     align-items: flex-start;
     padding-top: clamp(0.75rem, 2vh, 1.25rem);
     padding-bottom: 1.5rem;
@@ -908,7 +913,9 @@
     overflow-wrap: break-word;
   }
   .hero-heading-wrapper {
-    min-height: 4.5rem;
+    /* Reserve height for the longest headline across all scenes to keep the
+       bridge and video crop stable regardless of the active slogan */
+    min-height: 7rem;
   }
   .hero-supporting-text {
     font-size: 0.95rem;
