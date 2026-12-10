@@ -158,7 +158,7 @@
 }
 
 .lager-heading-lime {
-  color: #91D54C;
+  color: #85C441;
   text-shadow: 0 0 1px rgba(0, 0, 0, 0.05);
 }
 
@@ -541,7 +541,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 2px;
-  color: #91D54C;
+  color: #85C441;
   text-transform: uppercase;
   display: block;
   margin-bottom: 0.4rem;
@@ -607,7 +607,7 @@
 }
 
 .lager-feature-icon {
-  color: #91D54C;
+  color: #85C441;
   flex-shrink: 0;
 }
 

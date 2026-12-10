@@ -8,16 +8,16 @@
   --color-warm-ivory-alt: #F4EFE6;
   --color-deep-forest: #061B18;
   --color-transport-teal: #035A52;
-  --color-signature-lime: #91D54C;
+  --color-signature-lime: #85C441; /* MACal 9849-113 Apple Green (Pieper-Plane) */
   --color-soft-citron: #D8E267;
 
   /* Translucent Surface Variants */
   --color-deep-forest-90: rgba(6, 27, 24, 0.92);
   --color-deep-forest-70: rgba(6, 27, 24, 0.72);
   --color-deep-forest-40: rgba(6, 27, 24, 0.40);
-  --color-lime-glow: rgba(145, 213, 76, 0.35);
-  --color-lime-15: rgba(145, 213, 76, 0.15);
-  --color-lime-08: rgba(145, 213, 76, 0.08);
+  --color-lime-glow: rgba(133, 196, 65, 0.35);
+  --color-lime-15: rgba(133, 196, 65, 0.15);
+  --color-lime-08: rgba(133, 196, 65, 0.08);
   --color-ivory-80: rgba(252, 250, 238, 0.85);
   --color-ivory-60: rgba(252, 250, 238, 0.65);
   --color-ivory-30: rgba(252, 250, 238, 0.30);

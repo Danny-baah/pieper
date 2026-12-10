@@ -95,7 +95,7 @@
 }
 
 .v2-heading-lime {
-  color: #91D54C;
+  color: #85C441;
   /* High-contrast editorial lime tailored for warm ivory */
   text-shadow: 0 0 1px rgba(0, 0, 0, 0.05);
 }
@@ -598,7 +598,7 @@
 }
 
 .v2-feature-icon {
-  color: #91D54C;
+  color: #85C441;
   flex-shrink: 0;
 }
 

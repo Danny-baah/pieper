@@ -59,7 +59,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--color-signature-lime, #91D54C);
+  background: var(--color-signature-lime, #85C441);
   color: #061B18;
   display: flex;
   align-items: center;
@@ -97,9 +97,9 @@
 }
 
 .wa-modal-close-btn:hover {
-  background: var(--color-signature-lime, #91D54C);
+  background: var(--color-signature-lime, #85C441);
   color: #061B18;
-  border-color: var(--color-signature-lime, #91D54C);
+  border-color: var(--color-signature-lime, #85C441);
 }
 
 .wa-modal-body {

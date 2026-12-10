@@ -227,7 +227,7 @@
 }
 
 .kontakt-heading-lime {
-  color: #91D54C;
+  color: #85C441;
   text-shadow: 0 0 1px rgba(0, 0, 0, 0.05);
 }
 
@@ -305,7 +305,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #91D54C;
+  background-color: #85C441;
   box-shadow: 0 0 6px rgba(145, 213, 76, 0.6);
   flex-shrink: 0;
 }
@@ -315,7 +315,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.8px;
-  color: #91D54C;
+  color: #85C441;
   text-transform: uppercase;
 }
 
