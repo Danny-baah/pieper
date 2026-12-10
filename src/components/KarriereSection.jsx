@@ -14,6 +14,7 @@ import {
   X,
   Send
 } from 'lucide-react';
+import AIBadge from './AIBadge';
 
 // Custom person-with-headset icon for Verwaltung & Organisation
 function AdministrationHeadsetIcon({ size = 22, className = '' }) {
@@ -329,7 +330,7 @@ export default function KarriereSection() {
           {/* Right Column: Clean, Authentic Single Image */}
           <div className="karriere-right-column">
             <div className="karriere-image-frame">
-              <span className="ki-badge">KI-generiert</span>
+              <AIBadge />
               <img loading="lazy" decoding="async" 
                 src="./images/karriere_hero_dock.webp" 
                 alt="Pieper Teammitglieder in Warnjacken beim Händedruck vor zwei weißen Iveco S-Way Kofferaufliegern an den Rampentoren"

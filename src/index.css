@@ -225,43 +225,41 @@ button {
   }
 }
 
-/* AI-Generated Badge Utility (text-only label: no background, no border, reduced font size) */
+/* AI-Generated Badge — Sparkle-Icon statt Text (auf Kundenwunsch).
+   Nutzer sehen das Icon; title + aria-label liefern die Beschriftung. */
 .ki-badge {
   position: absolute;
   top: 10px;
   left: 10px;
   z-index: 10;
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-  box-shadow: none !important;
-  font-family: var(--font-body, system-ui);
-  font-size: 0.625rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  letter-spacing: 0.5px;
-  line-height: 1.2;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.65);
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: rgba(6, 27, 24, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  pointer-events: auto; /* allow native tooltip on hover */
+  cursor: help;
 }
 
 .ki-badge.ki-badge-inline {
   position: static;
-  display: inline-flex;
-  align-items: center;
+  width: 20px;
+  height: 20px;
 }
 
 @media (max-width: 768px) {
   .ki-badge {
-    font-size: 0.53125rem !important; /* ~8.5px very small on mobile */
+    width: 22px;
+    height: 22px;
     top: 8px;
     left: 8px;
-    letter-spacing: 0.4px;
   }
 }
 

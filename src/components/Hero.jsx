@@ -7,6 +7,7 @@ import TypewriterHeadline from './TypewriterHeadline';
 import ServiceSelectors from './ServiceSelectors';
 import ProgressIndicator from './ProgressIndicator';
 import ServiceBridge from './ServiceBridge';
+import AIBadge from './AIBadge';
 
 export default function Hero() {
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
@@ -41,6 +42,9 @@ export default function Hero() {
         manualTargetIndex={manualTargetIndex}
         onManualSwitchHandled={handleManualSwitchHandled}
       />
+
+      {/* Hinweis: die vier Hero-Sequenzen sind KI-generiert */}
+      <AIBadge />
 
       {/* Top Region: Slim Contact Bar & Seamless Header */}
       <div className="hero-header-wrapper">
