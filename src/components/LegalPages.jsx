@@ -94,14 +94,12 @@ const KNOWN = {
   verantwortlichMStV: 'Michael Fiegert, Mühlentannen 11-13, 49762 Lathen',
 };
 
-// Platzhalter — sichtbar im Dokument, müssen vor Launch mit echten Daten befüllt werden
-const PLACEHOLDER = {
+// Alle zur Veröffentlichung nötigen Impressum-Werte sind inzwischen bekannt;
+// nur noch Amtsgericht + HRA-Nummer bleiben als strukturierte Konstanten getrennt,
+// weil sie sonst keine semantische Heimat in KNOWN hätten.
+const REGISTRY = {
   amtsgericht: 'Osnabrück',
   handelsregister: 'HRA 120995',
-  komplementaerGmbH: '[Vollständige Angaben zur Komplementär-GmbH inkl. HRB-Nummer]',
-  berufshaftpflichtVersicherer: '[Name der Versicherung]',
-  berufshaftpflichtSitz: '[Anschrift der Versicherung]',
-  berufshaftpflichtGeltung: 'Deutschland / EU',
 };
 
 // ---------- Impressum ----------
@@ -121,9 +119,6 @@ function ImpressumContent() {
 
       <h2>Vertreten durch</h2>
       <p>Geschäftsführer: {KNOWN.geschaeftsfuehrer}</p>
-      <p>
-        Komplementärin: {PLACEHOLDER.komplementaerGmbH}
-      </p>
 
       <h2>Kontakt</h2>
       <p>
@@ -136,8 +131,8 @@ function ImpressumContent() {
       <h2>Registereintrag</h2>
       <p>
         Eintragung im Handelsregister.<br />
-        Registergericht: {PLACEHOLDER.amtsgericht}<br />
-        Registernummer: {PLACEHOLDER.handelsregister}
+        Registergericht: {REGISTRY.amtsgericht}<br />
+        Registernummer: {REGISTRY.handelsregister}
       </p>
 
       <h2>Umsatzsteuer-ID</h2>
@@ -148,14 +143,6 @@ function ImpressumContent() {
 
       <h2>Steuernummer</h2>
       <p>{KNOWN.steuerNr}</p>
-
-      <h2>Berufshaftpflichtversicherung</h2>
-      <p>
-        Name und Sitz des Versicherers:<br />
-        {PLACEHOLDER.berufshaftpflichtVersicherer}<br />
-        {PLACEHOLDER.berufshaftpflichtSitz}<br />
-        Geltungsraum der Versicherung: {PLACEHOLDER.berufshaftpflichtGeltung}
-      </p>
 
       <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
       <p>{KNOWN.verantwortlichMStV}</p>
@@ -464,23 +451,35 @@ function DatenschutzContent() {
 
       <h2>5. Plugins und Tools</h2>
 
-      <h3>Google Maps</h3>
+      <h3>Cookies und lokale Speichermechanismen</h3>
+      <p>
+        Diese Website verwendet keine Tracking-, Marketing- oder Analyse-Cookies. Wir
+        setzen ausschließlich einen technisch notwendigen Eintrag im lokalen Speicher
+        Ihres Browsers (localStorage, Schlüssel <code>pieper_cookie_consent_v1</code>),
+        um uns Ihre Auswahl im Cookie-Hinweis-Banner zu merken. Dieser Eintrag wird
+        ausschließlich lokal in Ihrem Browser gespeichert und nicht an uns oder Dritte
+        übertragen. Sie können Ihre Auswahl jederzeit über den Link
+        „Cookie-Einstellungen" im Footer anpassen.
+      </p>
+
+      <h3>Google Maps (Click-to-Load)</h3>
       <p>
         Diese Seite nutzt den Kartendienst Google Maps. Anbieter ist die Google Ireland
         Limited („Google"), Gordon House, Barrow Street, Dublin 4, Irland.
       </p>
       <p>
-        Zur Nutzung der Funktionen von Google Maps ist es notwendig, Ihre IP-Adresse zu
-        speichern. Diese Informationen werden in der Regel an einen Server von Google
-        übertragen und dort gespeichert. Der Anbieter dieser Seite hat keinen Einfluss auf
-        diese Datenübertragung.
+        Die Karte im Kontaktbereich wird erst nach Ihrer aktiven Einwilligung geladen
+        (Click-to-Load). Erst ab diesem Zeitpunkt werden Daten (insbesondere Ihre
+        IP-Adresse sowie technische Verbindungsdaten) an Google übertragen und können
+        auf Server in Drittländern (u. a. USA) übermittelt werden. Ohne Ihre
+        Einwilligung findet keine Datenübertragung an Google statt.
       </p>
       <p>
-        Die Nutzung von Google Maps erfolgt im Interesse einer ansprechenden Darstellung
-        unserer Online-Angebote und an einer leichten Auffindbarkeit der von uns auf der
-        Website angegebenen Orte. Dies stellt ein berechtigtes Interesse im Sinne von Art. 6
-        Abs. 1 lit. f DSGVO dar. Sofern eine entsprechende Einwilligung abgefragt wurde,
-        erfolgt die Verarbeitung ausschließlich auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO.
+        Rechtsgrundlage für die Datenverarbeitung ist Ihre Einwilligung nach Art. 6
+        Abs. 1 lit. a DSGVO sowie Art. 49 Abs. 1 lit. a DSGVO für die Übermittlung in
+        Drittländer. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft
+        widerrufen, indem Sie die Seite neu laden und die Zustimmung nicht erteilen bzw.
+        im Footer über „Cookie-Einstellungen" zurücksetzen.
       </p>
       <p>
         Mehr Informationen zum Umgang mit Nutzerdaten finden Sie in der Datenschutzerklärung
