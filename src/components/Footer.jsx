@@ -34,8 +34,8 @@ export default function Footer() {
       <div className="footer-top-container">
         {/* Top-Right Stapler mit Logo Banner with Dark Angle Overlay */}
         <div className="footer-facility-banner-wrap">
-          <img 
-            src="./images/stapler_mit_logo.png" 
+          <img loading="lazy" decoding="async" 
+            src="./images/stapler_mit_logo.webp" 
             alt="Gabelstapler mit Pieper Logo und Palette"
             className="footer-facility-sunset-photo"
             loading="lazy"
@@ -56,7 +56,7 @@ export default function Footer() {
                 className="footer-brand-link"
                 aria-label="Pieper Internationale Transporte Startseite"
               >
-                <img 
+                <img loading="lazy" decoding="async" 
                   src="./images/pieper_logo_white.png" 
                   alt="Pieper Internationale Transporte"
                   className="footer-brand-logo"

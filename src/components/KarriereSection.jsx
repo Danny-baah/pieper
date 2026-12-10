@@ -330,8 +330,8 @@ export default function KarriereSection() {
           <div className="karriere-right-column">
             <div className="karriere-image-frame">
               <span className="ki-badge">KI-generiert</span>
-              <img 
-                src="./images/karriere_hero_dock.jpg" 
+              <img loading="lazy" decoding="async" 
+                src="./images/karriere_hero_dock.webp" 
                 alt="Pieper Teammitglieder in Warnjacken beim Händedruck vor zwei weißen Iveco S-Way Kofferaufliegern an den Rampentoren"
                 className="karriere-hero-photo"
                 loading="lazy"
@@ -451,7 +451,7 @@ export default function KarriereSection() {
                 <activeJob.icon size={24} strokeWidth={2} className="karriere-detail-badge-icon" />
               </div>
 
-              <img
+              <img loading="lazy" decoding="async"
                 src="./images/pieper_logo_white.png"
                 alt="Pieper Internationale Transporte"
                 className="karriere-detail-logo"
