@@ -86,6 +86,9 @@ const KNOWN = {
   telefon: '0 59 33 / 93 90 0',
   fax: '0 59 33 / 93 90 40',
   mail: 'info@pieper-spedition.com',
+  web: 'www.pieper-spedition.com',
+  ustid: 'DE 197 715 428',
+  steuerNr: '53/201/36109',
   geschaeftsfuehrer: 'Michael Fiegert',
   // Verantwortlich nach § 18 MStV = Geschäftsführer unter Firmenanschrift
   verantwortlichMStV: 'Michael Fiegert, Mühlentannen 11-13, 49762 Lathen',
@@ -96,8 +99,6 @@ const PLACEHOLDER = {
   amtsgericht: '[zuständiges Amtsgericht, z. B. Osnabrück]',
   handelsregister: '[HRA-Nummer der KG, z. B. HRA 12345]',
   komplementaerGmbH: '[Vollständige Angaben zur Komplementär-GmbH inkl. HRB-Nummer]',
-  ustid: '[DE123456789]',
-  steuerNr: '[Steuer-Nr., z. B. 61/123/45678]',
   berufshaftpflichtVersicherer: '[Name der Versicherung]',
   berufshaftpflichtSitz: '[Anschrift der Versicherung]',
   berufshaftpflichtGeltung: 'Deutschland / EU',
@@ -128,7 +129,8 @@ function ImpressumContent() {
       <p>
         Telefon: {KNOWN.telefon}<br />
         Telefax: {KNOWN.fax}<br />
-        E-Mail: <a href={`mailto:${KNOWN.mail}`}>{KNOWN.mail}</a>
+        E-Mail: <a href={`mailto:${KNOWN.mail}`}>{KNOWN.mail}</a><br />
+        Webseite: <a href={`https://${KNOWN.web}`} target="_blank" rel="noopener noreferrer">{KNOWN.web}</a>
       </p>
 
       <h2>Registereintrag</h2>
@@ -141,11 +143,11 @@ function ImpressumContent() {
       <h2>Umsatzsteuer-ID</h2>
       <p>
         Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
-        {PLACEHOLDER.ustid}
+        {KNOWN.ustid}
       </p>
 
       <h2>Steuernummer</h2>
-      <p>{PLACEHOLDER.steuerNr}</p>
+      <p>{KNOWN.steuerNr}</p>
 
       <h2>Berufshaftpflichtversicherung</h2>
       <p>
