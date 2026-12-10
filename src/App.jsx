@@ -6,6 +6,7 @@ import LagerlogistikSection from './components/LagerlogistikSection';
 import KarriereSection from './components/KarriereSection';
 import KontaktSection from './components/KontaktSection';
 import Footer from './components/Footer';
+import LegalPages from './components/LegalPages';
 import PreviewLogin from './components/PreviewLogin';
 import { isPreviewAuthenticated, setPreviewAuthenticated } from './config/previewAuth';
 import { Lock } from 'lucide-react';
@@ -17,6 +18,7 @@ import './styles/Lagerlogistik.css';
 import './styles/Karriere.css';
 import './styles/Kontakt.css';
 import './styles/Footer.css';
+import './styles/LegalPages.css';
 import './styles/PreviewLogin.css';
 
 function App() {
@@ -94,6 +96,9 @@ function App() {
       <KarriereSection />
       <KontaktSection />
       <Footer />
+
+      {/* Impressum + Datenschutz als Overlay, ausgelöst durch Hash-Links im Footer */}
+      <LegalPages />
 
       {/* Discreet floating lock pill allowing client to return to login screen at any time */}
       <button
