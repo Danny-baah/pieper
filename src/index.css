@@ -225,8 +225,8 @@ button {
   }
 }
 
-/* AI-Generated Badge — Sparkle-Icon statt Text (auf Kundenwunsch).
-   Nutzer sehen das Icon; title + aria-label liefern die Beschriftung. */
+/* AI-Generated Badge — Sparkle-Icon mit eigenem CSS-Tooltip beim Hover
+   (ersetzt den trägen title-Attribut-Tooltip). */
 .ki-badge {
   position: absolute;
   top: 10px;
@@ -244,8 +244,8 @@ button {
   border-radius: 999px;
   color: rgba(255, 255, 255, 0.92);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-  pointer-events: auto; /* allow native tooltip on hover */
-  cursor: help;
+  pointer-events: auto;
+  cursor: default;
 }
 
 .ki-badge.ki-badge-inline {
@@ -254,12 +254,43 @@ button {
   height: 20px;
 }
 
+.ki-badge__tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(6, 27, 24, 0.95);
+  color: #fff;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  pointer-events: none;
+}
+
+.ki-badge:hover .ki-badge__tooltip,
+.ki-badge:focus-visible .ki-badge__tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (max-width: 768px) {
   .ki-badge {
     width: 22px;
     height: 22px;
     top: 8px;
     left: 8px;
+  }
+  /* Tooltip auf Mobile nicht anzeigen — es gibt keinen Hover; stattdessen
+     hat der Nutzer das aria-label über Assistive Tech. */
+  .ki-badge__tooltip {
+    display: none;
   }
 }
 
