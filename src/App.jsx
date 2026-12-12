@@ -10,7 +10,7 @@ import LegalPages from './components/LegalPages';
 import CookieConsentModal from './components/CookieConsentModal';
 import PreviewLogin from './components/PreviewLogin';
 import { isPreviewAuthenticated, setPreviewAuthenticated } from './config/previewAuth';
-import { Lock, Cookie } from 'lucide-react';
+import { Lock } from 'lucide-react';
 import './App.css';
 import './styles/ServiceBridge.css';
 import './styles/About.css';
@@ -105,7 +105,7 @@ function App() {
       {/* Cookie-Consent-Banner (zeigt sich beim ersten Besuch, re-triggerbar via [data-open-cookie-banner]) */}
       <CookieConsentModal />
 
-      {/* Discreet floating lock pill (bottom-left during preview phase, will be removed after launch) */}
+      {/* Discreet floating lock pill (bottom-right during preview phase) */}
       <button
         type="button"
         onClick={handleRelockPreview}
@@ -115,18 +115,6 @@ function App() {
       >
         <Lock size={13} strokeWidth={2} />
         <span>Vorschau sperren</span>
-      </button>
-
-      {/* Cookie-Einstellungen sticky pill (bottom-right, permanent) */}
-      <button
-        type="button"
-        data-open-cookie-banner
-        className="cookie-settings-pill"
-        title="Cookie-Einstellungen anpassen"
-        aria-label="Cookie-Einstellungen öffnen"
-      >
-        <Cookie size={13} strokeWidth={2} />
-        <span>Cookie-Einstellungen</span>
       </button>
     </div>
   );

@@ -40,7 +40,7 @@ export const SCENES = [
     id: 'transport-b',
     index: 2,
     videoSrc: './videos/seq3_updated.mp4',
-    mobileVideoSrc: './videos/seq3_mobile.mp4',
+    mobileVideoSrc: './videos/seq3_mob.mp4',
     objectPosition: 'center center',
     mobileObjectPosition: 'center center',
     serviceCategory: 'Transportlogistik',
@@ -53,7 +53,7 @@ export const SCENES = [
   {
     id: 'warehouse-b',
     index: 3,
-    videoSrc: './videos/seq4_updated.mp4',
+    videoSrc: './videos/seq4.mp4',
     mobileVideoSrc: './videos/seq4_mobile.mp4',
     objectPosition: 'center center',
     mobileObjectPosition: 'center center',

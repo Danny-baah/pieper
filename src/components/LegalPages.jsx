@@ -458,8 +458,8 @@ function DatenschutzContent() {
         Ihres Browsers (localStorage, Schlüssel <code>pieper_cookie_consent_v1</code>),
         um uns Ihre Auswahl im Cookie-Hinweis-Banner zu merken. Dieser Eintrag wird
         ausschließlich lokal in Ihrem Browser gespeichert und nicht an uns oder Dritte
-        übertragen. Sie können Ihre Auswahl jederzeit über den Link
-        „Cookie-Einstellungen" (Pill unten rechts auf der Seite) anpassen.
+        übertragen. Sie können Ihre Auswahl jederzeit über das Cookie-Symbol
+        unten links auf der Seite anpassen.
       </p>
 
       <h3>Google Maps (Click-to-Load)</h3>
@@ -479,7 +479,7 @@ function DatenschutzContent() {
         Abs. 1 lit. a DSGVO sowie Art. 49 Abs. 1 lit. a DSGVO für die Übermittlung in
         Drittländer. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft
         widerrufen, indem Sie die Seite neu laden und die Zustimmung nicht erteilen bzw.
-        über die Pill „Cookie-Einstellungen" unten rechts zurücksetzen.
+        über das Cookie-Symbol unten links zurücksetzen.
       </p>
       <p>
         Mehr Informationen zum Umgang mit Nutzerdaten finden Sie in der Datenschutzerklärung
