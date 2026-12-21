@@ -382,7 +382,7 @@ export default function CookieConsentModal() {
           className="pieper-cookie-pill"
           aria-label="Cookie-Einstellungen öffnen"
         >
-          <Cookie size={21} strokeWidth={2} aria-hidden="true" />
+          <Cookie size={17} strokeWidth={2} aria-hidden="true" />
         </button>
       )}
     </>,

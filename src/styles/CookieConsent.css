@@ -340,8 +340,8 @@
   position: fixed;
   bottom: 24px;
   left: 24px;
-  width: 46px;
-  height: 46px;
+  width: 37px;
+  height: 37px;
   border-radius: 50%;
   background-color: var(--color-deep-forest, #061B18);
   border: 1.5px solid rgba(145, 213, 76, 0.6);
@@ -363,6 +363,11 @@
               color 200ms ease,
               border-color 200ms ease,
               box-shadow 200ms ease;
+}
+
+.pieper-cookie-pill svg {
+  width: 17px;
+  height: 17px;
 }
 
 .pieper-cookie-pill:hover {
@@ -404,8 +409,13 @@
   .pieper-cookie-pill {
     bottom: 18px;
     left: 18px;
-    width: 42px;
-    height: 42px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .pieper-cookie-pill svg {
+    width: 16px;
+    height: 16px;
   }
 }
 
