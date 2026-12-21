@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { SCENES } from '../config/scenes';
+import { useContent } from '../hooks/useContent';
 
 export default function VideoBackground({
   activeSceneIndex,
@@ -8,6 +8,7 @@ export default function VideoBackground({
   manualTargetIndex,
   onManualSwitchHandled,
 }) {
+  const SCENES = useContent('scenes');
   const videoRefs = useRef([]);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 768px)').matches : false

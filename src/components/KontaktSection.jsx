@@ -4,11 +4,13 @@ import {
   Mail,
   ArrowRight
 } from 'lucide-react';
-import { COMPANY_INFO, isMobileWhatsAppEnvironment } from '../config/scenes';
+import { useContent } from '../hooks/useContent';
+import { isMobileWhatsAppEnvironment } from '../config/scenes';
 import { WhatsAppIcon, WhatsAppModal } from './WhatsAppSupport';
 import { useCookieConsent } from './CookieConsentModal';
 
 export default function KontaktSection() {
+  const COMPANY_INFO = useContent('company');
   const [isWaModalOpen, setIsWaModalOpen] = useState(false);
   const [mapsLoadedByClick, setMapsLoadedByClick] = useState(false);
   const consent = useCookieConsent();

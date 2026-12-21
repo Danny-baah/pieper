@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { SCENES } from '../config/scenes';
+import { useContent } from '../hooks/useContent';
 import ContactBar from './ContactBar';
 import Navbar from './Navbar';
 import VideoBackground from './VideoBackground';
@@ -10,11 +10,12 @@ import ServiceBridge from './ServiceBridge';
 import AIBadge from './AIBadge';
 
 export default function Hero() {
+  const scenes = useContent('scenes');
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
   const [videoProgress, setVideoProgress] = useState(0);
   const [manualTargetIndex, setManualTargetIndex] = useState(null);
 
-  const activeScene = SCENES[activeSceneIndex] || SCENES[0];
+  const activeScene = scenes[activeSceneIndex] || scenes[0];
 
   const handleSceneChange = useCallback((newIndex) => {
     setActiveSceneIndex(newIndex);

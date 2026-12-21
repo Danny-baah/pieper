@@ -1,7 +1,8 @@
 import React from 'react';
-import { SCENES } from '../config/scenes';
+import { useContent } from '../hooks/useContent';
 
 export default function ProgressIndicator({ activeSceneIndex, progress, onSelectScene }) {
+  const SCENES = useContent('scenes');
   return (
     <div
       className="reference-progress-row"

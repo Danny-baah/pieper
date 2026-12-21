@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import QRCode from 'qrcode';
 import { X, ExternalLink, Download, Smartphone } from 'lucide-react';
-import { COMPANY_INFO } from '../config/scenes';
+import { useContent } from '../hooks/useContent';
 import '../styles/WhatsAppModal.css';
 
 export function WhatsAppIcon({ size = 18, className = '' }) {
@@ -29,6 +29,7 @@ export function WhatsAppIcon({ size = 18, className = '' }) {
  * Generates an inline data-URI QR code image for the WhatsApp chat URL.
  */
 export function WhatsAppQrCode({ size = 180, className = '' }) {
+  const COMPANY_INFO = useContent('company');
   const [dataUrl, setDataUrl] = useState('');
 
   useEffect(() => {
@@ -80,6 +81,7 @@ export function WhatsAppQrCode({ size = 180, className = '' }) {
  * Accessible desktop modal providing QR code scan, direct PC chat launch, and WhatsApp download.
  */
 export function WhatsAppModal({ isOpen, onClose }) {
+  const COMPANY_INFO = useContent('company');
   const closeBtnRef = useRef(null);
 
   useEffect(() => {

@@ -4,7 +4,8 @@ import {
   Phone, 
   Mail
 } from 'lucide-react';
-import { COMPANY_INFO, isMobileWhatsAppEnvironment } from '../config/scenes';
+import { useContent } from '../hooks/useContent';
+import { isMobileWhatsAppEnvironment } from '../config/scenes';
 import {
   WhatsAppIcon,
   WhatsAppQrCode,
@@ -13,6 +14,7 @@ import {
 import AIBadge from './AIBadge';
 
 export default function Footer() {
+  const COMPANY_INFO = useContent('company');
   const [isWaModalOpen, setIsWaModalOpen] = useState(false);
 
   const handleWhatsAppClick = (e) => {
