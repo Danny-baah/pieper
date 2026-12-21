@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-22T00:00:00Z",
+
+  "company": {
+    "name": "Pieper Internationale Transporte",
+    "fullName": "PIEPER Internationale Transporte GmbH & Co. KG",
+    "address": "Mühlentannen 11 – 13 · 49762 Lathen",
+    "mapsHref": "https://www.google.com/maps/search/?api=1&query=M%C3%BChlentannen+11-13,+49762+Lathen,+Germany",
+    "phoneDisplay": "05933 - 93900",
+    "phoneHref": "tel:0593393900",
+    "whatsappDisplay": "0049 5933 939051",
+    "whatsappHref": "https://wa.me/495933939051",
+    "email": "info@pieper-spedition.com",
+    "emailHref": "mailto:info@pieper-spedition.com"
+  },
+
+  "navigation": [
+    { "label": "Start", "href": "#home", "isActiveDefault": true },
+    { "label": "Über uns", "href": "#about" },
+    {
+      "label": "Leistungen",
+      "href": "#services",
+      "dropdown": [
+        { "label": "Transportlogistik", "href": "#services" },
+        { "label": "Lagerlogistik", "href": "#lagerlogistik" }
+      ]
+    },
+    { "label": "Karriere", "href": "#karriere" },
+    { "label": "Kontakt", "href": "#kontakt" }
+  ],
+
+  "scenes": [
+    {
+      "id": "transport-a",
+      "index": 0,
+      "videoSrc": "./videos/seq1_updated.mp4",
+      "mobileVideoSrc": "./videos/seq1_mobile.mp4",
+      "objectPosition": "center center",
+      "mobileObjectPosition": "center center",
+      "serviceCategory": "Transportlogistik",
+      "overline": "PIEPER INTERNATIONALE TRANSPORTE",
+      "headlinePrefix": "Transportlogistik,",
+      "headlineSecondLinePrefix": "die ",
+      "highlightWord": "überzeugt.",
+      "supportingText": "Zuverlässige Transporte.\nPräzise geplant. Sicher ans Ziel."
+    },
+    {
+      "id": "warehouse-a",
+      "index": 1,
+      "videoSrc": "./videos/vid2.mp4",
+      "mobileVideoSrc": "./videos/vid2_mob.mp4",
+      "objectPosition": "center center",
+      "mobileObjectPosition": "center center",
+      "serviceCategory": "Lagerlogistik",
+      "overline": "PIEPER INTERNATIONALE TRANSPORTE",
+      "headlinePrefix": "Lagerlogistik,",
+      "headlineSecondLinePrefix": "die ",
+      "highlightWord": "Flexibilität bietet.",
+      "supportingText": "Effiziente Lagerprozesse.\nDurchdacht organisiert. Reibungslos umgesetzt."
+    },
+    {
+      "id": "transport-b",
+      "index": 2,
+      "videoSrc": "./videos/seq3_updated.mp4",
+      "mobileVideoSrc": "./videos/seq3_mob.mp4",
+      "objectPosition": "center center",
+      "mobileObjectPosition": "center center",
+      "serviceCategory": "Transportlogistik",
+      "overline": "PIEPER INTERNATIONALE TRANSPORTE",
+      "headlinePrefix": "Transportlogistik,",
+      "headlineSecondLinePrefix": "auf die ",
+      "highlightWord": "Verlass ist.",
+      "supportingText": "Vom Start bis ans Ziel.\nIhr Partner für zuverlässige Transporte."
+    },
+    {
+      "id": "warehouse-b",
+      "index": 3,
+      "videoSrc": "./videos/vid4.mp4",
+      "mobileVideoSrc": "./videos/vid4_mob.mp4",
+      "objectPosition": "center center",
+      "mobileObjectPosition": "center center",
+      "serviceCategory": "Lagerlogistik",
+      "overline": "PIEPER INTERNATIONALE TRANSPORTE",
+      "headlinePrefix": "Lagerlogistik,",
+      "headlineSecondLinePrefix": "die ",
+      "highlightWord": "Platz für Wachstum schafft.",
+      "supportingText": "Vom Wareneingang bis zur pünktlichen Auslieferung.\nIhr Partner für eine perfekt organisierte Zukunft."
+    }
+  ],
+
+  "about": {
+    "eyebrow": "ÜBER UNS",
+    "headlinePart1": "Seit 1978.",
+    "headlinePart2": "Ihr Partner in ",
+    "headlineHighlight": "der Logistik.",
+    "paragraph": "PIEPER Internationale Transporte steht für zuverlässige Transport- und Lagerlogistik in Deutschland und Europa. Mit einem modernen Fuhrpark, flexiblen Lagerlösungen und einem erfahrenen Team bieten wir maßgeschneiderte Logistiklösungen aus einer Hand. Dabei bilden höchste Ansprüche an Qualität, Zuverlässigkeit und Effizienz die Grundlage unseres täglichen Handelns.",
+    "values": [
+      { "icon": "ShieldCheck", "title": "Zuverlässig", "desc": "Planungssicherheit auf jeder Strecke." },
+      { "icon": "Users",       "title": "Erfahren",    "desc": "Ein starkes Team für starke Ergebnisse." },
+      { "icon": "TrendingUp",  "title": "Effizient",   "desc": "Optimale Prozesse für Ihren Erfolg." }
+    ],
+    "ctaLabel": "Mehr über unsere Leistungen",
+    "ctaAriaLabel": "Mehr über unsere Leistungen erfahren",
+    "images": {
+      "truck":     { "src": "./images/truck_highway_main.webp", "alt": "Pieper IVECO S-WAY LKW im Straßentransport auf der Autobahn" },
+      "warehouse": { "src": "./images/linde_e20_lager.webp",   "alt": "Linde E20 Gabelstapler mit Pieper-Logo im modernen Lagerhaus" }
+    },
+    "stats": [
+      { "title": "Transportlösungen", "subtitle": "Termintreue & Präzision auf jeder Route" },
+      { "title": "Lagerlösungen",     "subtitle": "Flexibilität für Ihre Logistik-Zukunft" }
+    ]
+  },
+
+  "transport": {
+    "eyebrow": "TRANSPORTLOGISTIK",
+    "headlineDark": "Transportlösungen,",
+    "headlineConnector": "die ",
+    "headlineLime": "überzeugen.",
+    "ctaLabel": "Unsere Serviceleistungen",
+    "modalCategory": "LEISTUNGSÜBERSICHT",
+    "modalFeaturesHeading": "Ihre Vorteile im Überblick",
+    "modalCta": "Jetzt Transport anfragen",
+    "image": { "src": "./images/truck_highway_main.webp", "alt": "LKW im Straßentransport" }
+  },
+
+  "lager": {
+    "eyebrow": "LAGERLOGISTIK",
+    "headlineDark": "Lagerlösungen,",
+    "headlineConnector": "die ",
+    "headlineLime": "funktionieren.",
+    "ctaLabel": "Unsere Serviceleistungen",
+    "modalCategory": "LEISTUNGSÜBERSICHT",
+    "modalFeaturesHeading": "Ihre Vorteile im Überblick",
+    "modalCta": "Jetzt Lagerlösung anfragen",
+    "image": { "src": "./images/warehouse_interior.webp", "alt": "Pieper Lager-Innenansicht" }
+  },
+
+  "karriere": {
+    "eyebrow": "KARRIERE",
+    "headlinePart1": "Gemeinsam",
+    "headlinePart2": "etwas ",
+    "headlineHighlight": "bewegen.",
+    "exploreJobsCta": "Offene Stellen entdecken",
+    "jobsHeadline": "Offene Stellen",
+    "sustainabilityTitle": "Nachhaltige Perspektiven.",
+    "applyCta": "Jetzt bewerben",
+    "mailOptions": [
+      { "key": "default", "name": "Standard E-Mail-Programm", "hint": "Outlook, Apple Mail, Thunderbird" },
+      { "key": "gmail",   "name": "In Gmail öffnen",          "hint": "Öffnet neues Browser-Tab mit vorbereiteter E-Mail" },
+      { "key": "outlook", "name": "In Outlook Web öffnen",    "hint": "outlook.live.com / office.com" }
+    ],
+    "copiedBadge": "Kopiert ✓",
+    "image": { "src": "./images/karriere_hero_simple.webp", "alt": "Karriere bei Pieper" }
+  },
+
+  "kontakt": {
+    "directKontaktLabel": "DIREKTER KONTAKT",
+    "eyebrow": "KONTAKT",
+    "headlineDark": "Kontaktieren Sie",
+    "headlineLime": "uns gerne.",
+    "phoneLabel": "Jetzt direkt anrufen",
+    "emailLabel": "Jetzt direkt mailen",
+    "whatsappLabel": "Jetzt direkt per WhatsApp Kontakt aufnehmen",
+    "mapConsentTitle": "Google-Maps-Karte laden",
+    "mapInfoTitle": "PIEPER INTERNATIONALE TRANSPORTE",
+    "routeLabel": "Route planen"
+  },
+
+  "footer": {
+    "kontaktSectionTitle": "Kontakt & Standort",
+    "qrHint": "QR-Code scannen",
+    "impressumLabel": "Impressum",
+    "datenschutzLabel": "Datenschutz",
+    "staplerImage": { "src": "./images/stapler_mit_logo.webp", "alt": "Gabelstapler mit Pieper Logo und Palette" }
+  },
+
+  "whatsappSupport": {
+    "greeting": "WhatsApp",
+    "subline": "Chatten Sie direkt mit uns",
+    "cta": "WhatsApp öffnen"
+  }
+}
