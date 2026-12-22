@@ -11,65 +11,85 @@ import {
 import AIBadge from './AIBadge';
 import { useContent } from '../hooks/useContent';
 
-// Custom SVG Icon: Truck driving toward a factory (Produktionsversorgung)
+// Custom SVG Icon: Dynamic truck heading right toward a factory with tall chimney (Produktionsversorgung)
 function ProductionSupplyIcon({ size = 32, className = '' }) {
   return (
     <svg
-      width={Math.round((size * 38) / 28)}
+      width={Math.round((size * 44) / 32)}
       height={size}
-      viewBox="0 0 38 28"
+      viewBox="0 0 44 32"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.65"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      {/* Truck on left driving right toward factory */}
-      <rect x="1.5" y="13.5" width="9.5" height="6.5" rx="0.8" />
-      <path d="M11 15.5h3.2l1.8 2.2v2.3H11v-4.5z" />
-      <circle cx="4.5" cy="21.5" r="1.5" />
-      <circle cx="8.5" cy="21.5" r="1.5" />
-      <circle cx="13.5" cy="21.5" r="1.5" />
+      {/* Speed lines behind truck (motion) */}
+      <path d="M0.5 15h2.5" opacity="0.55" />
+      <path d="M0 18.5h3" opacity="0.75" />
+      <path d="M0.5 22h2.5" opacity="0.55" />
 
-      {/* Factory on right */}
-      <path d="M19 22V12l4.5 2.6V12l4.5 2.6V12l4.5 2.6V22H19z" />
-      <path d="M32.5 14.6V4.5h3V22h-3" />
-      <rect x="21" y="17.2" width="2.2" height="2.2" />
-      <rect x="24.8" y="17.2" width="2.2" height="2.2" />
-      <rect x="28.6" y="17.2" width="2.2" height="2.2" />
+      {/* Truck body, slightly italic for motion feel */}
+      <g transform="skewX(-6)">
+        <rect x="6" y="13" width="9.5" height="9.5" rx="0.8" />
+        <path d="M15.5 15h3.6l2.0 2.4v4.9H15.5V15z" />
+        <circle cx="9" cy="24" r="1.6" />
+        <circle cx="13" cy="24" r="1.6" />
+        <circle cx="18.5" cy="24" r="1.6" />
+      </g>
+
+      {/* Gap between truck and factory */}
+
+      {/* Factory on the right with tall overhanging chimney */}
+      <path d="M26 24V13l4.5 2.8V13l4.5 2.8V13l4.5 2.8V24H26z" />
+      <path d="M38 15.8V2.5h2.6V24h-2.6" />
+      {/* Chimney smoke puff */}
+      <path d="M39.3 1.5c0.6-0.6 1.2-0.2 1.2 0.5" opacity="0.6" />
+      {/* Factory windows */}
+      <rect x="28" y="18.6" width="2.2" height="2.2" />
+      <rect x="31.8" y="18.6" width="2.2" height="2.2" />
+      <rect x="35.6" y="18.6" width="2.2" height="2.2" />
     </svg>
   );
 }
 
-// Custom SVG Icon: Truck driving away from a factory (Produktionsentsorgung)
+// Same composition — truck leaving the factory to the left (Produktionsentsorgung)
 function ProductionDisposalIcon({ size = 32, className = '' }) {
   return (
     <svg
-      width={Math.round((size * 38) / 28)}
+      width={Math.round((size * 44) / 32)}
       height={size}
-      viewBox="0 0 38 28"
+      viewBox="0 0 44 32"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.65"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      {/* Factory on left */}
-      <path d="M2.5 22V4.5h3v10.1L10 12v2.6L14.5 12v2.6L19 12v10H2.5z" />
-      <rect x="6.5" y="17.2" width="2.2" height="2.2" />
-      <rect x="10.3" y="17.2" width="2.2" height="2.2" />
-      <rect x="14.1" y="17.2" width="2.2" height="2.2" />
+      {/* Truck mirrored, pointing left; factory still on the right */}
+      <g transform="translate(26 0) scale(-1 1) skewX(-6)">
+        <rect x="6" y="13" width="9.5" height="9.5" rx="0.8" />
+        <path d="M15.5 15h3.6l2.0 2.4v4.9H15.5V15z" />
+        <circle cx="9" cy="24" r="1.6" />
+        <circle cx="13" cy="24" r="1.6" />
+        <circle cx="18.5" cy="24" r="1.6" />
+      </g>
+      {/* Speed lines behind mirrored truck (motion to the left) */}
+      <path d="M22 15h2.5" opacity="0.55" />
+      <path d="M22 18.5h3" opacity="0.75" />
+      <path d="M22 22h2.5" opacity="0.55" />
 
-      {/* Truck on right driving right away from factory */}
-      <rect x="21.5" y="13.5" width="9.5" height="6.5" rx="0.8" />
-      <path d="M31 15.5h3.2l1.8 2.2v2.3H31v-4.5z" />
-      <circle cx="24.5" cy="21.5" r="1.5" />
-      <circle cx="28.5" cy="21.5" r="1.5" />
-      <circle cx="33.5" cy="21.5" r="1.5" />
+      {/* Factory on the right (identical to Supply) */}
+      <path d="M26 24V13l4.5 2.8V13l4.5 2.8V13l4.5 2.8V24H26z" />
+      <path d="M38 15.8V2.5h2.6V24h-2.6" />
+      <path d="M39.3 1.5c0.6-0.6 1.2-0.2 1.2 0.5" opacity="0.6" />
+      <rect x="28" y="18.6" width="2.2" height="2.2" />
+      <rect x="31.8" y="18.6" width="2.2" height="2.2" />
+      <rect x="35.6" y="18.6" width="2.2" height="2.2" />
     </svg>
   );
 }

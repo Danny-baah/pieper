@@ -6,7 +6,7 @@
     "name": "Pieper Internationale Transporte",
     "fullName": "PIEPER Internationale Transporte GmbH & Co. KG",
     "address": "Mühlentannen 11 – 13 · 49762 Lathen",
-    "mapsHref": "https://www.google.com/maps/search/?api=1&query=M%C3%BChlentannen+11-13,+49762+Lathen,+Germany",
+    "mapsHref": "https://www.google.com/maps/search/?api=1&query=Pieper+Internationale+Transporte+GmbH+%26+Co.+KG+Lathen",
     "phoneDisplay": "05933 - 93900",
     "phoneHref": "tel:0593393900",
     "whatsappDisplay": "0049 5933 939051",
@@ -62,8 +62,7 @@
     {
       "id": "transport-b",
       "index": 2,
-      "videoSrc": "./videos/seq3_updated.mp4",
-      "mobileVideoSrc": "./videos/seq3_mob.mp4",
+      "stillImage": "./images/transportlogistik_hero.webp",
       "objectPosition": "center center",
       "mobileObjectPosition": "center center",
       "serviceCategory": "Transportlogistik",

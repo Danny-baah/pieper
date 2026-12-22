@@ -110,15 +110,52 @@ export default function VideoBackground({
     }
   };
 
+  // Still-image scenes advance on a fixed timer so the hero loops uniformly with the videos.
+  useEffect(() => {
+    const scene = SCENES[activeSceneIndex];
+    if (!scene || !scene.stillImage) return undefined;
+    const STILL_DURATION_MS = 7500;
+    const startedAt = performance.now();
+    const tick = () => {
+      const elapsed = performance.now() - startedAt;
+      const ratio = Math.min(elapsed / STILL_DURATION_MS, 1);
+      onProgressUpdate(ratio);
+      if (ratio >= 1) {
+        const nextIndex = (activeSceneIndex + 1) % SCENES.length;
+        onProgressUpdate(0);
+        onSceneChange(nextIndex);
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    let rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [activeSceneIndex, SCENES, onProgressUpdate, onSceneChange]);
+
   return (
     <div className="hero-video-container" aria-hidden="true">
       {SCENES.map((scene, idx) => {
         const isActive = idx === activeSceneIndex;
-        const src = isMobile && scene.mobileVideoSrc ? scene.mobileVideoSrc : scene.videoSrc;
         const objectPosition = isMobile
           ? scene.mobileObjectPosition || 'center center'
           : scene.objectPosition || 'center center';
 
+        // Still-image scene (no video rendering)
+        if (scene.stillImage) {
+          return (
+            <img
+              key={scene.id}
+              src={scene.stillImage}
+              alt=""
+              className={`hero-video-continuous hero-still-image ${isActive ? 'is-active' : ''}`}
+              style={{ objectPosition }}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          );
+        }
+
+        const src = isMobile && scene.mobileVideoSrc ? scene.mobileVideoSrc : scene.videoSrc;
         return (
           <video
             key={scene.id}
