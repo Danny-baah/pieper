@@ -152,19 +152,26 @@ export default function LagerlogistikSection() {
     return () => clearSequenceTimers();
   }, [clearSequenceTimers]);
 
-  // Trigger sequential hover-style highlight across the 4 service cards
+  // Scroll to cards first, then trigger sequential highlight across the 4 service cards
   const triggerCardSequence = useCallback(() => {
+    const target = document.getElementById('lager-cards');
+    const delayStart = 450;
+    if (target) {
+      const fixedHeight = window.innerWidth <= 768 ? 68 : 76;
+      const top = target.getBoundingClientRect().top + window.scrollY - fixedHeight;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
     clearSequenceTimers();
     const stepMs = 420;
     LAGER_SERVICES.forEach((_, idx) => {
       const t = setTimeout(() => {
         setSeqHighlightIdx(idx);
-      }, idx * stepMs);
+      }, delayStart + idx * stepMs);
       seqTimersRef.current.push(t);
     });
     const endTimer = setTimeout(() => {
       setSeqHighlightIdx(null);
-    }, LAGER_SERVICES.length * stepMs);
+    }, delayStart + LAGER_SERVICES.length * stepMs);
     seqTimersRef.current.push(endTimer);
   }, [clearSequenceTimers]);
 
@@ -224,11 +231,11 @@ export default function LagerlogistikSection() {
           <div className="lager-hero-image-col">
             <div className="lager-image-frame">
               <AIBadge />
-              <img loading="lazy" decoding="async"
-                src="./images/linde_e20_lagerhaus.webp"
-                alt="Linde E20 Elektrostapler mit Pieper-Logo im modernen Lagerhaus"
+              <img decoding="async"
+                src={lager.image?.src || "./images/lagerlogistik_hero.webp"}
+                alt={lager.image?.alt || "Pieper Linde Gabelstapler in Lagerhalle"}
                 className="lager-forklift-photo"
-                width="1447"
+                width="1446"
                 height="1087"
                 loading="lazy"
               />

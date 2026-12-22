@@ -194,19 +194,26 @@ export default function KarriereSection() {
     return () => clearSequenceTimers();
   }, [clearSequenceTimers]);
 
-  // Sequential highlight animation across the 4 job cards
+  // Scroll into view first, then sequential highlight animation across the 4 job cards
   const triggerCardSequence = useCallback(() => {
+    const target = document.getElementById('stellenangebote');
+    const delayStart = 450;
+    if (target) {
+      const fixedHeight = window.innerWidth <= 768 ? 68 : 76;
+      const top = target.getBoundingClientRect().top + window.scrollY - fixedHeight;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
     clearSequenceTimers();
     const stepMs = 420;
     JOB_CATEGORIES.forEach((_, idx) => {
       const t = setTimeout(() => {
         setSeqHighlightIdx(idx);
-      }, idx * stepMs);
+      }, delayStart + idx * stepMs);
       seqTimersRef.current.push(t);
     });
     const endTimer = setTimeout(() => {
       setSeqHighlightIdx(null);
-    }, JOB_CATEGORIES.length * stepMs);
+    }, delayStart + JOB_CATEGORIES.length * stepMs);
     seqTimersRef.current.push(endTimer);
   }, [clearSequenceTimers]);
 
@@ -333,13 +340,13 @@ export default function KarriereSection() {
           <div className="karriere-right-column">
             <div className="karriere-image-frame">
               <AIBadge />
-              <img loading="lazy" decoding="async" 
-                src="./images/karriere_hero_dock.webp" 
-                alt="Pieper Teammitglieder in Warnjacken beim Händedruck vor zwei weißen Iveco S-Way Kofferaufliegern an den Rampentoren"
+              <img decoding="async"
+                src={karriere.image?.src || "./images/karriere_hero_simple.webp"}
+                alt={karriere.image?.alt || "Pieper Team in Warnwesten vor IVECO LKW am Tor"}
                 className="karriere-hero-photo"
                 loading="lazy"
-                width="1280"
-                height="720"
+                width="1677"
+                height="938"
               />
               <div className="karriere-photo-overlay" aria-hidden="true" />
             </div>
@@ -383,16 +390,17 @@ export default function KarriereSection() {
                   aria-label={`${job.title} Details anzeigen`}
                 >
                   <div className="karriere-card-content">
-                    <div className="karriere-card-top-row">
-                      <div className="karriere-card-icon-box" aria-hidden="true">
-                        <IconComponent size={22} strokeWidth={1.8} className="karriere-card-icon" />
-                      </div>
-                      <div className="karriere-card-arrow-wrap" aria-hidden="true">
-                        <ArrowRight size={15} strokeWidth={2} className="karriere-card-arrow" />
-                      </div>
+                    <div className="karriere-card-icon-box" aria-hidden="true">
+                      <IconComponent size={32} strokeWidth={1.8} className="karriere-card-icon" />
                     </div>
 
-                    <h4 className="karriere-card-title">{job.title}</h4>
+                    <h4 className="karriere-card-title">
+                      <span className="karriere-card-title-text">{job.title}</span>
+                    </h4>
+
+                    <div className="karriere-card-arrow-wrap" aria-hidden="true">
+                      <ArrowRight size={15} strokeWidth={2} className="karriere-card-arrow" />
+                    </div>
                   </div>
                 </div>
               );

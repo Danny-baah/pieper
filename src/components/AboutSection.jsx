@@ -41,6 +41,10 @@ export default function AboutSection() {
       const fixedHeight = window.innerWidth <= 768 ? 68 : 76;
       const top = target.getBoundingClientRect().top + window.scrollY - fixedHeight;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      // After the scroll settles, ask TransportlogistikSection to sequence-highlight its cards.
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('pieper:highlight-transport-cards'));
+      }, 650);
     }
   };
 

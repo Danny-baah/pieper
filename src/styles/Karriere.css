@@ -284,7 +284,9 @@
   padding: 1.15rem 1.25rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.75rem;
 }
 
 .karriere-card-top-row {
@@ -296,13 +298,45 @@
 .karriere-card-icon-box {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .karriere-card-icon {
   color: var(--color-signature-lime);
   filter: drop-shadow(0 0 8px rgba(145, 213, 76, 0.35));
   transition: transform var(--transition-fast);
+}
+
+/* Title with animated underline that grows on hover */
+.karriere-card-title-text {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+
+.karriere-card-title-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 18px;
+  height: 2px;
+  background-color: var(--color-signature-lime);
+  border-radius: 2px;
+  transition: width 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.karriere-job-card:hover .karriere-card-title-text::after,
+.karriere-job-card:focus-visible .karriere-card-title-text::after,
+.karriere-job-card.is-seq-highlighted .karriere-card-title-text::after {
+  width: 100%;
+}
+
+/* Arrow pinned to bottom-right */
+.karriere-job-card .karriere-card-arrow-wrap {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
 }
 
 .karriere-job-card:hover .karriere-card-icon,

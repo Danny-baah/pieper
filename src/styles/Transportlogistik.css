@@ -281,6 +281,7 @@
 }
 
 .v2-service-card:hover,
+.v2-service-card.is-seq-highlighted,
 .v2-service-card:focus-visible {
   transform: translateY(-6px);
   box-shadow: 0 26px 55px rgba(6, 27, 24, 0.24);
@@ -307,6 +308,7 @@
 }
 
 .v2-service-card:hover .v2-card-bg-img,
+.v2-service-card.is-seq-highlighted .v2-card-bg-img,
 .v2-service-card:focus-visible .v2-card-bg-img {
   transform: scale(1.06);
 }
@@ -319,7 +321,8 @@
   transition: opacity 300ms ease;
 }
 
-.v2-service-card:hover .v2-card-dark-gradient {
+.v2-service-card:hover .v2-card-dark-gradient,
+.v2-service-card.is-seq-highlighted .v2-card-dark-gradient {
   opacity: 0.92;
 }
 
@@ -350,6 +353,7 @@
 }
 
 .v2-service-card:hover .v2-card-icon,
+.v2-service-card.is-seq-highlighted .v2-card-icon,
 .v2-service-card:focus-visible .v2-card-icon {
   transform: scale(1.08);
 }
@@ -376,6 +380,7 @@
 }
 
 .v2-service-card:hover .v2-card-accent-line,
+.v2-service-card.is-seq-highlighted .v2-card-accent-line,
 .v2-service-card:focus-visible .v2-card-accent-line {
   width: 44px;
 }
@@ -406,6 +411,7 @@
 }
 
 .v2-service-card:hover .v2-card-circle-btn,
+.v2-service-card.is-seq-highlighted .v2-card-circle-btn,
 .v2-service-card:focus-visible .v2-card-circle-btn {
   background: var(--color-signature-lime);
   color: var(--color-deep-forest);
@@ -531,7 +537,7 @@
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--color-transport-teal);
+  color: var(--color-signature-lime);
   margin-bottom: 0.35rem;
   display: block;
 }

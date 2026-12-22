@@ -103,8 +103,8 @@
     "ctaLabel": "Mehr über unsere Leistungen",
     "ctaAriaLabel": "Mehr über unsere Leistungen erfahren",
     "images": {
-      "truck":     { "src": "./images/truck_highway_main.webp", "alt": "Pieper IVECO S-WAY LKW im Straßentransport auf der Autobahn" },
-      "warehouse": { "src": "./images/linde_e20_lager.webp",   "alt": "Linde E20 Gabelstapler mit Pieper-Logo im modernen Lagerhaus" }
+      "truck":     { "src": "./images/truck_highway_main.webp", "alt": "Pieper IVECO LKW mit Planen-Auflieger auf der Autobahn" },
+      "warehouse": { "src": "./images/linde_e20_lager.webp",   "alt": "Linde Gabelstapler in moderner Pieper-Lagerhalle" }
     },
     "stats": [
       { "title": "Transportlösungen", "subtitle": "Termintreue & Präzision auf jeder Route" },
@@ -120,10 +120,10 @@
     "supportingText": "Zuverlässige Transportlösungen für Deutschland und Europa. Sicher, pünktlich und effizient – mit einem starken Partner an Ihrer Seite.",
     "ctaLabel": "Unsere Serviceleistungen",
     "brandValues": ["DEUTSCHLAND", "EUROPA", "ZUVERLÄSSIG", "PÜNKTLICH", "EFFIZIENT"],
-    "modalCategory": "LEISTUNGSÜBERSICHT",
+    "modalCategory": "TRANSPORTLOGISTIK",
     "modalFeaturesHeading": "Ihre Vorteile im Überblick",
     "modalCta": "Jetzt Transport anfragen",
-    "image": { "src": "./images/truck_highway_main.webp", "alt": "LKW im Straßentransport" }
+    "image": { "src": "./images/transportlogistik_hero.webp", "alt": "Pieper IVECO LKW mit Planen-Auflieger im Sonnenaufgang auf der Köhlbrandbrücke Hamburg" }
   },
 
   "lager": {
@@ -131,12 +131,12 @@
     "headlineDark": "Lagerlösungen,",
     "headlineConnector": "die ",
     "headlineLime": "Flexibilität bieten.",
-    "supportingText": "Von der Produktionsversorgung bis zum Versand: Wir unterstützen effiziente Warenflüsse mit durchdachten Lagerprozessen und zuverlässiger Umsetzung.",
+    "supportingText": "Zuverlässige und effiziente Warenflüsse von der Produktionsversorgung bis zum Versand – mit durchdachten Lagerprozessen und präziser Umsetzung.",
     "ctaLabel": "Unsere Serviceleistungen",
-    "modalCategory": "LAGERLOGISTIK LEISTUNG",
+    "modalCategory": "LAGERLOGISTIK",
     "modalFeaturesHeading": "Ihre Vorteile im Überblick",
     "modalCta": "Jetzt Lagerlogistik anfragen",
-    "image": { "src": "./images/warehouse_interior.webp", "alt": "Pieper Lager-Innenansicht" }
+    "image": { "src": "./images/lagerlogistik_hero.webp", "alt": "Pieper Linde E20 Gabelstapler in moderner Lagerhalle mit Palettenregalen" }
   },
 
   "karriere": {
@@ -154,7 +154,7 @@
       { "key": "outlook", "name": "In Outlook Web öffnen",    "hint": "outlook.live.com / office.com" }
     ],
     "copiedBadge": "Kopiert ✓",
-    "image": { "src": "./images/karriere_hero_simple.webp", "alt": "Karriere bei Pieper" }
+    "image": { "src": "./images/karriere_hero_simple.webp", "alt": "Pieper-Fahrer in Warnweste vor Pieper IVECO LKW-Flotte am Tor" }
   },
 
   "kontakt": {

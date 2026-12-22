@@ -140,20 +140,18 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.16rem 0.6rem;
-  border-radius: 9999px;
-  background: rgba(145, 213, 76, 0.12);
-  border: 1px solid rgba(145, 213, 76, 0.35);
+  padding: 0.16rem 0;
+  background: transparent;
+  border: none;
   color: #ffffff;
   font-weight: 600;
   font-size: 0.78rem;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast);
 }
 
 .contact-whatsapp-btn:hover {
-  background: var(--color-signature-lime);
-  border-color: var(--color-signature-lime);
-  color: var(--color-deep-forest);
+  background: transparent;
+  color: var(--color-signature-lime);
 }
 
 .contact-whatsapp-btn:hover .whatsapp-icon {

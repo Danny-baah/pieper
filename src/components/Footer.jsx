@@ -39,12 +39,11 @@ export default function Footer() {
         <div className="footer-facility-banner-wrap">
           <AIBadge />
           <img loading="lazy" decoding="async"
-            src="./images/stapler_mit_logo.webp"
-            alt="Gabelstapler mit Pieper Logo und Palette"
+            src="./images/footer_bg_stapler.webp"
+            alt="Linde Gabelstapler mit Palette im Studio"
             className="footer-facility-sunset-photo"
-            loading="lazy"
-            width="1306"
-            height="531"
+            width="1757"
+            height="895"
           />
           <div className="footer-facility-gradient-overlay" />
         </div>

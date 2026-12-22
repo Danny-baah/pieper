@@ -89,9 +89,9 @@ const KNOWN = {
   web: 'www.pieper-spedition.com',
   ustid: 'DE 197 715 428',
   steuerNr: '53/201/36109',
-  geschaeftsfuehrer: 'Michael Fiegert',
+  geschaeftsfuehrer: 'Julia P. C. Schmidt',
   // Verantwortlich nach § 18 MStV = Geschäftsführer unter Firmenanschrift
-  verantwortlichMStV: 'Michael Fiegert, Mühlentannen 11-13, 49762 Lathen',
+  verantwortlichMStV: 'Julia P. C. Schmidt, Mühlentannen 11-13, 49762 Lathen',
 };
 
 // Alle zur Veröffentlichung nötigen Impressum-Werte sind inzwischen bekannt;
