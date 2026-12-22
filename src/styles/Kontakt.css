@@ -355,13 +355,16 @@
   box-shadow: 0 16px 42px rgba(0, 0, 0, 0.22);
 }
 
-/* After ~1s sustained hover, fade so the map underneath can be inspected. */
-.kontakt-map-info-card {
-  transition: opacity 400ms ease 900ms, transform 200ms ease, box-shadow 200ms ease;
-}
-.kontakt-map-info-card:hover {
-  opacity: 0.1;
-  pointer-events: none;
+/* After ~1s sustained hover (desktop/pointer only), fade so the map underneath can be inspected.
+   Touch devices keep the info card visible on tap — no sticky-hover trap. */
+@media (hover: hover) and (pointer: fine) {
+  .kontakt-map-info-card {
+    transition: opacity 400ms ease 900ms, transform 200ms ease, box-shadow 200ms ease;
+  }
+  .kontakt-map-info-card:hover {
+    opacity: 0.1;
+    pointer-events: none;
+  }
 }
 
 .kontakt-map-info-dot-row {
