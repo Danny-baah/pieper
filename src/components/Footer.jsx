@@ -4,7 +4,8 @@ import {
   Phone, 
   Mail
 } from 'lucide-react';
-import { COMPANY_INFO, isMobileWhatsAppEnvironment } from '../config/scenes';
+import { useContent } from '../hooks/useContent';
+import { isMobileWhatsAppEnvironment } from '../config/scenes';
 import {
   WhatsAppIcon,
   WhatsAppQrCode,
@@ -13,6 +14,7 @@ import {
 import AIBadge from './AIBadge';
 
 export default function Footer() {
+  const COMPANY_INFO = useContent('company');
   const [isWaModalOpen, setIsWaModalOpen] = useState(false);
 
   const handleWhatsAppClick = (e) => {
@@ -37,12 +39,11 @@ export default function Footer() {
         <div className="footer-facility-banner-wrap">
           <AIBadge />
           <img loading="lazy" decoding="async"
-            src="./images/stapler_mit_logo.webp"
-            alt="Gabelstapler mit Pieper Logo und Palette"
+            src="./images/footer_bg_stapler.webp"
+            alt="Linde Gabelstapler mit Palette im Studio"
             className="footer-facility-sunset-photo"
-            loading="lazy"
-            width="1306"
-            height="531"
+            width="1757"
+            height="895"
           />
           <div className="footer-facility-gradient-overlay" />
         </div>

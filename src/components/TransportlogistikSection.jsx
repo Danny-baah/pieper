@@ -9,6 +9,7 @@ import {
   PhoneCall 
 } from 'lucide-react';
 import AIBadge from './AIBadge';
+import { useContent } from '../hooks/useContent';
 
 function SonderloesungenChecklistIcon({ size = 32, className = '' }) {
   return (
@@ -84,10 +85,54 @@ const SERVICE_ITEMS = [
 ];
 
 export default function TransportlogistikSection() {
+  const transport = useContent('transport');
   const [activeModalId, setActiveModalId] = useState(null);
+  const [seqHighlightIdx, setSeqHighlightIdx] = useState(null);
   const cardRefs = useRef({});
   const lastFocusedCardRef = useRef(null);
   const modalCloseBtnRef = useRef(null);
+  const seqTimersRef = useRef([]);
+
+  const clearSequenceTimers = useCallback(() => {
+    seqTimersRef.current.forEach((t) => clearTimeout(t));
+    seqTimersRef.current = [];
+  }, []);
+
+  useEffect(() => () => clearSequenceTimers(), [clearSequenceTimers]);
+
+  // Allow the About-Section CTA to trigger the card highlight-sequence here.
+  useEffect(() => {
+    const handler = () => {
+      clearSequenceTimers();
+      const stepMs = 420;
+      SERVICE_ITEMS.forEach((_, idx) => {
+        const t = setTimeout(() => setSeqHighlightIdx(idx), idx * stepMs);
+        seqTimersRef.current.push(t);
+      });
+      const endT = setTimeout(() => setSeqHighlightIdx(null), SERVICE_ITEMS.length * stepMs);
+      seqTimersRef.current.push(endT);
+    };
+    window.addEventListener('pieper:highlight-transport-cards', handler);
+    return () => window.removeEventListener('pieper:highlight-transport-cards', handler);
+  }, [clearSequenceTimers]);
+
+  const scrollAndHighlight = useCallback((e) => {
+    if (e) e.preventDefault();
+    const target = document.getElementById('transport-cards');
+    if (!target) return;
+    const fixedHeight = window.innerWidth <= 768 ? 68 : 76;
+    const top = target.getBoundingClientRect().top + window.scrollY - fixedHeight;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    clearSequenceTimers();
+    const stepMs = 420;
+    const delayStart = 450;
+    SERVICE_ITEMS.forEach((_, idx) => {
+      const t = setTimeout(() => setSeqHighlightIdx(idx), delayStart + idx * stepMs);
+      seqTimersRef.current.push(t);
+    });
+    const endT = setTimeout(() => setSeqHighlightIdx(null), delayStart + SERVICE_ITEMS.length * stepMs);
+    seqTimersRef.current.push(endT);
+  }, [clearSequenceTimers]);
 
   const activeService = SERVICE_ITEMS.find((s) => s.id === activeModalId) || null;
 
@@ -148,32 +193,30 @@ export default function TransportlogistikSection() {
             {/* Eyebrow */}
             <div className="v2-eyebrow-wrapper">
               <span className="v2-eyebrow-line" aria-hidden="true" />
-              <span className="v2-eyebrow-text">TRANSPORTLOGISTIK</span>
+              <span className="v2-eyebrow-text">{transport.eyebrow}</span>
             </div>
 
             {/* Main Heading */}
             <h2 id="transport-v2-heading" className="v2-heading">
-              <span className="v2-heading-dark">Transportlösungen,</span>
+              <span className="v2-heading-dark">{transport.headlineDark}</span>
               <br />
-              <span className="v2-heading-dark">die </span>
-              <span className="v2-heading-lime">überzeugen.</span>
+              <span className="v2-heading-dark">{transport.headlineConnector}</span>
+              <span className="v2-heading-lime">{transport.headlineLime}</span>
             </h2>
 
             {/* Supporting Copy */}
-            <p className="v2-supporting-text">
-              Zuverlässige Transportlösungen für Deutschland und Europa. Sicher, 
-              pünktlich und effizient – mit einem starken Partner an Ihrer Seite.
-            </p>
+            <p className="v2-supporting-text">{transport.supportingText}</p>
 
             {/* Bottom Row: CTA Button + Divider + Brand Values List */}
             <div className="v2-action-brand-row">
               {/* CTA Button */}
-              <a 
-                href="#transport-cards" 
+              <a
+                href="#transport-cards"
+                onClick={scrollAndHighlight}
                 className="v2-cta-button btn-slide-left"
-                aria-label="Zu unseren Serviceleistungen scrollen"
+                aria-label="Unsere Serviceleistungen nacheinander hervorheben"
               >
-                <span>Unsere Serviceleistungen</span>
+                <span>{transport.ctaLabel}</span>
                 <ArrowRight size={16} strokeWidth={2.4} className="v2-btn-arrow" aria-hidden="true" />
               </a>
 
@@ -182,7 +225,7 @@ export default function TransportlogistikSection() {
 
               {/* Compact Brand Values List */}
               <ul className="v2-brand-values-list" aria-label="Unternehmenswerte">
-                {BRAND_VALUES.map((val) => (
+                {(transport.brandValues || BRAND_VALUES).map((val) => (
                   <li key={val} className="v2-brand-value-item">
                     {val}
                   </li>
@@ -195,12 +238,12 @@ export default function TransportlogistikSection() {
           <div className="v2-hero-image-col">
             <div className="v2-truck-frame">
               <AIBadge />
-              <img loading="lazy" decoding="async"
-                src="./images/pieper_lkw_autobahnabfahrt_full.webp"
-                alt="Pieper Kofferauflieger LKW auf der Autobahnabfahrt"
+              <img decoding="async"
+                src={transport.image?.src || "./images/transportlogistik_hero.webp"}
+                alt={transport.image?.alt || "Pieper LKW"}
                 className="v2-truck-photo"
-                width="1152"
-                height="864"
+                width="1200"
+                height="1310"
                 loading="eager"
               />
               <div className="v2-truck-lighting-overlay" aria-hidden="true" />
@@ -215,13 +258,14 @@ export default function TransportlogistikSection() {
       <div id="transport-cards" className="v2-cards-section-wrapper">
         <div className="v2-cards-container">
           <div className="v2-cards-grid" role="list" aria-label="Transportlogistik Dienstleistungen">
-            {SERVICE_ITEMS.map((service) => {
+            {SERVICE_ITEMS.map((service, idx) => {
               const IconComp = service.icon;
+              const isSeqHighlighted = seqHighlightIdx === idx;
               return (
                 <div
                   key={service.id}
                   ref={(el) => { cardRefs.current[service.id] = el; }}
-                  className={`v2-service-card v2-card-${service.id}`}
+                  className={`v2-service-card v2-card-${service.id} ${isSeqHighlighted ? 'is-seq-highlighted' : ''}`}
                   role="button"
                   tabIndex={0}
                   onClick={() => openModal(service.id)}
@@ -314,7 +358,7 @@ export default function TransportlogistikSection() {
             {/* Modal Body */}
             <div className="v2-modal-body">
               <div className="v2-modal-header-meta">
-                <span className="v2-modal-category">LEISTUNGSÜBERSICHT</span>
+                <span className="v2-modal-category">{transport.modalCategory}</span>
                 <h3 id="modal-service-title" className="v2-modal-title">
                   {activeService.title}
                 </h3>
@@ -328,7 +372,7 @@ export default function TransportlogistikSection() {
 
               {/* Service Features Checklist */}
               <div className="v2-modal-features">
-                <h4 className="v2-modal-features-heading">Ihre Vorteile im Überblick</h4>
+                <h4 className="v2-modal-features-heading">{transport.modalFeaturesHeading}</h4>
                 <ul className="v2-features-list">
                   {activeService.features.map((feat) => (
                     <li key={feat} className="v2-feature-item">
@@ -359,7 +403,7 @@ export default function TransportlogistikSection() {
                   className="v2-modal-contact-cta btn-slide-left"
                 >
                   <PhoneCall size={16} aria-hidden="true" />
-                  <span>Jetzt Transport anfragen</span>
+                  <span>{transport.modalCta}</span>
                 </a>
                 <button 
                   type="button" 

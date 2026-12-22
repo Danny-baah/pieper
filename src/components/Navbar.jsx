@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
-import { NAV_LINKS, COMPANY_INFO } from '../config/scenes';
+import { useContent } from '../hooks/useContent';
 
 const FIXED_NAV_HEIGHT = 76;
 
 export default function Navbar() {
+  const NAV_LINKS = useContent('navigation');
+  const COMPANY_INFO = useContent('company');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [leistungenOpen, setLeistungenOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);

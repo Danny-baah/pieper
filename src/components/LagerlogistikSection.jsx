@@ -9,66 +9,87 @@ import {
   PhoneCall
 } from 'lucide-react';
 import AIBadge from './AIBadge';
+import { useContent } from '../hooks/useContent';
 
-// Custom SVG Icon: Truck driving toward a factory (Produktionsversorgung)
+// Custom SVG Icon: Dynamic truck heading right toward a factory with tall chimney (Produktionsversorgung)
 function ProductionSupplyIcon({ size = 32, className = '' }) {
   return (
     <svg
-      width={Math.round((size * 38) / 28)}
+      width={Math.round((size * 44) / 32)}
       height={size}
-      viewBox="0 0 38 28"
+      viewBox="0 0 44 32"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.65"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      {/* Truck on left driving right toward factory */}
-      <rect x="1.5" y="13.5" width="9.5" height="6.5" rx="0.8" />
-      <path d="M11 15.5h3.2l1.8 2.2v2.3H11v-4.5z" />
-      <circle cx="4.5" cy="21.5" r="1.5" />
-      <circle cx="8.5" cy="21.5" r="1.5" />
-      <circle cx="13.5" cy="21.5" r="1.5" />
+      {/* Speed lines behind truck (motion) */}
+      <path d="M0.5 15h2.5" opacity="0.55" />
+      <path d="M0 18.5h3" opacity="0.75" />
+      <path d="M0.5 22h2.5" opacity="0.55" />
 
-      {/* Factory on right */}
-      <path d="M19 22V12l4.5 2.6V12l4.5 2.6V12l4.5 2.6V22H19z" />
-      <path d="M32.5 14.6V4.5h3V22h-3" />
-      <rect x="21" y="17.2" width="2.2" height="2.2" />
-      <rect x="24.8" y="17.2" width="2.2" height="2.2" />
-      <rect x="28.6" y="17.2" width="2.2" height="2.2" />
+      {/* Truck body, slightly italic for motion feel */}
+      <g transform="skewX(-6)">
+        <rect x="6" y="13" width="9.5" height="9.5" rx="0.8" />
+        <path d="M15.5 15h3.6l2.0 2.4v4.9H15.5V15z" />
+        <circle cx="9" cy="24" r="1.6" />
+        <circle cx="13" cy="24" r="1.6" />
+        <circle cx="18.5" cy="24" r="1.6" />
+      </g>
+
+      {/* Gap between truck and factory */}
+
+      {/* Factory on the right with tall overhanging chimney */}
+      <path d="M26 24V13l4.5 2.8V13l4.5 2.8V13l4.5 2.8V24H26z" />
+      <path d="M38 15.8V2.5h2.6V24h-2.6" />
+      {/* Chimney smoke puff */}
+      <path d="M39.3 1.5c0.6-0.6 1.2-0.2 1.2 0.5" opacity="0.6" />
+      {/* Factory windows */}
+      <rect x="28" y="18.6" width="2.2" height="2.2" />
+      <rect x="31.8" y="18.6" width="2.2" height="2.2" />
+      <rect x="35.6" y="18.6" width="2.2" height="2.2" />
     </svg>
   );
 }
 
-// Custom SVG Icon: Truck driving away from a factory (Produktionsentsorgung)
+// Same composition — truck leaving the factory to the left (Produktionsentsorgung)
 function ProductionDisposalIcon({ size = 32, className = '' }) {
   return (
     <svg
-      width={Math.round((size * 38) / 28)}
+      width={Math.round((size * 44) / 32)}
       height={size}
-      viewBox="0 0 38 28"
+      viewBox="0 0 44 32"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.65"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      {/* Factory on left */}
-      <path d="M2.5 22V4.5h3v10.1L10 12v2.6L14.5 12v2.6L19 12v10H2.5z" />
-      <rect x="6.5" y="17.2" width="2.2" height="2.2" />
-      <rect x="10.3" y="17.2" width="2.2" height="2.2" />
-      <rect x="14.1" y="17.2" width="2.2" height="2.2" />
+      {/* Truck mirrored, pointing left; factory still on the right */}
+      <g transform="translate(26 0) scale(-1 1) skewX(-6)">
+        <rect x="6" y="13" width="9.5" height="9.5" rx="0.8" />
+        <path d="M15.5 15h3.6l2.0 2.4v4.9H15.5V15z" />
+        <circle cx="9" cy="24" r="1.6" />
+        <circle cx="13" cy="24" r="1.6" />
+        <circle cx="18.5" cy="24" r="1.6" />
+      </g>
+      {/* Speed lines behind mirrored truck (motion to the left) */}
+      <path d="M22 15h2.5" opacity="0.55" />
+      <path d="M22 18.5h3" opacity="0.75" />
+      <path d="M22 22h2.5" opacity="0.55" />
 
-      {/* Truck on right driving right away from factory */}
-      <rect x="21.5" y="13.5" width="9.5" height="6.5" rx="0.8" />
-      <path d="M31 15.5h3.2l1.8 2.2v2.3H31v-4.5z" />
-      <circle cx="24.5" cy="21.5" r="1.5" />
-      <circle cx="28.5" cy="21.5" r="1.5" />
-      <circle cx="33.5" cy="21.5" r="1.5" />
+      {/* Factory on the right (identical to Supply) */}
+      <path d="M26 24V13l4.5 2.8V13l4.5 2.8V13l4.5 2.8V24H26z" />
+      <path d="M38 15.8V2.5h2.6V24h-2.6" />
+      <path d="M39.3 1.5c0.6-0.6 1.2-0.2 1.2 0.5" opacity="0.6" />
+      <rect x="28" y="18.6" width="2.2" height="2.2" />
+      <rect x="31.8" y="18.6" width="2.2" height="2.2" />
+      <rect x="35.6" y="18.6" width="2.2" height="2.2" />
     </svg>
   );
 }
@@ -132,6 +153,7 @@ const BRAND_VALUES = [
 ];
 
 export default function LagerlogistikSection() {
+  const lager = useContent('lager');
   const [activeModalId, setActiveModalId] = useState(null);
   const [seqHighlightIdx, setSeqHighlightIdx] = useState(null);
   const cardRefs = useRef({});
@@ -150,19 +172,26 @@ export default function LagerlogistikSection() {
     return () => clearSequenceTimers();
   }, [clearSequenceTimers]);
 
-  // Trigger sequential hover-style highlight across the 4 service cards
+  // Scroll to cards first, then trigger sequential highlight across the 4 service cards
   const triggerCardSequence = useCallback(() => {
+    const target = document.getElementById('lager-cards');
+    const delayStart = 450;
+    if (target) {
+      const fixedHeight = window.innerWidth <= 768 ? 68 : 76;
+      const top = target.getBoundingClientRect().top + window.scrollY - fixedHeight;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
     clearSequenceTimers();
     const stepMs = 420;
     LAGER_SERVICES.forEach((_, idx) => {
       const t = setTimeout(() => {
         setSeqHighlightIdx(idx);
-      }, idx * stepMs);
+      }, delayStart + idx * stepMs);
       seqTimersRef.current.push(t);
     });
     const endTimer = setTimeout(() => {
       setSeqHighlightIdx(null);
-    }, LAGER_SERVICES.length * stepMs);
+    }, delayStart + LAGER_SERVICES.length * stepMs);
     seqTimersRef.current.push(endTimer);
   }, [clearSequenceTimers]);
 
@@ -222,11 +251,11 @@ export default function LagerlogistikSection() {
           <div className="lager-hero-image-col">
             <div className="lager-image-frame">
               <AIBadge />
-              <img loading="lazy" decoding="async"
-                src="./images/linde_e20_lagerhaus.webp"
-                alt="Linde E20 Elektrostapler mit Pieper-Logo im modernen Lagerhaus"
+              <img decoding="async"
+                src={lager.image?.src || "./images/lagerlogistik_hero.webp"}
+                alt={lager.image?.alt || "Pieper Linde Gabelstapler in Lagerhalle"}
                 className="lager-forklift-photo"
-                width="1447"
+                width="1446"
                 height="1087"
                 loading="lazy"
               />
@@ -239,23 +268,19 @@ export default function LagerlogistikSection() {
             {/* Eyebrow */}
             <div className="lager-eyebrow-wrapper">
               <span className="lager-eyebrow-line" aria-hidden="true" />
-              <span className="lager-eyebrow-text">LAGERLOGISTIK</span>
+              <span className="lager-eyebrow-text">{lager.eyebrow}</span>
             </div>
 
             {/* Main Heading */}
             <h2 id="lager-heading" className="lager-heading">
-              <span className="lager-heading-dark">Lagerlösungen,</span>
+              <span className="lager-heading-dark">{lager.headlineDark}</span>
               <br />
-              <span className="lager-heading-dark">die </span>
-              <span className="lager-heading-lime">Flexibilität bieten.</span>
+              <span className="lager-heading-dark">{lager.headlineConnector}</span>
+              <span className="lager-heading-lime">{lager.headlineLime}</span>
             </h2>
 
             {/* Supporting Copy */}
-            <p className="lager-supporting-text">
-              Von der Produktionsversorgung bis zum Versand: Wir unterstützen 
-              effiziente Warenflüsse mit durchdachten Lagerprozessen und 
-              zuverlässiger Umsetzung.
-            </p>
+            <p className="lager-supporting-text">{lager.supportingText}</p>
 
             {/* Bottom Row: CTA Button + Divider + Brand Values List */}
             <div className="lager-action-brand-row">
@@ -266,7 +291,7 @@ export default function LagerlogistikSection() {
                 className="lager-cta-button btn-slide-left"
                 aria-label="Unsere Serviceleistungen nacheinander hervorheben"
               >
-                <span>Unsere Serviceleistungen</span>
+                <span>{lager.ctaLabel}</span>
                 <ArrowRight size={16} strokeWidth={2.4} className="lager-btn-arrow" aria-hidden="true" />
               </button>
 
@@ -392,7 +417,7 @@ export default function LagerlogistikSection() {
             {/* Modal Content Body */}
             <div className="lager-modal-body">
               <div className="lager-modal-header-meta">
-                <span className="lager-modal-category">LAGERLOGISTIK LEISTUNG</span>
+                <span className="lager-modal-category">{lager.modalCategory}</span>
                 <h3 id="lager-modal-title" className="lager-modal-title">
                   {activeService.title}
                 </h3>
@@ -406,7 +431,7 @@ export default function LagerlogistikSection() {
 
               {/* Key Features Checklist */}
               <div className="lager-modal-features">
-                <h4 className="lager-modal-features-heading">Ihre Vorteile im Überblick</h4>
+                <h4 className="lager-modal-features-heading">{lager.modalFeaturesHeading}</h4>
                 <ul className="lager-features-list">
                   {activeService.features.map((feat) => (
                     <li key={feat} className="lager-feature-item">
@@ -437,7 +462,7 @@ export default function LagerlogistikSection() {
                   className="lager-modal-contact-cta btn-slide-left"
                 >
                   <PhoneCall size={16} aria-hidden="true" />
-                  <span>Jetzt Lagerlogistik anfragen</span>
+                  <span>{lager.modalCta}</span>
                 </a>
                 <button 
                   type="button" 

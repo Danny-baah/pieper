@@ -1,14 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { 
-  ShieldCheck, 
-  Users, 
-  TrendingUp, 
+import {
+  ShieldCheck,
+  Users,
+  TrendingUp,
   ArrowRight
 } from 'lucide-react';
 import { TranscargoTruckIcon, TranscargoWarehouseIcon } from './TranscargoIcons';
 import AIBadge from './AIBadge';
+import { useContent } from '../hooks/useContent';
+
+const VALUE_ICONS = { ShieldCheck, Users, TrendingUp };
 
 export default function AboutSection() {
+  const about = useContent('about');
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
@@ -37,6 +41,10 @@ export default function AboutSection() {
       const fixedHeight = window.innerWidth <= 768 ? 68 : 76;
       const top = target.getBoundingClientRect().top + window.scrollY - fixedHeight;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      // After the scroll settles, ask TransportlogistikSection to sequence-highlight its cards.
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('pieper:highlight-transport-cards'));
+      }, 650);
     }
   };
 
@@ -63,58 +71,37 @@ export default function AboutSection() {
           {/* Eyebrow with Lime Accent */}
           <div className="about-eyebrow-wrapper">
             <span className="about-eyebrow-line" aria-hidden="true" />
-            <span className="about-eyebrow-text">ÜBER UNS</span>
+            <span className="about-eyebrow-text">{about.eyebrow}</span>
           </div>
 
           {/* Main Heading */}
           <h2 id="about-heading" className="about-heading">
-            <span className="heading-line-dark">Seit 1978.</span>
+            <span className="heading-line-dark">{about.headlinePart1}</span>
             <br />
-            <span className="heading-line-dark">Ihr Partner in </span>
-            <span className="heading-highlight-lime">der Logistik.</span>
+            <span className="heading-line-dark">{about.headlinePart2}</span>
+            <span className="heading-highlight-lime">{about.headlineHighlight}</span>
           </h2>
 
           {/* Supporting Paragraph */}
-          <p className="about-paragraph">
-            PIEPER Internationale Transporte steht für zuverlässige Transport- und 
-            Lagerlogistik in Deutschland und Europa. Mit einem modernen Fuhrpark, flexiblen 
-            Lagerlösungen und einem erfahrenen Team bieten wir maßgeschneiderte 
-            Logistiklösungen aus einer Hand. Dabei bilden höchste Ansprüche an Qualität, 
-            Zuverlässigkeit und Effizienz die Grundlage unseres täglichen Handelns.
-          </p>
+          <p className="about-paragraph">{about.paragraph}</p>
 
           {/* Trust & Value Points */}
           <div className="about-value-points" role="list">
-            {/* Value Point 1: Zuverlässig */}
-            <div className="value-point-item" role="listitem">
-              <div className="value-icon-box">
-                <ShieldCheck className="value-icon" size={24} strokeWidth={2} aria-hidden="true" />
-              </div>
-              <h3 className="value-title">Zuverlässig</h3>
-              <p className="value-desc">Planungssicherheit auf jeder Strecke.</p>
-            </div>
-
-            <div className="value-divider" aria-hidden="true" />
-
-            {/* Value Point 2: Erfahren */}
-            <div className="value-point-item" role="listitem">
-              <div className="value-icon-box">
-                <Users className="value-icon" size={24} strokeWidth={2} aria-hidden="true" />
-              </div>
-              <h3 className="value-title">Erfahren</h3>
-              <p className="value-desc">Ein starkes Team für starke Ergebnisse.</p>
-            </div>
-
-            <div className="value-divider" aria-hidden="true" />
-
-            {/* Value Point 3: Effizient */}
-            <div className="value-point-item" role="listitem">
-              <div className="value-icon-box">
-                <TrendingUp className="value-icon" size={24} strokeWidth={2} aria-hidden="true" />
-              </div>
-              <h3 className="value-title">Effizient</h3>
-              <p className="value-desc">Optimale Prozesse für Ihren Erfolg.</p>
-            </div>
+            {(about.values || []).map((val, i) => {
+              const IconComp = VALUE_ICONS[val.icon] || ShieldCheck;
+              return (
+                <React.Fragment key={val.title + i}>
+                  {i > 0 && <div className="value-divider" aria-hidden="true" />}
+                  <div className="value-point-item" role="listitem">
+                    <div className="value-icon-box">
+                      <IconComp className="value-icon" size={24} strokeWidth={2} aria-hidden="true" />
+                    </div>
+                    <h3 className="value-title">{val.title}</h3>
+                    <p className="value-desc">{val.desc}</p>
+                  </div>
+                </React.Fragment>
+              );
+            })}
           </div>
 
           {/* CTA Button */}
@@ -123,9 +110,9 @@ export default function AboutSection() {
               href="#services"
               onClick={handleScrollToServices}
               className="about-cta-button btn-slide-left"
-              aria-label="Mehr über unsere Leistungen erfahren"
+              aria-label={about.ctaAriaLabel || about.ctaLabel}
             >
-              <span>Mehr über unsere Leistungen</span>
+              <span>{about.ctaLabel}</span>
               <ArrowRight className="about-btn-arrow" size={16} aria-hidden="true" />
             </a>
           </div>
@@ -138,10 +125,9 @@ export default function AboutSection() {
             <div className="about-image-card about-card-truck">
               <AIBadge />
               <img loading="lazy" decoding="async"
-                src="./images/truck_highway_main.webp"
-                alt="Pieper IVECO S-WAY LKW im Straßentransport auf der Autobahn"
+                src={about.images?.truck?.src || "./images/truck_highway_main.webp"}
+                alt={about.images?.truck?.alt || "Pieper IVECO S-WAY LKW im Straßentransport auf der Autobahn"}
                 className="about-card-img about-truck-img"
-                loading="lazy"
                 width="2043"
                 height="591"
               />
@@ -151,10 +137,9 @@ export default function AboutSection() {
             <div className="about-image-card about-card-warehouse">
               <AIBadge />
               <img loading="lazy" decoding="async"
-                src="./images/linde_e20_lager.webp"
-                alt="Linde E20 Gabelstapler mit Pieper-Logo im modernen Lagerhaus"
+                src={about.images?.warehouse?.src || "./images/linde_e20_lager.webp"}
+                alt={about.images?.warehouse?.alt || "Linde E20 Gabelstapler mit Pieper-Logo im modernen Lagerhaus"}
                 className="about-card-img about-warehouse-img"
-                loading="lazy"
                 width="1448"
                 height="1086"
               />
@@ -172,29 +157,23 @@ export default function AboutSection() {
         <div className="stats-watermark-text" aria-hidden="true">PIEPER</div>
 
         <div className="stats-band-container">
-          {/* Card 1: Transportlösungen */}
-          <div className="stat-block">
-            <div className="stat-icon-wrapper">
-              <TranscargoTruckIcon className="stat-icon" size={54} />
-            </div>
-            <div className="stat-text-wrapper">
-              <span className="stat-highlight-title">Transportlösungen</span>
-              <span className="stat-subtitle">Termintreue &amp; Präzision auf jeder Route</span>
-            </div>
-          </div>
-
-          <div className="stat-divider" aria-hidden="true" />
-
-          {/* Card 2: Lagerlösungen */}
-          <div className="stat-block">
-            <div className="stat-icon-wrapper">
-              <TranscargoWarehouseIcon className="stat-icon" size={54} />
-            </div>
-            <div className="stat-text-wrapper">
-              <span className="stat-highlight-title">Lagerlösungen</span>
-              <span className="stat-subtitle">Moderne Lager- &amp; Umschlaglogistik</span>
-            </div>
-          </div>
+          {(about.stats || []).map((stat, i) => {
+            const Icon = i === 0 ? TranscargoTruckIcon : TranscargoWarehouseIcon;
+            return (
+              <React.Fragment key={stat.title + i}>
+                {i > 0 && <div className="stat-divider" aria-hidden="true" />}
+                <div className="stat-block">
+                  <div className="stat-icon-wrapper">
+                    <Icon className="stat-icon" size={54} />
+                  </div>
+                  <div className="stat-text-wrapper">
+                    <span className="stat-highlight-title">{stat.title}</span>
+                    <span className="stat-subtitle">{stat.subtitle}</span>
+                  </div>
+                </div>
+              </React.Fragment>
+            );
+          })}
         </div>
       </div>
     </section>

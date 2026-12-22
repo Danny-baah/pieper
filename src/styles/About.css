@@ -15,14 +15,7 @@
    1. FAINT WATERMARK MONOGRAM IN BACKGROUND
    -------------------------------------------------------------------------- */
 .about-watermark-bg {
-  position: absolute;
-  top: -60px;
-  left: 32%;
-  width: 520px;
-  height: 520px;
-  color: rgba(6, 27, 24, 0.032);
-  pointer-events: none;
-  z-index: 1;
+  display: none;
 }
 
 .watermark-svg {

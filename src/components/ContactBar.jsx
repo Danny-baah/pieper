@@ -1,6 +1,6 @@
 import React from 'react';
 import { MapPin, Phone, Mail } from 'lucide-react';
-import { COMPANY_INFO } from '../config/scenes';
+import { useContent } from '../hooks/useContent';
 
 function WhatsAppIcon({ size = 14, className = '' }) {
   return (
@@ -23,6 +23,7 @@ function WhatsAppIcon({ size = 14, className = '' }) {
 }
 
 export default function ContactBar() {
+  const COMPANY_INFO = useContent('company');
   return (
     <header className="contact-bar" aria-label="Unternehmenskontakt">
       <div className="contact-bar-container">

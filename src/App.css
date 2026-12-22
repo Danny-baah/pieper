@@ -49,6 +49,21 @@
   z-index: 1;
 }
 
+/* Still-image hero scene: slow Ken-Burns zoom-pan so the frame feels alive */
+.hero-still-image {
+  transform-origin: center center;
+}
+.hero-still-image.is-active {
+  animation: pieper-ken-burns 7500ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+@keyframes pieper-ken-burns {
+  0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+  100% { transform: scale(1.09) translate3d(-1.5%, -1%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-still-image.is-active { animation: none; transform: scale(1.02); }
+}
+
 /* Subtle gradient matching reference: dark on left/bottom for text, clear on sky/truck */
 .hero-reference-gradient {
   position: absolute;
@@ -140,20 +155,18 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.16rem 0.6rem;
-  border-radius: 9999px;
-  background: rgba(145, 213, 76, 0.12);
-  border: 1px solid rgba(145, 213, 76, 0.35);
+  padding: 0.16rem 0;
+  background: transparent;
+  border: none;
   color: #ffffff;
   font-weight: 600;
   font-size: 0.78rem;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast);
 }
 
 .contact-whatsapp-btn:hover {
-  background: var(--color-signature-lime);
-  border-color: var(--color-signature-lime);
-  color: var(--color-deep-forest);
+  background: transparent;
+  color: var(--color-signature-lime);
 }
 
 .contact-whatsapp-btn:hover .whatsapp-icon {
