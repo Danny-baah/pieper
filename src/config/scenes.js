@@ -7,7 +7,7 @@
  *
  * Four individual hero video sequences with dedicated desktop (16:9) & mobile (9:16) clips:
  *   Scene 0: Transportlogistik (Kofferauflieger sunset highway)
- *   Scene 1: Lagerlogistik (Driverless Linde E20 straight warehouse aisle)
+ *   Scene 1: Lagerlogistik (Linde E20 with high-vis driver straight warehouse aisle)
  *   Scene 2: Transportlogistik (Kofferauflieger Autobahn without Iveco branding)
  *   Scene 3: Lagerlogistik (Centered yellow forklift with level load in warehouse)
  */
