@@ -62,7 +62,8 @@
     {
       "id": "transport-b",
       "index": 2,
-      "stillImage": "./images/transportlogistik_hero.webp",
+      "videoSrc": "./videos/seq3_updated.mp4",
+      "mobileVideoSrc": "./videos/seq3_mob.mp4",
       "objectPosition": "center center",
       "mobileObjectPosition": "center center",
       "serviceCategory": "Transportlogistik",
