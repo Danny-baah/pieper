@@ -9,6 +9,7 @@ import {
   PhoneCall 
 } from 'lucide-react';
 import AIBadge from './AIBadge';
+import { useContent } from '../hooks/useContent';
 
 function SonderloesungenChecklistIcon({ size = 32, className = '' }) {
   return (
@@ -84,6 +85,7 @@ const SERVICE_ITEMS = [
 ];
 
 export default function TransportlogistikSection() {
+  const transport = useContent('transport');
   const [activeModalId, setActiveModalId] = useState(null);
   const cardRefs = useRef({});
   const lastFocusedCardRef = useRef(null);
@@ -148,22 +150,19 @@ export default function TransportlogistikSection() {
             {/* Eyebrow */}
             <div className="v2-eyebrow-wrapper">
               <span className="v2-eyebrow-line" aria-hidden="true" />
-              <span className="v2-eyebrow-text">TRANSPORTLOGISTIK</span>
+              <span className="v2-eyebrow-text">{transport.eyebrow}</span>
             </div>
 
             {/* Main Heading */}
             <h2 id="transport-v2-heading" className="v2-heading">
-              <span className="v2-heading-dark">Transportlösungen,</span>
+              <span className="v2-heading-dark">{transport.headlineDark}</span>
               <br />
-              <span className="v2-heading-dark">die </span>
-              <span className="v2-heading-lime">überzeugen.</span>
+              <span className="v2-heading-dark">{transport.headlineConnector}</span>
+              <span className="v2-heading-lime">{transport.headlineLime}</span>
             </h2>
 
             {/* Supporting Copy */}
-            <p className="v2-supporting-text">
-              Zuverlässige Transportlösungen für Deutschland und Europa. Sicher, 
-              pünktlich und effizient – mit einem starken Partner an Ihrer Seite.
-            </p>
+            <p className="v2-supporting-text">{transport.supportingText}</p>
 
             {/* Bottom Row: CTA Button + Divider + Brand Values List */}
             <div className="v2-action-brand-row">
@@ -173,7 +172,7 @@ export default function TransportlogistikSection() {
                 className="v2-cta-button btn-slide-left"
                 aria-label="Zu unseren Serviceleistungen scrollen"
               >
-                <span>Unsere Serviceleistungen</span>
+                <span>{transport.ctaLabel}</span>
                 <ArrowRight size={16} strokeWidth={2.4} className="v2-btn-arrow" aria-hidden="true" />
               </a>
 
@@ -182,7 +181,7 @@ export default function TransportlogistikSection() {
 
               {/* Compact Brand Values List */}
               <ul className="v2-brand-values-list" aria-label="Unternehmenswerte">
-                {BRAND_VALUES.map((val) => (
+                {(transport.brandValues || BRAND_VALUES).map((val) => (
                   <li key={val} className="v2-brand-value-item">
                     {val}
                   </li>
@@ -314,7 +313,7 @@ export default function TransportlogistikSection() {
             {/* Modal Body */}
             <div className="v2-modal-body">
               <div className="v2-modal-header-meta">
-                <span className="v2-modal-category">LEISTUNGSÜBERSICHT</span>
+                <span className="v2-modal-category">{transport.modalCategory}</span>
                 <h3 id="modal-service-title" className="v2-modal-title">
                   {activeService.title}
                 </h3>
@@ -328,7 +327,7 @@ export default function TransportlogistikSection() {
 
               {/* Service Features Checklist */}
               <div className="v2-modal-features">
-                <h4 className="v2-modal-features-heading">Ihre Vorteile im Überblick</h4>
+                <h4 className="v2-modal-features-heading">{transport.modalFeaturesHeading}</h4>
                 <ul className="v2-features-list">
                   {activeService.features.map((feat) => (
                     <li key={feat} className="v2-feature-item">
@@ -359,7 +358,7 @@ export default function TransportlogistikSection() {
                   className="v2-modal-contact-cta btn-slide-left"
                 >
                   <PhoneCall size={16} aria-hidden="true" />
-                  <span>Jetzt Transport anfragen</span>
+                  <span>{transport.modalCta}</span>
                 </a>
                 <button 
                   type="button" 

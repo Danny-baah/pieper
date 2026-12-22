@@ -9,6 +9,7 @@ import {
   PhoneCall
 } from 'lucide-react';
 import AIBadge from './AIBadge';
+import { useContent } from '../hooks/useContent';
 
 // Custom SVG Icon: Truck driving toward a factory (Produktionsversorgung)
 function ProductionSupplyIcon({ size = 32, className = '' }) {
@@ -132,6 +133,7 @@ const BRAND_VALUES = [
 ];
 
 export default function LagerlogistikSection() {
+  const lager = useContent('lager');
   const [activeModalId, setActiveModalId] = useState(null);
   const [seqHighlightIdx, setSeqHighlightIdx] = useState(null);
   const cardRefs = useRef({});
@@ -239,23 +241,19 @@ export default function LagerlogistikSection() {
             {/* Eyebrow */}
             <div className="lager-eyebrow-wrapper">
               <span className="lager-eyebrow-line" aria-hidden="true" />
-              <span className="lager-eyebrow-text">LAGERLOGISTIK</span>
+              <span className="lager-eyebrow-text">{lager.eyebrow}</span>
             </div>
 
             {/* Main Heading */}
             <h2 id="lager-heading" className="lager-heading">
-              <span className="lager-heading-dark">Lagerlösungen,</span>
+              <span className="lager-heading-dark">{lager.headlineDark}</span>
               <br />
-              <span className="lager-heading-dark">die </span>
-              <span className="lager-heading-lime">Flexibilität bieten.</span>
+              <span className="lager-heading-dark">{lager.headlineConnector}</span>
+              <span className="lager-heading-lime">{lager.headlineLime}</span>
             </h2>
 
             {/* Supporting Copy */}
-            <p className="lager-supporting-text">
-              Von der Produktionsversorgung bis zum Versand: Wir unterstützen 
-              effiziente Warenflüsse mit durchdachten Lagerprozessen und 
-              zuverlässiger Umsetzung.
-            </p>
+            <p className="lager-supporting-text">{lager.supportingText}</p>
 
             {/* Bottom Row: CTA Button + Divider + Brand Values List */}
             <div className="lager-action-brand-row">
@@ -266,7 +264,7 @@ export default function LagerlogistikSection() {
                 className="lager-cta-button btn-slide-left"
                 aria-label="Unsere Serviceleistungen nacheinander hervorheben"
               >
-                <span>Unsere Serviceleistungen</span>
+                <span>{lager.ctaLabel}</span>
                 <ArrowRight size={16} strokeWidth={2.4} className="lager-btn-arrow" aria-hidden="true" />
               </button>
 
@@ -392,7 +390,7 @@ export default function LagerlogistikSection() {
             {/* Modal Content Body */}
             <div className="lager-modal-body">
               <div className="lager-modal-header-meta">
-                <span className="lager-modal-category">LAGERLOGISTIK LEISTUNG</span>
+                <span className="lager-modal-category">{lager.modalCategory}</span>
                 <h3 id="lager-modal-title" className="lager-modal-title">
                   {activeService.title}
                 </h3>
@@ -406,7 +404,7 @@ export default function LagerlogistikSection() {
 
               {/* Key Features Checklist */}
               <div className="lager-modal-features">
-                <h4 className="lager-modal-features-heading">Ihre Vorteile im Überblick</h4>
+                <h4 className="lager-modal-features-heading">{lager.modalFeaturesHeading}</h4>
                 <ul className="lager-features-list">
                   {activeService.features.map((feat) => (
                     <li key={feat} className="lager-feature-item">
@@ -437,7 +435,7 @@ export default function LagerlogistikSection() {
                   className="lager-modal-contact-cta btn-slide-left"
                 >
                   <PhoneCall size={16} aria-hidden="true" />
-                  <span>Jetzt Lagerlogistik anfragen</span>
+                  <span>{lager.modalCta}</span>
                 </a>
                 <button 
                   type="button" 

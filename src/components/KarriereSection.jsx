@@ -15,6 +15,7 @@ import {
   Send
 } from 'lucide-react';
 import AIBadge from './AIBadge';
+import { useContent } from '../hooks/useContent';
 
 // Custom person-with-headset icon for Verwaltung & Organisation
 function AdministrationHeadsetIcon({ size = 22, className = '' }) {
@@ -161,6 +162,7 @@ const JOB_CATEGORIES = [
 ];
 
 export default function KarriereSection() {
+  const karriere = useContent('karriere');
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   const [activeJobId, setActiveJobId] = useState(null);
   const [applySubject, setApplySubject] = useState('Bewerbung bei Pieper Internationale Transporte');
@@ -285,15 +287,15 @@ export default function KarriereSection() {
             {/* Eyebrow */}
             <div className="karriere-eyebrow-wrapper">
               <span className="karriere-eyebrow-line" aria-hidden="true" />
-              <span className="karriere-eyebrow-text">KARRIERE</span>
+              <span className="karriere-eyebrow-text">{karriere.eyebrow}</span>
             </div>
 
             {/* Main Headline */}
             <h2 id="karriere-main-heading" className="karriere-heading">
-              <span className="karriere-heading-dark">Gemeinsam</span>
+              <span className="karriere-heading-dark">{karriere.headlinePart1}</span>
               <br />
-              <span className="karriere-heading-dark">etwas </span>
-              <span className="karriere-heading-lime">bewegen.</span>
+              <span className="karriere-heading-dark">{karriere.headlinePart2}</span>
+              <span className="karriere-heading-lime">{karriere.headlineHighlight}</span>
             </h2>
 
             {/* Supporting Copy */}
@@ -321,7 +323,7 @@ export default function KarriereSection() {
                 className="karriere-primary-cta btn-slide-left"
                 aria-label="Offene Stellen nacheinander hervorheben"
               >
-                <span>Offene Stellen entdecken</span>
+                <span>{karriere.exploreJobsCta}</span>
                 <ArrowRight size={17} strokeWidth={2.2} className="karriere-cta-arrow" aria-hidden="true" />
               </button>
             </div>
@@ -351,7 +353,7 @@ export default function KarriereSection() {
           <div className="karriere-jobs-header">
             <div className="karriere-jobs-eyebrow-row">
               <span className="karriere-jobs-lime-line" aria-hidden="true" />
-              <h3 className="karriere-jobs-headline">Offene Stellen</h3>
+              <h3 className="karriere-jobs-headline">{karriere.jobsHeadline}</h3>
             </div>
             <p className="karriere-jobs-subtitle">
               Vielfältige Aufgaben. Starke Perspektiven.
@@ -407,7 +409,7 @@ export default function KarriereSection() {
               <Sprout size={26} strokeWidth={1.8} className="karriere-sprout-icon" />
             </div>
             <div className="karriere-sustainability-text">
-              <h4 className="karriere-sustainability-title">Nachhaltige Perspektiven.</h4>
+              <h4 className="karriere-sustainability-title">{karriere.sustainabilityTitle}</h4>
               <p className="karriere-sustainability-desc">
                 Wir investieren in Menschen – für eine starke Zukunft in der Logistik.
               </p>
@@ -421,7 +423,7 @@ export default function KarriereSection() {
               className="karriere-outline-cta btn-slide-right"
               aria-label="Jetzt per E-Mail bewerben"
             >
-              <span>Jetzt bewerben</span>
+              <span>{karriere.applyCta}</span>
               <ArrowRight size={16} strokeWidth={2.2} className="karriere-outline-arrow" aria-hidden="true" />
             </button>
           </div>
@@ -518,7 +520,7 @@ export default function KarriereSection() {
                   className="karriere-detail-apply-cta"
                 >
                   <Mail size={16} aria-hidden="true" />
-                  <span>Jetzt bewerben</span>
+                  <span>{karriere.applyCta}</span>
                 </a>
                 <button
                   type="button"
@@ -645,7 +647,7 @@ export default function KarriereSection() {
                   </div>
                 </div>
                 {copied ? (
-                  <span className="karriere-copied-badge">Kopiert ✓</span>
+                  <span className="karriere-copied-badge">{karriere.copiedBadge}</span>
                 ) : (
                   <Copy size={16} className="karriere-opt-arrow" />
                 )}
