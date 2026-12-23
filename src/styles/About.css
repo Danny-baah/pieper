@@ -210,9 +210,9 @@
   box-shadow: 0 20px 42px rgba(6, 27, 24, 0.16);
 }
 
-/* Truck Card: Natural panoramic ratio (2043x591) so full width & height remain uncropped */
+/* Truck Card: Natural 4:3 ratio (1024x768) so full LKW remains uncropped */
 .about-card-truck {
-  aspect-ratio: 2043 / 591;
+  aspect-ratio: 1024 / 768;
   height: auto;
 }
 

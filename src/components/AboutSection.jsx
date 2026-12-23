@@ -128,8 +128,8 @@ export default function AboutSection() {
                 src={about.images?.truck?.src || "./images/truck_highway_main.webp"}
                 alt={about.images?.truck?.alt || "Pieper IVECO S-WAY LKW im Straßentransport auf der Autobahn"}
                 className="about-card-img about-truck-img"
-                width="2043"
-                height="591"
+                width="1024"
+                height="768"
               />
             </div>
 
