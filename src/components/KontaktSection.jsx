@@ -17,7 +17,8 @@ export default function KontaktSection() {
   const mapsAllowed = consent?.maps === true || mapsLoadedByClick;
 
   const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=M%C3%BChlentannen+11-13,+49762+Lathen,+Germany";
-  const mapsEmbedUrl = "https://maps.google.com/maps?q=M%C3%BChlentannen+11-13,+49762+Lathen,+Deutschland&t=&z=15&ie=UTF8&iwloc=&output=embed";
+  // Koordinaten (nicht Adress-Suche) → Pin bleibt, aber Google zeigt keinen Place-Panel oben-links mehr
+  const mapsEmbedUrl = "https://maps.google.com/maps?q=52.8577,7.3149&ll=52.8577,7.3149&z=15&t=m&ie=UTF8&output=embed";
 
   const handleWhatsAppClick = (e) => {
     if (!isMobileWhatsAppEnvironment()) {
