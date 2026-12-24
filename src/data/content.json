@@ -107,8 +107,8 @@
       "warehouse": { "src": "./images/linde_e20_lager.webp",   "alt": "Linde Gabelstapler in moderner Pieper-Lagerhalle" }
     },
     "stats": [
-      { "title": "Transportlösungen", "subtitle": "Termintreue & Präzision auf jeder Route" },
-      { "title": "Lagerlösungen",     "subtitle": "Flexibilität für Ihre Logistik-Zukunft" }
+      { "title": "Zuverlässige Transportlösungen", "subtitle": "Termintreue & Präzision auf jeder Route" },
+      { "title": "Effiziente Lagerlösungen",       "subtitle": "Flexibilität für Ihre Logistik-Zukunft" }
     ]
   },
 

@@ -70,18 +70,18 @@ function ProductionDisposalIcon({ size = 32, className = '' }) {
       className={className}
       aria-hidden="true"
     >
-      {/* Truck mirrored, pointing left; factory still on the right */}
-      <g transform="translate(26 0) scale(-1 1) skewX(-6)">
+      {/* Truck mirrored, pointing left; factory still on the right — shifted 3u left for larger gap */}
+      <g transform="translate(23 0) scale(-1 1) skewX(-6)">
         <rect x="6" y="13" width="9.5" height="9.5" rx="0.8" />
         <path d="M15.5 15h3.6l2.0 2.4v4.9H15.5V15z" />
         <circle cx="9" cy="24" r="1.6" />
         <circle cx="13" cy="24" r="1.6" />
         <circle cx="18.5" cy="24" r="1.6" />
       </g>
-      {/* Speed lines behind mirrored truck (motion to the left) */}
-      <path d="M22 15h2.5" opacity="0.55" />
-      <path d="M22 18.5h3" opacity="0.75" />
-      <path d="M22 22h2.5" opacity="0.55" />
+      {/* Speed lines behind mirrored truck (motion to the left) — also shifted 3u left */}
+      <path d="M19 15h2.5" opacity="0.55" />
+      <path d="M19 18.5h3" opacity="0.75" />
+      <path d="M19 22h2.5" opacity="0.55" />
 
       {/* Factory on the right (identical to Supply) */}
       <path d="M26 24V13l4.5 2.8V13l4.5 2.8V13l4.5 2.8V24H26z" />
@@ -174,10 +174,11 @@ export default function LagerlogistikSection() {
 
   // Scroll to cards first, then trigger sequential highlight across the 4 service cards
   const triggerCardSequence = useCallback(() => {
-    const target = document.getElementById('lager-cards');
+    const isMobile = window.innerWidth <= 768;
+    const target = document.getElementById(isMobile ? 'lager-cards' : 'lagerlogistik');
     const delayStart = 450;
     if (target) {
-      const fixedHeight = window.innerWidth <= 768 ? 68 : 76;
+      const fixedHeight = isMobile ? 68 : 76;
       const top = target.getBoundingClientRect().top + window.scrollY - fixedHeight;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
