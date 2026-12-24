@@ -196,10 +196,11 @@ export default function KarriereSection() {
 
   // Scroll into view first, then sequential highlight animation across the 4 job cards
   const triggerCardSequence = useCallback(() => {
-    const target = document.getElementById('stellenangebote');
+    const isMobile = window.innerWidth <= 768;
+    const target = document.getElementById(isMobile ? 'stellenangebote' : 'karriere');
     const delayStart = 450;
     if (target) {
-      const fixedHeight = window.innerWidth <= 768 ? 68 : 76;
+      const fixedHeight = isMobile ? 68 : 76;
       const top = target.getBoundingClientRect().top + window.scrollY - fixedHeight;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }

@@ -118,7 +118,7 @@ function ImpressumContent() {
       </p>
 
       <h2>Vertreten durch</h2>
-      <p>Geschäftsführer: {KNOWN.geschaeftsfuehrer}</p>
+      <p>Geschäftsführerin: {KNOWN.geschaeftsfuehrer}</p>
 
       <h2>Kontakt</h2>
       <p>
@@ -323,7 +323,7 @@ function DatenschutzContent() {
         {KNOWN.plzOrt}
       </p>
       <p>
-        Vertreten durch den Geschäftsführer {KNOWN.geschaeftsfuehrer}<br />
+        Vertreten durch die Geschäftsführerin {KNOWN.geschaeftsfuehrer}<br />
         Telefon: {KNOWN.telefon}<br />
         E-Mail: <a href={`mailto:${KNOWN.mail}`}>{KNOWN.mail}</a>
       </p>

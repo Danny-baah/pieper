@@ -118,9 +118,10 @@ export default function TransportlogistikSection() {
 
   const scrollAndHighlight = useCallback((e) => {
     if (e) e.preventDefault();
-    const target = document.getElementById('transport-cards');
+    const isMobile = window.innerWidth <= 768;
+    const target = document.getElementById(isMobile ? 'transport-cards' : 'services');
     if (!target) return;
-    const fixedHeight = window.innerWidth <= 768 ? 68 : 76;
+    const fixedHeight = isMobile ? 68 : 76;
     const top = target.getBoundingClientRect().top + window.scrollY - fixedHeight;
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     clearSequenceTimers();

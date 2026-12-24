@@ -31,11 +31,12 @@
   position: relative;
   z-index: 2;
   max-width: 1440px;
+  /* Kompakteres Padding damit nach #about-Click die Rubrik komplett im Viewport sichtbar ist */
   margin: 0 auto;
-  padding: clamp(4.5rem, 7vw, 7rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(3rem, 4.5vw, 4.25rem) clamp(1.25rem, 4vw, 3.5rem);
   display: grid;
   grid-template-columns: 1.08fr 0.96fr;
-  gap: clamp(2.5rem, 4.5vw, 4.5rem);
+  gap: clamp(2rem, 3.5vw, 3.5rem);
   align-items: center;
 }
 
@@ -212,13 +213,15 @@
 
 /* Truck Card: Natural 4:3 ratio (1024x768) so full LKW remains uncropped */
 .about-card-truck {
-  aspect-ratio: 1024 / 768;
+  /* Flachere Ratio (3/2) damit die Rubrik komplett in den Viewport passt — object-fit:cover kompensiert */
+  aspect-ratio: 3 / 2;
   height: auto;
 }
 
 /* Warehouse Card: Full natural 4:3 (1448x1086) height so forklift mast & forks are never truncated */
 .about-card-warehouse {
-  aspect-ratio: 1448 / 1086;
+  /* Flachere Ratio (3/2) damit die Rubrik komplett in den Viewport passt — object-fit:cover kompensiert */
+  aspect-ratio: 3 / 2;
   height: auto;
 }
 
