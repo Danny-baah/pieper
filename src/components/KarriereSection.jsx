@@ -52,7 +52,7 @@ const BENEFITS = [
 const INITIATIVE_MESSAGE = [
   'Vielen Dank für Ihr Interesse an unserem Unternehmen.',
   'Zurzeit sind leider keine Stellen zu besetzen.',
-  'Wir freuen uns trotzdem jederzeit über Initiativbewerbungen.'
+  'Wir freuen uns dennoch jederzeit über Initiativbewerbungen.'
 ];
 
 const DRIVER_BILINGUAL_DATA = {
