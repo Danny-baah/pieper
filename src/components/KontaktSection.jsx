@@ -17,8 +17,8 @@ export default function KontaktSection() {
   const mapsAllowed = consent?.maps === true || mapsLoadedByClick;
 
   const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=M%C3%BChlentannen+11-13,+49762+Lathen,+Germany";
-  // Koordinaten (nicht Adress-Suche) → Pin bleibt, aber Google zeigt keinen Place-Panel oben-links mehr
-  const mapsEmbedUrl = "https://maps.google.com/maps?q=52.8577,7.3149&ll=52.8577,7.3149&z=15&t=m&ie=UTF8&output=embed";
+  // Korrigierte Koordinaten für Mühlentannen 11-13, 49762 Lathen (lt. OSM Nominatim)
+  const mapsEmbedUrl = "https://maps.google.com/maps?q=52.8677,7.3335&ll=52.8677,7.3335&z=16&t=m&ie=UTF8&output=embed";
 
   const handleWhatsAppClick = (e) => {
     if (!isMobileWhatsAppEnvironment()) {
