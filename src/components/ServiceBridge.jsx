@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowDown } from 'lucide-react';
 import { TranscargoTruckIcon, TranscargoWarehouseIcon } from './TranscargoIcons';
 import '../styles/ServiceBridge.css';
 
@@ -39,9 +38,6 @@ export default function ServiceBridge({ activeServiceCategory }) {
             <TranscargoTruckIcon size={50} className="service-bridge-icon" />
           </div>
           <span className="service-bridge-title">Transportlogistik</span>
-          <div className="service-bridge-arrow-wrap" aria-hidden="true">
-            <ArrowDown size={14} strokeWidth={2.4} className="service-bridge-arrow" />
-          </div>
         </a>
 
         {/* Center Vertical Divider Line */}
@@ -58,9 +54,6 @@ export default function ServiceBridge({ activeServiceCategory }) {
             <TranscargoWarehouseIcon size={50} className="service-bridge-icon" />
           </div>
           <span className="service-bridge-title">Lagerlogistik</span>
-          <div className="service-bridge-arrow-wrap" aria-hidden="true">
-            <ArrowDown size={14} strokeWidth={2.4} className="service-bridge-arrow" />
-          </div>
         </a>
       </div>
     </section>
