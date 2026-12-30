@@ -48,7 +48,7 @@
     {
       "id": "warehouse-a",
       "index": 1,
-      "videoSrc": "./videos/vid2.mp4",
+      "videoSrc": "./videos/vid2_mob.mp4",
       "mobileVideoSrc": "./videos/vid2_mob.mp4",
       "objectPosition": "center center",
       "mobileObjectPosition": "center center",
@@ -76,7 +76,7 @@
     {
       "id": "warehouse-b",
       "index": 3,
-      "videoSrc": "./videos/vid4.mp4",
+      "videoSrc": "./videos/vid4_mob.mp4",
       "mobileVideoSrc": "./videos/vid4_mob.mp4",
       "objectPosition": "center center",
       "mobileObjectPosition": "center center",
