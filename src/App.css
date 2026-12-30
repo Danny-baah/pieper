@@ -663,11 +663,11 @@
   color: #ffffff;
   font-weight: 500;
   /* Scrim-stacking: tight black halo for legibility on any frame
-     (hellblauer Himmel, LKW-weiße Flächen etc.) plus a soft wider glow. */
+     (hellblauer Himmel, LKW-weiße Flächen etc.) — ohne breiten Glow,
+     damit kein „eingebrannter" Eindruck entsteht. */
   text-shadow:
     0 1px 2px rgba(0, 0, 0, 0.95),
-    0 0 6px rgba(0, 0, 0, 0.8),
-    0 2px 14px rgba(0, 0, 0, 0.55);
+    0 0 6px rgba(0, 0, 0, 0.8);
   opacity: 0;
   transform: translateY(6px);
   /* Beim Rausfaden schnell (120ms), damit der Text vor dem Szenen-Wechsel
@@ -967,12 +967,10 @@
   .hero-supporting-text {
     font-size: 0.95rem;
     font-weight: 600;
-    /* Noch kräftigerer Scrim auf mobile: 9:16-Clips zeigen viel heller
-       Himmel/weiße LKW-Flächen hinter dem Untertext. */
+    /* Scrim auf mobile — ohne breiten Glow, kein eingebrannter Look. */
     text-shadow:
       0 1px 2px rgba(0, 0, 0, 1),
-      0 0 4px rgba(0, 0, 0, 0.95),
-      0 0 10px rgba(0, 0, 0, 0.75);
+      0 0 4px rgba(0, 0, 0, 0.95);
   }
   .reference-actions-container {
     margin-top: 1rem;
