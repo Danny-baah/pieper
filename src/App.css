@@ -986,7 +986,14 @@
   .reference-progress-row {
     margin-top: 1.5rem;
   }
+  .reference-segments-track {
+    gap: 0.75rem;
+  }
   .reference-segment-track {
-    width: 40px;
+    width: 56px;
+    height: 6px;
+  }
+  .reference-segment-btn {
+    padding: 0.5rem 0;
   }
 }
