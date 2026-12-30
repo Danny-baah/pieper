@@ -22,14 +22,20 @@ export const PREVIEW_CONFIG = {
 
 /**
  * Check if the preview session is currently active
+ *
+ * LAUNCH NOTE: Preview gate disabled for public launch on pieper-spedition.com.
+ * Function returns true unconditionally — the login dialog is skipped.
+ * To re-enable the gate (e.g. for staging), restore the sessionStorage check below.
  */
 export function isPreviewAuthenticated() {
-  if (typeof window === 'undefined') return false;
-  try {
-    return sessionStorage.getItem(PREVIEW_CONFIG.storageKey) === 'true';
-  } catch {
-    return false;
-  }
+  return true;
+  // --- original gate (re-enable if needed) ---
+  // if (typeof window === 'undefined') return false;
+  // try {
+  //   return sessionStorage.getItem(PREVIEW_CONFIG.storageKey) === 'true';
+  // } catch {
+  //   return false;
+  // }
 }
 
 /**
