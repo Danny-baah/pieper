@@ -670,12 +670,22 @@
     0 2px 14px rgba(0, 0, 0, 0.55);
   opacity: 0;
   transform: translateY(6px);
-  transition: opacity 500ms ease, transform 500ms ease;
+  /* Beim Rausfaden schnell (120ms), damit der Text vor dem Szenen-Wechsel
+     weg ist und nicht wie Echo nachhallt. */
+  transition: opacity 120ms ease, transform 180ms ease;
 }
 
 .hero-supporting-text.visible {
   opacity: 1;
   transform: translateY(0);
+  /* Beim Reinfaden langsam (500ms) — angenehmer Einstieg. */
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+/* Wenn das Eltern-Element fade-out hat, Supporting-Text sofort synchron weg. */
+.hero-story-content.fade-out .hero-supporting-text {
+  opacity: 0;
+  transition: opacity 120ms ease;
 }
 
 /* --------------------------------------------------------------------------
