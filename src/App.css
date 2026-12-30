@@ -845,8 +845,8 @@
 }
 
 .reference-segment-track {
-  width: 52px;
-  height: 3.5px;
+  width: 44px;
+  height: 2.5px;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.22);
   overflow: hidden;
@@ -990,10 +990,10 @@
     gap: 0.75rem;
   }
   .reference-segment-track {
-    width: 56px;
-    height: 6px;
+    width: 48px;
+    height: 3px;
   }
   .reference-segment-btn {
-    padding: 0.5rem 0;
+    padding: 0.45rem 0;
   }
 }
