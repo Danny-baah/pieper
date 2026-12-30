@@ -17,8 +17,9 @@ export default function KontaktSection() {
   const mapsAllowed = consent?.maps === true || mapsLoadedByClick;
 
   const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=M%C3%BChlentannen+11-13,+49762+Lathen,+Germany";
-  // Korrigierte Koordinaten für Mühlentannen 11-13, 49762 Lathen (lt. OSM Nominatim)
-  const mapsEmbedUrl = "https://maps.google.com/maps?q=52.8676,7.3340&ll=52.8676,7.3340&z=16&t=m&ie=UTF8&output=embed";
+  // Koordinaten: Industriegebäude zwischen Hausnummer 11 und 13 (Pieper-Firmensitz, OSM way/1071897488)
+  // z=19, ohne Adresse im q=: verhindert Google-Place-Panel/Infobox im iframe
+  const mapsEmbedUrl = "https://maps.google.com/maps?ll=52.86758,7.33414&q=loc:52.86758,7.33414&z=19&t=m&ie=UTF8&output=embed";
 
   const handleWhatsAppClick = (e) => {
     if (!isMobileWhatsAppEnvironment()) {
