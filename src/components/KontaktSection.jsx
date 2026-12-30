@@ -19,7 +19,7 @@ export default function KontaktSection() {
   const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=M%C3%BChlentannen+11-13,+49762+Lathen,+Germany";
   // Koordinaten: Industriegebäude zwischen Hausnummer 11 und 13 (Pieper-Firmensitz, OSM way/1071897488)
   // z=19, ohne Adresse im q=: verhindert Google-Place-Panel/Infobox im iframe
-  const mapsEmbedUrl = "https://maps.google.com/maps?ll=52.868029,7.335304&q=loc:52.868029,7.335304&z=19&t=m&ie=UTF8&output=embed";
+  const mapsEmbedUrl = "https://maps.google.com/maps?ll=52.868029,7.335304&q=loc:52.868029,7.335304&z=17&t=m&ie=UTF8&output=embed";
 
   const handleWhatsAppClick = (e) => {
     if (!isMobileWhatsAppEnvironment()) {
