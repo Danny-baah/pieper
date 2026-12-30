@@ -445,8 +445,11 @@
 @media (max-width: 768px) {
   .stats-band-container {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
     gap: 1.5rem;
+    width: fit-content;
+    max-width: calc(100% - 2.5rem);
+    margin: 0 auto;
   }
 
   .stat-block {
