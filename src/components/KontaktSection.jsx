@@ -18,7 +18,7 @@ export default function KontaktSection() {
 
   const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=M%C3%BChlentannen+11-13,+49762+Lathen,+Germany";
   // Korrigierte Koordinaten für Mühlentannen 11-13, 49762 Lathen (lt. OSM Nominatim)
-  const mapsEmbedUrl = "https://maps.google.com/maps?q=52.8677,7.3335&ll=52.8677,7.3335&z=16&t=m&ie=UTF8&output=embed";
+  const mapsEmbedUrl = "https://maps.google.com/maps?q=52.8676,7.3340&ll=52.8676,7.3340&z=16&t=m&ie=UTF8&output=embed";
 
   const handleWhatsAppClick = (e) => {
     if (!isMobileWhatsAppEnvironment()) {
