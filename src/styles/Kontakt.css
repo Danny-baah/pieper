@@ -272,6 +272,23 @@
   display: block;
 }
 
+/* Google-eigene Info-/Place-Panel im iframe optisch abdecken
+   (das iframe kann nicht direkt gestylt werden; wir legen eine Blende
+    über die Panel-Position oben links). Zoom-Controls (rechts) + Google-Logo
+    bleiben sichtbar, weil sie aus Lizenzgründen angezeigt werden müssen. */
+.kontakt-map-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  max-width: 320px;
+  height: 56px;
+  background: #e5e3df;
+  z-index: 2;
+  pointer-events: none;
+}
+
 /* Blocked Google Maps Privacy Placeholder */
 .kontakt-map-consent-placeholder {
   width: 100%;
