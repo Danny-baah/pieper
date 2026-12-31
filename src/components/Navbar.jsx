@@ -146,7 +146,7 @@ export default function Navbar() {
               onClick={(e) => handleNavClick(e, '#home')}
             >
               <img
-                src="./images/pieper_logo_white.png"
+                src="./images/pieper_logo_white.svg"
                 alt="Pieper Internationale Transporte"
                 className="brand-logo-img"
                 width="260"
