@@ -10,7 +10,6 @@ import LegalPages from './components/LegalPages';
 import CookieConsentModal from './components/CookieConsentModal';
 import PreviewLogin from './components/PreviewLogin';
 import { isPreviewAuthenticated, setPreviewAuthenticated } from './config/previewAuth';
-import { Lock } from 'lucide-react';
 import './App.css';
 import './styles/ServiceBridge.css';
 import './styles/About.css';
@@ -69,11 +68,6 @@ function App() {
     setIsAuthenticated(true);
   };
 
-  const handleRelockPreview = () => {
-    setPreviewAuthenticated(false);
-    setIsAuthenticated(false);
-  };
-
   // If client has not entered the preview password, show anonymous login screen
   if (!isAuthenticated) {
     return <PreviewLogin onLoginSuccess={handleLoginSuccess} />;
@@ -104,18 +98,6 @@ function App() {
 
       {/* Cookie-Consent-Banner (zeigt sich beim ersten Besuch, re-triggerbar via [data-open-cookie-banner]) */}
       <CookieConsentModal />
-
-      {/* Discreet floating lock pill (bottom-right during preview phase) */}
-      <button
-        type="button"
-        onClick={handleRelockPreview}
-        className="preview-relock-banner"
-        title="Vorschau sperren und zum Login zurückkehren"
-        aria-label="Vorschau sperren"
-      >
-        <Lock size={13} strokeWidth={2} />
-        <span>Vorschau sperren</span>
-      </button>
     </div>
   );
 }
