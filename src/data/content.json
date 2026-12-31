@@ -63,7 +63,7 @@
       "id": "transport-b",
       "index": 2,
       "videoSrc": "./videos/seq3_updated.mp4",
-      "mobileVideoSrc": "./videos/seq3_updated.mp4",
+      "mobileVideoSrc": "./videos/seq3_mob.mp4",
       "objectPosition": "center center",
       "mobileObjectPosition": "center center",
       "serviceCategory": "Transportlogistik",
