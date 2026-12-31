@@ -76,7 +76,7 @@
     {
       "id": "warehouse-b",
       "index": 3,
-      "videoSrc": "./videos/vid4.mp4",
+      "videoSrc": "./videos/seq4_updated.mp4",
       "mobileVideoSrc": "./videos/vid4_mob.mp4",
       "objectPosition": "center center",
       "mobileObjectPosition": "center center",
