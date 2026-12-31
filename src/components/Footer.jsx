@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PieperLogo from './PieperLogo';
 import { 
   MapPin, 
   Phone, 
@@ -59,13 +60,7 @@ export default function Footer() {
                 className="footer-brand-link"
                 aria-label="Pieper Internationale Transporte Startseite"
               >
-                <img loading="lazy" decoding="async" 
-                  src="./images/pieper_logo_white.svg" 
-                  alt="Pieper Internationale Transporte"
-                  className="footer-brand-logo"
-                  width="220"
-                  height="56"
-                />
+                <PieperLogo className="footer-brand-logo" width={220} height={56} />
               </a>
               <span className="footer-brand-lime-line" aria-hidden="true" />
               <p className="footer-brand-description">

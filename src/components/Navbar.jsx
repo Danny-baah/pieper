@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { useContent } from '../hooks/useContent';
 
+import PieperLogo from './PieperLogo';
 const FIXED_NAV_HEIGHT = 76;
 
 export default function Navbar() {
@@ -145,13 +146,7 @@ export default function Navbar() {
               aria-label="Pieper Internationale Transporte - Startseite"
               onClick={(e) => handleNavClick(e, '#home')}
             >
-              <img
-                src="./images/pieper_logo_white.svg"
-                alt="Pieper Internationale Transporte"
-                className="brand-logo-img"
-                width="260"
-                height="66"
-              />
+              <PieperLogo className="brand-logo-img" width={260} height={66} />
             </a>
 
             {/* Right-Aligned Navigation Links */}
