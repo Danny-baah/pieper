@@ -22,14 +22,18 @@ export const PREVIEW_CONFIG = {
 
 /**
  * Check if the preview session is currently active
+ *
+ * LAUNCH: Vorschau-Sperre deaktiviert — gibt unkonditional true zurück.
+ * Re-aktivieren: die auskommentierte sessionStorage-Prüfung wiederherstellen.
  */
 export function isPreviewAuthenticated() {
-  if (typeof window === 'undefined') return false;
-  try {
-    return sessionStorage.getItem(PREVIEW_CONFIG.storageKey) === 'true';
-  } catch {
-    return false;
-  }
+  return true;
+  // if (typeof window === 'undefined') return false;
+  // try {
+  //   return sessionStorage.getItem(PREVIEW_CONFIG.storageKey) === 'true';
+  // } catch {
+  //   return false;
+  // }
 }
 
 /**
