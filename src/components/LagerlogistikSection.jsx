@@ -398,7 +398,7 @@ export default function LagerlogistikSection() {
 
               {/* Clean Pieper Logo in Header */}
               <img loading="lazy" decoding="async"
-                src="./images/pieper_logo_white.png"
+                src="./images/pieper_logo_white.svg"
                 alt="Pieper Internationale Transporte"
                 className="lager-modal-logo"
               />
