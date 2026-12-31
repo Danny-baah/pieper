@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import PieperLogo from './PieperLogo';
 import { 
   Truck, 
   Warehouse, 
@@ -463,11 +464,7 @@ export default function KarriereSection() {
                 <activeJob.icon size={24} strokeWidth={2} className="karriere-detail-badge-icon" />
               </div>
 
-              <img loading="lazy" decoding="async"
-                src="./images/pieper_logo_white.svg"
-                alt="Pieper Internationale Transporte"
-                className="karriere-detail-logo"
-              />
+              <PieperLogo className="karriere-detail-logo" />
 
               <button
                 ref={jobModalCloseBtnRef}

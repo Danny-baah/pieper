@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import PieperLogo from './PieperLogo';
 import { 
   Warehouse, 
   Package, 
@@ -397,11 +398,7 @@ export default function LagerlogistikSection() {
               </div>
 
               {/* Clean Pieper Logo in Header */}
-              <img loading="lazy" decoding="async"
-                src="./images/pieper_logo_white.svg"
-                alt="Pieper Internationale Transporte"
-                className="lager-modal-logo"
-              />
+              <PieperLogo className="lager-modal-logo" />
 
               {/* Close Button */}
               <button 
