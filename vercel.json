@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://pieper-spedition.com/:path*",
+      "permanent": true
+    }
+  ]
+}
